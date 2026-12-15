@@ -1,0 +1,156 @@
+{
+  "3dpr_1.scad": {
+    "note": "Split 6810 carriers and keyed through hubs.",
+    "origin": "Generated",
+    "sha256": "3b21d5799c4475e841d7f19011fb77cdbed5209c2561cefd204d87e473f4f09a",
+    "captured_utc": "2026-12-15T15:41:08+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "a1e6b205219c7c45baa07374d13a8904919210c92db470cb05edf8e7d053eea2"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "a067bdcb7aba9d168d4f8cea1a3a13b788d6189b9662102a3c93c0e9dea39264"
+    }
+  },
+  "3dpr_2.scad": {
+    "note": "Added the 72-position face lock, guided three-tooth latch and knurled M6 wheel.",
+    "origin": "Generated",
+    "sha256": "a3c3e426f901d4ebb90d6b14728bfc3d2bd6035d4a1bf6280444c03f8d5bb6f2",
+    "captured_utc": "2026-12-15T15:41:58+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "538718ad49b0bb4edf805debc801cd1b4155d22617edd523026c87fc54ee0a98"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "f1a044b39d3310e4218e3857afd039dcbbba06ba87753c2b58c97e00deac1e2f"
+    }
+  },
+  "3dpr_3.scad": {
+    "note": "Recessed the pan underside, thickened the tilt socket walls and added pocket bridges.",
+    "origin": "Generated",
+    "sha256": "895113168b30f93a7a4ec4e01f5a8d194fd7873f599e7c604e2caceac2680028",
+    "captured_utc": "2026-12-15T15:44:09+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "9276b7e64102b47a1cb4945294cfe99bae106c788c183088828927515a210d85"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "6cea78fb94413c9f53e2c788f903a8d2a9ae4839a94de9746b3ba03dac4b7667"
+    }
+  },
+  "3dpr_4.scad": {
+    "note": "Reversed the drive, enclosed the jam nuts and added a black 12 mm capped wheel and twin-guide yellow kick.",
+    "origin": "Generated",
+    "sha256": "f3b846dac74469e0ba11a9ff5a96439dbea5201b3e55d0b10f7f75658ce5af8c",
+    "captured_utc": "2026-12-15T16:09:13+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "34846f8dadbbc6681bd42669f7df1f3488b131e99d2ef9830af7c32f6f20342a"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "5e4f5907f1a81e75fc7fa999af382b2731fef8421885138860be11ef4afad202"
+    }
+  },
+  "3dpr_5.scad": {
+    "note": "Separated the fasteners and jam nuts in the exploded view and showed the M6 thread and retainer loading order.",
+    "origin": "Generated",
+    "sha256": "f3b846dac74469e0ba11a9ff5a96439dbea5201b3e55d0b10f7f75658ce5af8c",
+    "captured_utc": "2026-12-15T16:11:49+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "db355d525153f66036b2910b6d27f0a379ddcc218d7ed9d82d0b37ee171bff33"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "a10975e2ed06e262af6900fe76c575a2878642922d987d4dfd16921409b6d742"
+    }
+  },
+  "3dpr_6.scad": {
+    "note": "Moved indexing into the housing and the drive into the hub. Lowered the tilt axis and opened the short bolt seats.",
+    "origin": "Generated",
+    "sha256": "f0e4a981c8c752ae71407d22125cc99f930cbc8ba4272794f658a2bb50efd2f6",
+    "captured_utc": "2026-12-15T16:26:03+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "aaf5d6a1189271fe8cb2bbf7ddea95291fd960c126aac067cb8ed74048bc7ab7"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "97da382f8bf595d79b22c841ba14d49ec3b2e0f8190be496869acc273885e90f"
+    }
+  },
+  "3dpr_7.scad": {
+    "note": "Moved the nut slot between the guides to support both pins during printing.",
+    "origin": "Generated",
+    "sha256": "9c14caa41719577b3c1a56458f6bc5f126925d25c6ede78d20451fbaaa41caa6",
+    "captured_utc": "2026-12-15T16:29:00+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "3b4c74df986e7b8c5364d8b996ad3807bef4761c546e3e64a92fcd1315cb7a5e"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "3d3558d5a528a6708ab60cb5b2cb71a261ba60284d147d224f18b56143918650"
+    }
+  },
+  "3dpr_8.scad": {
+    "note": "Recessed all 72 stops beyond the 6810 seat. One nut in the kick secures an open thumbwheel.",
+    "origin": "Generated",
+    "sha256": "034f9a4fb27a9bacb3e9d14fc8216abe109bc8671c1821b7edfadfe3cb929eea",
+    "captured_utc": "2026-12-15T16:39:17+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "b0d710e2419e5d72b4dddf7658c85147fca0a03e9f702ef5877c5e0a3c3d31bb"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "74ea3956118cceb4a55d46758653da6bdebdc565c5b68c6a69aecc82c22bfd73"
+    }
+  },
+  "3dpr_9.scad": {
+    "note": "Recessed the wheel, bolt and sliding nut inside the hub. Moved the 36 hemispherical stops out to a 35.1 mm radius.",
+    "origin": "Generated",
+    "sha256": "3e724422d11c152ff676dfbdee2dfe7d50a6b243b3e72a21e10c2a915f4f4b20",
+    "captured_utc": "2026-12-15T16:46:36+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "0f65bbceba3885b7f00694681a4e19d3a05b2edccce1daabe7f1567424013999"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "4b881f7dcbafdfb30d9ccb7ff779df65462a0cee3faf6b9ae75993c3480a745d"
+    }
+  },
+  "3dpr_10.scad": {
+    "note": "Moved the lock to 45 degrees. Added crossed M6 channels, M3 mounting holes, perimeter holes and a centred single upright option.",
+    "origin": "Generated",
+    "sha256": "72882020b0a9a3e97563f9169ec88e02d48aee8962723156bdfe6f58b6ca9574",
+    "captured_utc": "2026-12-15T17:01:51+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "ad2f68a143db41c1095d42137d5de00b8fd1c4a75134c4986257949806f7e9e0"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "ee74825ab8f2ccbc50b68413c8e7dadd1320a175b1ea6de22656f64bf472ac0a"
+    }
+  },
+  "3dpr_11.scad": {
+    "note": "Adjusted the mounting recess for clearance under the centred upright.",
+    "origin": "Generated",
+    "sha256": "36496418fcb54002241ac05da3bef9af014d6079cb0a90333b5fd96f81a0b226",
+    "captured_utc": "2026-12-15T17:06:01+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "38ec5c2f20e5430b48d695b833518db261676e5672ca4a0fa41cad9340665b3b"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "8ead737d111e675cd9690a88ad6647352e1c43591ae3d7684c2314bbab03c346"
+    }
+  }
+}

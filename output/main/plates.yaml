@@ -1,0 +1,191 @@
+project: OOBB 6810 pan and tilt
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 4
+files:
+- file: working.3mf
+  sha256: 2b3dc985b369eb1f3b24fd3f3ee4a370274353f7a209a4259cc78caf3e9ceee1
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
+    name: OOBB 6810 Pan - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/3dpr.stl
+    source_sha256:
+    - dbb4811bf0550cdae5c4dc2e7766f0b501109e88e8167ff49aabca4cf119085e
+    objects:
+    - name: Back
+      filament: 2
+    - name: Front
+      filament: 2
+    - name: Insert
+      filament: 1
+    - name: Dial
+      filament: 1
+    - name: Latch
+      filament: 3
+    - name: Wheel
+      filament: 1
+    - name: Retainer
+      filament: 2
+    printed_pieces: 7
+    notes: Common pan. Choose either tilt option.
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_90_depth
+    name: OOBB 6810 Tilt - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_90_depth/3dpr_plate_1.stl
+    source_sha256:
+    - 06cf19ff02b9c73f61e2db444b651afd8278c23d17674775d7a3af8d700ec114
+    objects:
+    - name: Left Back
+      filament: 2
+    - name: Left Front
+      filament: 2
+    - name: Left Retainer
+      filament: 2
+    - name: Right Back
+      filament: 2
+    - name: Right Front
+      filament: 2
+    - name: Right Retainer
+      filament: 2
+    printed_pieces: 6
+    notes: Twin upright option. Print both twin plates.
+  - plate: 3
+    catalogue_plate: 3
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_90_depth
+    name: OOBB 6810 Tilt - 2
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_90_depth/3dpr_plate_2.stl
+    source_sha256:
+    - 10ddfd3b2ba786088abd79ec78922af2b5d1980d2a53d400b89c2b58f01f148f
+    objects:
+    - name: Base
+      filament: 2
+    - name: Left Insert
+      filament: 1
+    - name: Right Insert
+      filament: 1
+    - name: Left Dial
+      filament: 1
+    - name: Right Dial
+      filament: 1
+    - name: Left Latch
+      filament: 3
+    - name: Right Latch
+      filament: 3
+    - name: Left Wheel
+      filament: 1
+    - name: Right Wheel
+      filament: 1
+    printed_pieces: 9
+    notes: Twin upright option. Print both twin plates.
+  - plate: 4
+    catalogue_plate: 4
+    part_id: oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_90_depth
+    name: OOBB 6810 Single tilt - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_90_depth/3dpr.stl
+    source_sha256:
+    - 309eec5a2dd4599e607d6e292d08e4c73deef27ad80b1f31b3c6834b4334d10c
+    objects:
+    - name: Back
+      filament: 2
+    - name: Front
+      filament: 2
+    - name: Base
+      filament: 2
+    - name: Insert
+      filament: 1
+    - name: Dial
+      filament: 1
+    - name: Retainer
+      filament: 2
+    - name: Latch
+      filament: 3
+    - name: Wheel
+      filament: 1
+    printed_pieces: 8
+    notes: Single upright option. Use instead of the two twin plates.
+makerworld:
+  design_type: Original
+  model_name: OOBB 6810 pan and tilt
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  - slot: 3
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#FEC600'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 4
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: false
+  material: PLA
+  print_profiles:
+  - file: working.3mf
+    name: OOBB 6810 pan and tilt · 1–4
+    description: Catalogue plates 1–4. PLA, 0.2 mm layers, 4 walls and 30% tri-hexagon
+      infill.
+format: oobb-print-projects-v1
+scope: catalogue
+template: source_file/print_profiles/pan_tilt.3mf
+template_sha256: 71d9f45e8b34df04a6b2f77285a107002fd833b9a8b6442b68de5fc759dfb1be
+slice_validation:
+- file: working.3mf
+  sha256: 2b3dc985b369eb1f3b24fd3f3ee4a370274353f7a209a4259cc78caf3e9ceee1
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 7
+    filament_changes: 97
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 14961645
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 6
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 8676565
+    warnings: ''
+    pause_after_mm: []
+  - plate: 3
+    objects: 9
+    filament_changes: 93
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 17312971
+    warnings: ''
+    pause_after_mm: []
+  - plate: 4
+    objects: 8
+    filament_changes: 93
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 16655256
+    warnings: ''
+    pause_after_mm: []
