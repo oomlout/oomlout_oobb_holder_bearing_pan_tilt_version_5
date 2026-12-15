@@ -34,27 +34,49 @@ def mechanisms(**kwargs):
     pitch = kwargs.get("pitch", 15)
     width = kwargs.get("width", 7)
     height = kwargs.get("pan_height", 5)
-    side_width = kwargs.get("tilt_width", 5)
+    side_width = height
     across = kwargs.get("tilt_across", 7)
     narrow = kwargs.get("single_across", 5)
-    tall = kwargs.get("tilt_height", 6)
+    tall = width
     step = kwargs.get("index_degrees", 10)
+    ball_r = kwargs.get("ball_r", 2.10)
+    socket_r = kwargs.get("socket_r", 2.50)
+    # Specify the opening radius and rise independently. R is the parent
+    # sphere radius of the spherical cap, not its footprint on the plate.
+    ball_h = kwargs.get("ball_h", ball_r/2)
+    socket_h = kwargs.get("socket_h", socket_r/2)
+    ball_curve = (ball_r**2 + ball_h**2)/(2*ball_h)
+    socket_curve = (socket_r**2 + socket_h**2)/(2*socket_h)
+    travel = kwargs.get("travel", round(ball_h + 0.05, 3))
+    pocket_floor = kwargs.get("pocket_floor", 1.0)
+    head_height = kwargs.get("head_height", 4.0)
+    clip_web = kwargs.get("clip_web", 3.0)
+    kick_depth = head_height + clip_web
+    spacer_height = kwargs.get("spacer_height", round(pocket_floor + kick_depth + travel + 0.1, 3))
     defaults = dict(
         bearing_size="6810", pitch=pitch, index_degrees=step,
-        axis_z=kwargs.get("axis_z", 45), base_depth=kwargs.get("base_depth", 9),
-        foot=kwargs.get("foot", 31), anchor_length=kwargs.get("anchor_length", 12),
-        wheel_radius=kwargs.get("wheel_radius", 6.15), flange_radius=kwargs.get("flange_radius", 7.1),
-        wheel_depth=kwargs.get("wheel_depth", 6.2), head_seat=kwargs.get("head_seat", 3.4),
-        drive_length=kwargs.get("drive_length", 12), drive_angle=kwargs.get("drive_angle", 45),
-        station=kwargs.get("station", 18.55), guide_radius=kwargs.get("guide_radius", 11.3),
-        kick_top=kwargs.get("kick_top", 16.8), retainer_depth=kwargs.get("retainer_depth", 4.4),
-        stem_radius=kwargs.get("stem_radius", 5.3), nut_z=kwargs.get("nut_z", 4.9),
-        detent_radius=kwargs.get("detent_radius", 35.1), ball_r=kwargs.get("ball_r", 1.05),
-        socket_r=kwargs.get("socket_r", 1.25), ledge=kwargs.get("ledge", 0.8),
-        head_radius=kwargs.get("head_radius", 5.85), pad_top=kwargs.get("pad_top", 27.5),
-        fit=kwargs.get("fit", 0.16), axial_play=kwargs.get("axial_play", 0.16),
+        plate_width=width, plate_height=height, axis_z=width*pitch/2,
+        base_relief_z=kwargs.get("base_relief_z",45), base_depth=kwargs.get("base_depth", 12),
+        foot=kwargs.get("foot", 32.5), anchor_z=kwargs.get("anchor_z", 6),
+        key_width=kwargs.get("key_width", 15), key_height=kwargs.get("key_height", 6),
+        tab_seat=kwargs.get("tab_seat", 7.5), anchor_length=kwargs.get("anchor_length", 25),
+        wheel_radius=kwargs.get("wheel_radius", 6.0), grip_radius=kwargs.get("grip_radius", 16.4),
+        shoulder=kwargs.get("shoulder", 0.8), overhang=kwargs.get("overhang", True),
+        wheel_depth=kwargs.get("wheel_depth", 9.6), nut_seat=kwargs.get("nut_seat", 5.6),
+        drive_length=kwargs.get("drive_length", 25), drive_angle=kwargs.get("drive_angle", 45),
+        station=kwargs.get("station", 17.9), shoe_clearance=kwargs.get("shoe_clearance", 0.80),
+        kick_depth=kick_depth, retainer_depth=kwargs.get("retainer_depth", 4.4),
+        pocket_floor=pocket_floor, travel=travel, hub_radius=kwargs.get("hub_radius", 27.25),
+        head_height=head_height, clip_web=clip_web, key_nut_height=kwargs.get("key_nut_height",5),
+        guide_clearance=kwargs.get("guide_clearance",0.14), floor_gap=kwargs.get("floor_gap",0.2),
+        outer_play=kwargs.get("outer_play", 0.10),
+        detent_radius=kwargs.get("detent_radius", 34.4), ball_r=ball_r,
+        socket_r=socket_r, ball_h=ball_h, socket_h=socket_h,
+        ball_curve=ball_curve, socket_curve=socket_curve, ledge=kwargs.get("ledge", 3.8),
+        head_radius=kwargs.get("head_radius", 5.85), pad_top=kwargs.get("pad_top", round(12 + spacer_height, 3)),
+        fit=kwargs.get("fit", 0.0), axial_play=kwargs.get("axial_play", 0.0),
         document_oobb_development=kwargs.get("document_oobb_development", True),
-        development_note=kwargs.get("development_note", "Adjusted the mounting recess for clearance under the centred upright."),
+        development_note=kwargs.get("development_note", "7 mm clip with a 3 mm web, full outline spacer recess and sliding M6 key nut. Twin tilt pairs one lock with a free 6810 holder."),
         run_scad=True, run_solidcraft=False, taxonomy_1="oobb", taxonomy_2="part",
         taxonomy_3="holder", taxonomy_4="bearing",
         taxonomy_6="6810_bearing_size",
@@ -71,53 +93,58 @@ def mechanisms(**kwargs):
     pan.append(piece("retainer", 1, 0, -106))
 
     tilt = []
-    for side, x in (("left", -43), ("right", 43)):
-        tilt.append(piece("back", 1, x, 45, side))
-        tilt.append(piece("front", 1, x, -45, side))
-        tilt.append(piece("retainer", 1, x, -122, side))
-    tilt.append(piece("base", 2, -53, 50))
-    tilt.append(piece("insert", 2, -76, -48, "left"))
-    tilt.append(piece("insert", 2, -13, -48, "right"))
-    tilt.append(piece("dial", 2, 50, 65, "left"))
-    tilt.append(piece("dial", 2, 50, 0, "right"))
-
-    tilt.append(piece("latch", 2, 46, -46, "left"))
-    tilt.append(piece("latch", 2, 46, -76, "right"))
-    tilt.append(piece("wheel", 2, -83, -111, "left"))
-    tilt.append(piece("wheel", 2, -48, -111, "right"))
-
+    tilt.append(piece("plain_back", 1, -56, 42, "left"))
+    tilt.append(piece("plain_front", 1, -56, -42, "left"))
+    tilt.append(piece("back", 1, 56, 42, "right"))
+    tilt.append(piece("front", 1, 56, -42, "right"))
+    tilt.append(piece("base", 1, 0, -120))
+    tilt.append(piece("plain_inner", 2, -68, 35, "left"))
+    tilt.append(piece("plain_outer", 2, -68, -35, "left"))
+    tilt.append(piece("retainer", 2, 0, 35, "right"))
+    tilt.append(piece("insert", 2, 0, -35, "right"))
+    tilt.append(piece("dial", 2, 67, 35, "right"))
+    tilt.append(piece("latch", 2, 65, -23, "right"))
+    tilt.append(piece("wheel", 2, 65, -64, "right"))
 
     single = []
-    single.append(piece("back", 1, -50, 45))
-    single.append(piece("front", 1, 40, 45))
+    single.append(piece("back", 1, -56, 45))
+    single.append(piece("front", 1, 56, 45))
     single.append(piece("base", 1, -52, -42))
     single.append(piece("insert", 1, 19, -34))
     single.append(piece("dial", 1, 80, -34))
-    single.append(piece("retainer", 1, 7, -93))
+    single.append(piece("retainer", 1, 16, -98))
     single.append(piece("latch", 1, 59, -83))
-    single.append(piece("wheel", 1, 94, -84))
+    single.append(piece("wheel", 1, 96, -78))
 
     steps = []
-    steps.append("Place the rear housing half with its bearing seat up.")
+    steps.append("Place the dimpled rear housing half with the sockets down and the bearing seat up.")
     steps.append("Seat the 50 × 65 × 7 mm 6810 bearing.")
-    steps.append("Close the housing with the dimpled face out. Fit four M3 × 12 countersunk screws and nuts per bearing.")
-    steps.append("Seat three M3 nuts in the rear retainer. Feed the black wheel through the notch from the insert side with its flange against the insert.")
-    steps.append("Align the M3 holes of the insert with the retainer nuts. Feed the insert through the bearing from inside.")
-    steps.append("Align the front cover with the diagonal lock opening. Fit three M3 × 16 countersunk screws through to the retainer nuts.")
-    steps.append("Fit the M4 nut into the outer side of the yellow stem. Slide the keyed stem into the upper-left opening on the flat face.")
-    steps.append("Feed the M4 × 12 hex bolt through the flush wheel into the stem nut. Start the thread and turn the wheel until all six domes seat.")
-    tilt_steps = steps.copy()
-    tilt_steps.append("Face the wheels inward. Fit four M6 × 12 socket screws from below and tighten the nuts in the open side notches.")
-    single_steps = steps.copy()
-    single_steps.append("Seat the upright on the centre step with the yellow lock upper left on the front and the wheel on the nut face. Fit two M6 × 12 screws from underneath and tighten the nuts in the side notches.")
+    steps.append("Fit the smooth front housing half. Fit four M3 × 12 countersunk screws and nuts per bearing.")
+    steps.append("Press three M3 nuts down to the shoulders in the hex pockets on the raised face of the black spacer.")
+    steps.append("Feed the insert through the bearing from the indexed side and align the spacer holes.")
+    steps.append("Place the black cover over the insert. Fit three M3 × 16 countersunk screws through to the black spacer. Keep the nuts seated against the flats while tightening.")
+    steps.append("Seat the fully threaded M6 × 25 hex bolt flush in the yellow clip. Thread an M6 nut against the 3 mm web. Back off only enough to align its flats with the black hex guide (less than one sixth of a turn). Slide the nut into the guide and the clip into the outline recess, domes towards the sockets.")
+    steps.append("Seat the second M6 nut in the outer hex pocket of the black wheel. Hold the clip down and turn the wheel clockwise until the shoulder seats against the cover and the domes engage.")
     pan_steps = steps.copy()
-    pan_steps[4] = "Seat five M6 nuts in the flats at the bottom of the crossed rear channels before closing it against the retainer. " + steps[4]
+    steps[5] += " Use the same pan insert. Seat payload nuts in the crossed channels before fitting the wheel, or use M6 hex heads from this side."
+    tilt_steps = steps.copy()
+    tilt_steps[1] = "Seat one 50 × 65 × 7 mm 6810 bearing in each frame."
+    tilt_steps[0] = "Place the plain left and indexed right inner frames with their bearing seats up. Only the right side has indexing sockets."
+    tilt_steps[2] = "Fit the matching outer frames. Use four M3 × 12 countersunk screws and nuts per frame. Alternate the head faces on the plain holder."
+    tilt_steps[3] += " This spacer belongs only on the right."
+    tilt_steps[4] += " On the left, seat the inner half of the standard hub in the bearing."
+    tilt_steps[5] += " On the left, fit the other standard hub half with two M3 × 12 countersunk screws and nuts from opposite faces."
+    tilt_steps.append("Stand the free 6810 holder on the left and the locking pan unit on the right with its wheel outside. Engage the 15 mm keys. Fit four M6 × 25 socket screws from the outside into the nuts in the base windows.")
+    single_steps = steps.copy()
+    single_steps.append("Stand one 7 × 5 pan unit on its notched short end. Lower it over the central 15 mm key between the two halves of the base. Hold the M6 nuts in the open through-slots and insert two M6 × 55 socket screws horizontally from the wheel side.")
+    pan_steps[4] += " Press the mounting nuts into the hex seats in the black crossed channels. Use all five for the twin base or only the two on the horizontal axis for the single base. Keep the nuts seated until the base screws are threaded."
+    pan_steps[7] += " Turn the pan over with the raised black face on top."
     ddict_parts = []
     ddict_parts.append(dict(defaults, oobb_type="pan", width=width, height=height, depth=12, pieces=pan, steps=pan_steps,
                             taxonomy_5="pan", taxonomy_7=f"{width}_width", taxonomy_8=f"{height}_height", taxonomy_9="12_depth"))
     ddict_parts.append(dict(defaults, oobb_type="tilt", width=side_width, height=across, depth=tall*pitch, pieces=tilt, steps=tilt_steps,
                             taxonomy_5="tilt", taxonomy_7=f"{side_width}_width", taxonomy_8=f"{across}_height", taxonomy_9=f"{tall*pitch}_depth"))
-    ddict_parts.append(dict(defaults, oobb_type="tilt", single=True, mount_seat=kwargs.get("single_mount_seat",2.1),
+    ddict_parts.append(dict(defaults, oobb_type="tilt", single=True, anchor_length=kwargs.get("single_anchor_length", 55), tab_seat=kwargs.get("single_tab_seat", 6), mount_seat=kwargs.get("single_mount_seat",2.1),
                             width=side_width, height=narrow, depth=tall*pitch,
                             pieces=single, steps=single_steps, taxonomy_5="tilt_single",
                             taxonomy_7=f"{side_width}_width", taxonomy_8=f"{narrow}_height", taxonomy_9=f"{tall*pitch}_depth"))
@@ -125,7 +152,7 @@ def mechanisms(**kwargs):
 
 
 def piece(role, plate, x, y, side=""):
-    slot = 3 if role == "latch" else 2 if role in ("base", "front", "back", "retainer") else 1
+    slot = 3 if role == "latch" else 2 if role in ("base", "front", "back", "plain_front", "plain_back") else 1
     return dict(role=role, plate=plate, x=x, y=y, side=side, slot=slot)
 
 

@@ -1,8 +1,12 @@
-anchor_length: 12
-axial_play: 0.16
-axis_z: 45
-ball_r: 1.05
-base_depth: 9
+anchor_length: 25
+anchor_z: 6
+axial_play: 0.0
+axis_z: 52.5
+ball_curve: 2.625
+ball_h: 1.05
+ball_r: 2.1
+base_depth: 12
+base_relief_z: 45
 bearing_size: '6810'
 bip_39_2_word_array:
 - tip
@@ -34,27 +38,34 @@ bip_39_full_no_space: tipagainenabletriggerpillorbitcraterslowcanoecanoegospelno
 bip_39_full_space: tip again enable trigger pill orbit crater slow canoe canoe gospel
     north
 bip_39_full_underscore: tip_again_enable_trigger_pill_orbit_crater_slow_canoe_canoe_gospel_north
+clip_web: 3.0
 depth: 12
-detent_radius: 35.1
-development_note: Adjusted the mounting recess for clearance under the centred upright.
+detent_radius: 34.4
+development_note: 7 mm clip with a 3 mm web, full outline spacer recess and sliding
+    M6 key nut. Twin tilt pairs one lock with a free 6810 holder.
 directory: parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
 document_oobb_development: true
 drive_angle: 45
-drive_length: 12
-fit: 0.16
-flange_radius: 7.1
-foot: 31
-guide_radius: 11.3
+drive_length: 25
+fit: 0.0
+floor_gap: 0.2
+foot: 32.5
+grip_radius: 16.4
+guide_clearance: 0.14
+head_height: 4.0
 head_radius: 5.85
-head_seat: 3.4
 height: 5
+hub_radius: 27.25
 id: oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
 id_no_class: oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
 id_no_size: oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
 id_no_type: oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
 index_degrees: 10
-kick_top: 16.8
-ledge: 0.8
+key_height: 6
+key_nut_height: 5
+key_width: 15
+kick_depth: 7.0
+ledge: 3.8
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
@@ -75,34 +86,46 @@ name_no_type: Oobb Part Holder Bearing Pan 6810 Bearing Size 7 Width 5 Height 12
 name_proper: Oobb Part Holder Bearing Pan 6810 Bearing Size 7 Width 5 Height 12 Depth
 name_space: oobb part holder bearing pan 6810 bearing size 7 width 5 height 12 depth
 name_upper: OOBB PART HOLDER BEARING PAN 6810 BEARING SIZE 7 WIDTH 5 HEIGHT 12 DEPTH
-nut_z: 4.9
+nut_seat: 5.6
 oobb_details:
-    anchor_length: 12
-    axial_play: 0.16
-    axis_z: 45
-    ball_r: 1.05
-    base_depth: 9
+    anchor_length: 25
+    anchor_z: 6
+    axial_play: 0.0
+    axis_z: 52.5
+    ball_curve: 2.625
+    ball_h: 1.05
+    ball_r: 2.1
+    base_depth: 12
+    base_relief_z: 45
     bearing_size: '6810'
+    clip_web: 3.0
     depth: 12
-    detent_radius: 35.1
-    development_note: Adjusted the mounting recess for clearance under the centred
-        upright.
+    detent_radius: 34.4
+    development_note: 7 mm clip with a 3 mm web, full outline spacer recess and sliding
+        M6 key nut. Twin tilt pairs one lock with a free 6810 holder.
     document_oobb_development: true
     drive_angle: 45
-    drive_length: 12
-    fit: 0.16
-    flange_radius: 7.1
-    foot: 31
-    guide_radius: 11.3
+    drive_length: 25
+    fit: 0.0
+    floor_gap: 0.2
+    foot: 32.5
+    grip_radius: 16.4
+    guide_clearance: 0.14
+    head_height: 4.0
     head_radius: 5.85
-    head_seat: 3.4
     height: 5
+    hub_radius: 27.25
     index_degrees: 10
-    kick_top: 16.8
-    ledge: 0.8
-    nut_z: 4.9
+    key_height: 6
+    key_nut_height: 5
+    key_width: 15
+    kick_depth: 7.0
+    ledge: 3.8
+    nut_seat: 5.6
     oobb_type: pan
-    pad_top: 27.5
+    outer_play: 0.1
+    overhang: true
+    pad_top: 21.2
     pieces: &id003
     -   plate: 1
         role: back
@@ -143,32 +166,46 @@ oobb_details:
     -   plate: 1
         role: retainer
         side: ''
-        slot: 2
+        slot: 1
         x: 0
         y: -106
     pitch: 15
+    plate_height: 5
+    plate_width: 7
+    pocket_floor: 1.0
     retainer_depth: 4.4
     run_scad: true
     run_solidcraft: false
-    socket_r: 1.25
-    station: 18.55
-    stem_radius: 5.3
+    shoe_clearance: 0.8
+    shoulder: 0.8
+    socket_curve: 3.125
+    socket_h: 1.25
+    socket_r: 2.5
+    station: 17.9
     steps: &id004
-    - Place the rear housing half with its bearing seat up.
+    - Place the dimpled rear housing half with the sockets down and the bearing seat
+        up.
     - "Seat the 50 \xD7 65 \xD7 7 mm 6810 bearing."
-    - "Close the housing with the dimpled face out. Fit four M3 \xD7 12 countersunk\
-        \ screws and nuts per bearing."
-    - Seat three M3 nuts in the rear retainer. Feed the black wheel through the notch
-        from the insert side with its flange against the insert.
-    - Seat five M6 nuts in the flats at the bottom of the crossed rear channels before
-        closing it against the retainer. Align the M3 holes of the insert with the
-        retainer nuts. Feed the insert through the bearing from inside.
-    - "Align the front cover with the diagonal lock opening. Fit three M3 \xD7 16\
-        \ countersunk screws through to the retainer nuts."
-    - Fit the M4 nut into the outer side of the yellow stem. Slide the keyed stem
-        into the upper-left opening on the flat face.
-    - "Feed the M4 \xD7 12 hex bolt through the flush wheel into the stem nut. Start\
-        \ the thread and turn the wheel until all six domes seat."
+    - "Fit the smooth front housing half. Fit four M3 \xD7 12 countersunk screws and\
+        \ nuts per bearing."
+    - Press three M3 nuts down to the shoulders in the hex pockets on the raised face
+        of the black spacer.
+    - Feed the insert through the bearing from the indexed side and align the spacer
+        holes. Press the mounting nuts into the hex seats in the black crossed channels.
+        Use all five for the twin base or only the two on the horizontal axis for
+        the single base. Keep the nuts seated until the base screws are threaded.
+    - "Place the black cover over the insert. Fit three M3 \xD7 16 countersunk screws\
+        \ through to the black spacer. Keep the nuts seated against the flats while\
+        \ tightening."
+    - "Seat the fully threaded M6 \xD7 25 hex bolt flush in the yellow clip. Thread\
+        \ an M6 nut against the 3 mm web. Back off only enough to align its flats\
+        \ with the black hex guide (less than one sixth of a turn). Slide the nut\
+        \ into the guide and the clip into the outline recess, domes towards the sockets."
+    - Seat the second M6 nut in the outer hex pocket of the black wheel. Hold the
+        clip down and turn the wheel clockwise until the shoulder seats against the
+        cover and the domes engage. Turn the pan over with the raised black face on
+        top.
+    tab_seat: 7.5
     taxonomy_1: oobb
     taxonomy_2: part
     taxonomy_3: holder
@@ -178,8 +215,9 @@ oobb_details:
     taxonomy_7: 7_width
     taxonomy_8: 5_height
     taxonomy_9: 12_depth
-    wheel_depth: 6.2
-    wheel_radius: 6.15
+    travel: 1.1
+    wheel_depth: 9.6
+    wheel_radius: 6.0
     width: 7
 oobb_type: pan
 oomlout_ai_roboclick_1:
@@ -189,30 +227,41 @@ oomlout_ai_roboclick_1:
         convert_to_pdf: false
         convert_to_png: false
         dict_data:
-            anchor_length: 12
-            axial_play: 0.16
-            axis_z: 45
-            ball_r: 1.05
-            base_depth: 9
+            anchor_length: 25
+            anchor_z: 6
+            axial_play: 0.0
+            axis_z: 52.5
+            ball_curve: 2.625
+            ball_h: 1.05
+            ball_r: 2.1
+            base_depth: 12
+            base_relief_z: 45
             bearing_size: '6810'
+            clip_web: 3.0
             depth: 12
-            detent_radius: 35.1
-            development_note: Adjusted the mounting recess for clearance under the
-                centred upright.
+            detent_radius: 34.4
+            development_note: 7 mm clip with a 3 mm web, full outline spacer recess
+                and sliding M6 key nut. Twin tilt pairs one lock with a free 6810
+                holder.
             directory: parts\oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
             document_oobb_development: true
             drive_angle: 45
-            drive_length: 12
-            fit: 0.16
-            flange_radius: 7.1
-            foot: 31
-            guide_radius: 11.3
+            drive_length: 25
+            fit: 0.0
+            floor_gap: 0.2
+            foot: 32.5
+            grip_radius: 16.4
+            guide_clearance: 0.14
+            head_height: 4.0
             head_radius: 5.85
-            head_seat: 3.4
             height: 5
+            hub_radius: 27.25
             index_degrees: 10
-            kick_top: 16.8
-            ledge: 0.8
+            key_height: 6
+            key_nut_height: 5
+            key_width: 15
+            kick_depth: 7.0
+            ledge: 3.8
             name: oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
             name_proper: Oobb Part Holder Bearing Pan 6810 Bearing Size 7 Width 5
                 Height 12 Depth
@@ -220,34 +269,47 @@ oomlout_ai_roboclick_1:
                 12 depth
             name_upper: OOBB PART HOLDER BEARING PAN 6810 BEARING SIZE 7 WIDTH 5 HEIGHT
                 12 DEPTH
-            nut_z: 4.9
+            nut_seat: 5.6
             oobb_details:
-                anchor_length: 12
-                axial_play: 0.16
-                axis_z: 45
-                ball_r: 1.05
-                base_depth: 9
+                anchor_length: 25
+                anchor_z: 6
+                axial_play: 0.0
+                axis_z: 52.5
+                ball_curve: 2.625
+                ball_h: 1.05
+                ball_r: 2.1
+                base_depth: 12
+                base_relief_z: 45
                 bearing_size: '6810'
+                clip_web: 3.0
                 depth: 12
-                detent_radius: 35.1
-                development_note: Adjusted the mounting recess for clearance under
-                    the centred upright.
+                detent_radius: 34.4
+                development_note: 7 mm clip with a 3 mm web, full outline spacer recess
+                    and sliding M6 key nut. Twin tilt pairs one lock with a free 6810
+                    holder.
                 document_oobb_development: true
                 drive_angle: 45
-                drive_length: 12
-                fit: 0.16
-                flange_radius: 7.1
-                foot: 31
-                guide_radius: 11.3
+                drive_length: 25
+                fit: 0.0
+                floor_gap: 0.2
+                foot: 32.5
+                grip_radius: 16.4
+                guide_clearance: 0.14
+                head_height: 4.0
                 head_radius: 5.85
-                head_seat: 3.4
                 height: 5
+                hub_radius: 27.25
                 index_degrees: 10
-                kick_top: 16.8
-                ledge: 0.8
-                nut_z: 4.9
+                key_height: 6
+                key_nut_height: 5
+                key_width: 15
+                kick_depth: 7.0
+                ledge: 3.8
+                nut_seat: 5.6
                 oobb_type: pan
-                pad_top: 27.5
+                outer_play: 0.1
+                overhang: true
+                pad_top: 21.2
                 pieces: &id001
                 -   plate: 1
                     role: back
@@ -288,34 +350,48 @@ oomlout_ai_roboclick_1:
                 -   plate: 1
                     role: retainer
                     side: ''
-                    slot: 2
+                    slot: 1
                     x: 0
                     y: -106
                 pitch: 15
+                plate_height: 5
+                plate_width: 7
+                pocket_floor: 1.0
                 retainer_depth: 4.4
                 run_scad: true
                 run_solidcraft: false
-                socket_r: 1.25
-                station: 18.55
-                stem_radius: 5.3
+                shoe_clearance: 0.8
+                shoulder: 0.8
+                socket_curve: 3.125
+                socket_h: 1.25
+                socket_r: 2.5
+                station: 17.9
                 steps: &id002
-                - Place the rear housing half with its bearing seat up.
+                - Place the dimpled rear housing half with the sockets down and the
+                    bearing seat up.
                 - "Seat the 50 \xD7 65 \xD7 7 mm 6810 bearing."
-                - "Close the housing with the dimpled face out. Fit four M3 \xD7 12\
-                    \ countersunk screws and nuts per bearing."
-                - Seat three M3 nuts in the rear retainer. Feed the black wheel through
-                    the notch from the insert side with its flange against the insert.
-                - Seat five M6 nuts in the flats at the bottom of the crossed rear
-                    channels before closing it against the retainer. Align the M3
-                    holes of the insert with the retainer nuts. Feed the insert through
-                    the bearing from inside.
-                - "Align the front cover with the diagonal lock opening. Fit three\
-                    \ M3 \xD7 16 countersunk screws through to the retainer nuts."
-                - Fit the M4 nut into the outer side of the yellow stem. Slide the
-                    keyed stem into the upper-left opening on the flat face.
-                - "Feed the M4 \xD7 12 hex bolt through the flush wheel into the stem\
-                    \ nut. Start the thread and turn the wheel until all six domes\
-                    \ seat."
+                - "Fit the smooth front housing half. Fit four M3 \xD7 12 countersunk\
+                    \ screws and nuts per bearing."
+                - Press three M3 nuts down to the shoulders in the hex pockets on
+                    the raised face of the black spacer.
+                - Feed the insert through the bearing from the indexed side and align
+                    the spacer holes. Press the mounting nuts into the hex seats in
+                    the black crossed channels. Use all five for the twin base or
+                    only the two on the horizontal axis for the single base. Keep
+                    the nuts seated until the base screws are threaded.
+                - "Place the black cover over the insert. Fit three M3 \xD7 16 countersunk\
+                    \ screws through to the black spacer. Keep the nuts seated against\
+                    \ the flats while tightening."
+                - "Seat the fully threaded M6 \xD7 25 hex bolt flush in the yellow\
+                    \ clip. Thread an M6 nut against the 3 mm web. Back off only enough\
+                    \ to align its flats with the black hex guide (less than one sixth\
+                    \ of a turn). Slide the nut into the guide and the clip into the\
+                    \ outline recess, domes towards the sockets."
+                - Seat the second M6 nut in the outer hex pocket of the black wheel.
+                    Hold the clip down and turn the wheel clockwise until the shoulder
+                    seats against the cover and the domes engage. Turn the pan over
+                    with the raised black face on top.
+                tab_seat: 7.5
                 taxonomy_1: oobb
                 taxonomy_2: part
                 taxonomy_3: holder
@@ -325,20 +401,30 @@ oomlout_ai_roboclick_1:
                 taxonomy_7: 7_width
                 taxonomy_8: 5_height
                 taxonomy_9: 12_depth
-                wheel_depth: 6.2
-                wheel_radius: 6.15
+                travel: 1.1
+                wheel_depth: 9.6
+                wheel_radius: 6.0
                 width: 7
             oobb_type: pan
-            pad_top: 27.5
+            outer_play: 0.1
+            overhang: true
+            pad_top: 21.2
             pieces: *id001
             pitch: 15
+            plate_height: 5
+            plate_width: 7
+            pocket_floor: 1.0
             retainer_depth: 4.4
             run_scad: true
             run_solidcraft: false
-            socket_r: 1.25
-            station: 18.55
-            stem_radius: 5.3
+            shoe_clearance: 0.8
+            shoulder: 0.8
+            socket_curve: 3.125
+            socket_h: 1.25
+            socket_r: 2.5
+            station: 17.9
             steps: *id002
+            tab_seat: 7.5
             taxonomy_1: oobb
             taxonomy_10: ''
             taxonomy_11: ''
@@ -354,9 +440,10 @@ oomlout_ai_roboclick_1:
             taxonomy_7: 7_width
             taxonomy_8: 5_height
             taxonomy_9: 12_depth
+            travel: 1.1
             url_chat: ''
-            wheel_depth: 6.2
-            wheel_radius: 6.15
+            wheel_depth: 9.6
+            wheel_radius: 6.0
             width: 7
         dict_data_files: {}
         dict_data_files_exists: {}
@@ -366,16 +453,25 @@ oomlout_ai_roboclick_1:
     file_test: label_oomp.pdf
     retries_until_complete: 0
 oomp_key: oomp_oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
-pad_top: 27.5
+outer_play: 0.1
+overhang: true
+pad_top: 21.2
 pieces: *id003
 pitch: 15
+plate_height: 5
+plate_width: 7
+pocket_floor: 1.0
 retainer_depth: 4.4
 run_scad: true
 run_solidcraft: false
-socket_r: 1.25
-station: 18.55
-stem_radius: 5.3
+shoe_clearance: 0.8
+shoulder: 0.8
+socket_curve: 3.125
+socket_h: 1.25
+socket_r: 2.5
+station: 17.9
 steps: *id004
+tab_seat: 7.5
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''
@@ -517,7 +613,8 @@ taxonomy_9_upper_length_2: '12'
 taxonomy_9_upper_length_3: '12_'
 taxonomy_9_upper_length_4: 12_D
 taxonomy_9_upper_length_5: 12_DE
+travel: 1.1
 url_chat: ''
-wheel_depth: 6.2
-wheel_radius: 6.15
+wheel_depth: 9.6
+wheel_radius: 6.0
 width: 7

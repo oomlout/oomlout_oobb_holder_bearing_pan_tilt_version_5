@@ -22,6 +22,10 @@ def render(folder, data, **kwargs):
         views["hub_rear"] = "hub_rear"
     if data["oobb_type"] == "tilt":
         views["stacked"] = "stacked"
+        if not selected or "base" in selected:
+            jobs["base"] = {"teal": str(folder/"3dpr_base.stl")}
+    if data.get("single"):
+        views["both_faces"] = "both_faces"
     with ThreadPoolExecutor(max_workers=3) as pool:
         tasks = []
         for view, stem in views.items():
@@ -30,6 +34,8 @@ def render(folder, data, **kwargs):
             jobs[view] = {}
             scene = (folder/(stem + ".scad")).read_text(encoding="utf-8")
             for material, colour in (("teal","#00B1B7"), ("black","#17191B"), ("yellow","#FEC601"), ("steel","#B5BEC6")):
+                if view == "hub_rear" and material == "teal":
+                    continue
                 source = write(studio, view+"_"+material, scene.replace('layer = "";',f'layer = "{colour}";'))
                 tasks.append(pool.submit(export_stl,source))
                 jobs[view][material] = str(source.with_suffix(".stl"))
@@ -37,9 +43,9 @@ def render(folder, data, **kwargs):
             job.result()
     if not jobs:
         return
-    config = studio/"views.json"
+    config = studio/("base.json" if set(jobs)=={"base"} else "views.json")
     config.write_text(json.dumps(jobs))
-    log = studio/"blender.log"
+    log = studio/("base.log" if set(jobs)=={"base"} else "blender.log")
     with log.open("w") as out:
         result = subprocess.run([blender,"--background","--factory-startup","--python-exit-code","1",
                                  "--python",str(ROOT/"components/pan_tilt_views.py"),"--",str(config),str(folder)],

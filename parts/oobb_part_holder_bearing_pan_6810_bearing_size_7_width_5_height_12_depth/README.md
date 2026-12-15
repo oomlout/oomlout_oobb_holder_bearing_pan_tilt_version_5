@@ -1,8 +1,8 @@
 # Pan · 7 × 5
 
-The 105 × 75 × 12 mm housing has 22 exterior M6 holes. The five raised pads finish 27.5 mm above its underside. The two rounded nut channels meet at the centre. Push each nut into the deeper hex seat so it cannot turn. The rear retainer projects 4.4 mm below the housing. Leave access underneath to turn the wheel.
+The 105 × 75 × 12 mm housing has 11 full-pitch exterior M6 holes and two M6 anchor holes at the notched end. Mount the tilt on the flat black spacer 21.2 mm above the underside. The black insert seats the M6 nuts. The wheel needs 9.6 mm below the housing plus room for fingers. Keep the mounting nuts in place while turning the assembly over. It can help to start the base screws with the wheel side facing up.
 
-Viewed from the front at zero, the yellow lock sits 45° left of vertical. The recessed wheel sits behind it on the nut face. Two perpendicular rows of three M6 holes share the centre. The other three corners carry M3 through holes. All use the 15 mm grid.
+The 9.2 mm black spacer has straight M6 holes and three hexagonal M3 nut seats. Each nut seat has two 0.2 mm overhang steps at the screw hole. The yellow clamp stands 8 mm above the housing when locked and 9.1 mm when released. The 32.8 mm black grip extends 1.8 mm past the bearing rim and rises 9.6 mm above the black cover. Two rows of three M6 holes share the centre. Four M3 holes sit at the row midpoints and three at the free corners. Use adjacent holes as alternatives where heads would overlap.
 
 [![Assembled mechanism](assembled.png)](assembly.scad)
 
@@ -10,53 +10,57 @@ Viewed from the front at zero, the yellow lock sits 45° left of vertical. The r
 
 ## Print
 
-Print the [complete layout](3dpr.stl) once. The 3MF uses a 0.4 mm nozzle, 0.2 mm layers and four walls. Check the 36 hemispherical sockets and remove loose strands before fitting the latch.
+Print the [complete layout](3dpr.stl) once. The 3MF uses a 0.4 mm nozzle, 0.2 mm layers and four walls. Print the wheel with the wide face down and the yellow piece with its open bolt-head pocket down. Both hex recesses use two 0.2 mm bridge layers. Check the 36 shallow spherical sockets and remove loose strands before fitting the latch.
 
 | Piece | Copies | Individual files |
 | --- | ---: | --- |
-| Back | 1 | [SCAD](3dpr_back.scad) · [STL](3dpr_back.stl) |
-| Indexed housing | 1 | [SCAD](3dpr_front.scad) · [STL](3dpr_front.stl) |
+| Indexed rear housing | 1 | [SCAD](3dpr_back.scad) · [STL](3dpr_back.stl) |
+| Front housing | 1 | [SCAD](3dpr_front.scad) · [STL](3dpr_front.stl) |
 | Insert | 1 | [SCAD](3dpr_insert.scad) · [STL](3dpr_insert.stl) |
 | Front cover | 1 | [SCAD](3dpr_dial.scad) · [STL](3dpr_dial.stl) |
 | Yellow kick | 1 | [SCAD](3dpr_latch.scad) · [STL](3dpr_latch.stl) |
 | Black thumbwheel | 1 | [SCAD](3dpr_wheel.scad) · [STL](3dpr_wheel.stl) |
-| Teal drive retainer | 1 | [SCAD](3dpr_retainer.scad) · [STL](3dpr_retainer.stl) |
+| Black spacer | 1 | [SCAD](3dpr_retainer.scad) · [STL](3dpr_retainer.stl) |
 
 ## Hardware
 
 - 1 × 6810 bearing, 50 × 65 × 7 mm
-- 4 × M3 × 12 countersunk screws for the housing
-- 3 × M3 × 16 countersunk screws for the front cover and retainer
+- 4 × M3 × 12 countersunk screws for the housing halves and any free hub
+- 3 × M3 × 16 countersunk screws for the lock cover and black spacer
 - 7 × M3 nuts
-- 1 × M4 × 12 fully threaded hex bolt for each lock, 0.7 mm pitch, head 7 mm across flats and 2.8 mm high
-- 1 × M4 nut, 7 mm across flats and 3.2 mm thick, one per sliding stem
-- 5 × M6 nuts, 10 mm across flats and 5 mm thick, for the tilt base
+- 1 × M6 × 25 hex bolt, fully threaded, 1 mm pitch, head 10 mm across flats and 4 mm high
+- 2 × M6 nuts, 10 mm across flats and 5 mm thick, one under the clip and one in the wheel
+- 2 × M6 nuts for the single base or 5 × M6 nuts for the twin base, 10 mm across flats and 5 mm thick
 
 ## Assembly
 
 [![Exploded mechanism](exploded.png)](exploded.scad)
 
-1. [Step 1](step_01.scad) · Place the rear housing half with its bearing seat up.
+1. [Step 1](step_01.scad) · Place the dimpled rear housing half with the sockets down and the bearing seat up.
 2. [Step 2](step_02.scad) · Seat the 50 × 65 × 7 mm 6810 bearing.
-3. [Step 3](step_03.scad) · Close the housing with the dimpled face out. Fit four M3 × 12 countersunk screws and nuts per bearing.
-4. [Step 4](step_04.scad) · Seat three M3 nuts in the rear retainer. Feed the black wheel through the notch from the insert side with its flange against the insert.
-5. [Step 5](step_05.scad) · Seat five M6 nuts in the flats at the bottom of the crossed rear channels before closing it against the retainer. Align the M3 holes of the insert with the retainer nuts. Feed the insert through the bearing from inside.
-6. [Step 6](step_06.scad) · Align the front cover with the diagonal lock opening. Fit three M3 × 16 countersunk screws through to the retainer nuts.
-7. [Step 7](step_07.scad) · Fit the M4 nut into the outer side of the yellow stem. Slide the keyed stem into the upper-left opening on the flat face.
-8. [Step 8](step_08.scad) · Feed the M4 × 12 hex bolt through the flush wheel into the stem nut. Start the thread and turn the wheel until all six domes seat.
+3. [Step 3](step_03.scad) · Fit the smooth front housing half. Fit four M3 × 12 countersunk screws and nuts per bearing.
+4. [Step 4](step_04.scad) · Press three M3 nuts down to the shoulders in the hex pockets on the raised face of the black spacer.
+5. [Step 5](step_05.scad) · Feed the insert through the bearing from the indexed side and align the spacer holes. Press the mounting nuts into the hex seats in the black crossed channels. Use all five for the twin base or only the two on the horizontal axis for the single base. Keep the nuts seated until the base screws are threaded.
+6. [Step 6](step_06.scad) · Place the black cover over the insert. Fit three M3 × 16 countersunk screws through to the black spacer. Keep the nuts seated against the flats while tightening.
+7. [Step 7](step_07.scad) · Seat the fully threaded M6 × 25 hex bolt flush in the yellow clip. Thread an M6 nut against the 3 mm web. Back off only enough to align its flats with the black hex guide (less than one sixth of a turn). Slide the nut into the guide and the clip into the outline recess, domes towards the sockets.
+8. [Step 8](step_08.scad) · Seat the second M6 nut in the outer hex pocket of the black wheel. Hold the clip down and turn the wheel clockwise until the shoulder seats against the cover and the domes engage. Turn the pan over with the raised black face on top.
 
-[![Rear of the hub with flush wheel](hub_rear.png)](hub_rear.scad)
+[![Yellow clamp in the black spacer](hub_rear.png)](hub_rear.scad)
 
 [![Exploded lock](drive_exploded.png)](drive_exploded.scad)
 
-[![Section through the single nut and open wheel](lock_section.png)](lock_section.scad)
+[![Section through the clip, sliding key nut and wheel nut](lock_section.png)](lock_section.scad)
 
 ## Adjust the angle
 
-Support the moving part. Reach through the notch and turn the black wheel anticlockwise about 2.3 turns, pressing the hex head gently towards the kick. Check that all six domes clear their sockets. Release both sides of the twin tilt before moving it. Align the next 10° stop and tighten clockwise by hand.
+Support the load. Turn the black wheel anticlockwise about 1.1 turns, viewed from the wheel. If the clamp stays seated, gently press the recessed bolt tip towards the yellow face. The twin tilt has one wheel on the right. The left hub turns freely. Align the next 10° stop and tighten clockwise by hand.
 
-The wheel flange sits between the rear retainer and the insert. A single M4 nut slides with the yellow stem inside the insert. During release the nut reaches 9.7 mm from the rear of the 12 mm housing. The screw tip reaches 11 mm. Avoid unscrewing it completely because the kick and bolt can come free.
+The M6 × 25 bolt head sits flush in a 4 mm deep hex recess. The remaining 3 mm of yellow material has a round M6 clearance hole. The black spacer has an 8.4 mm deep recess matching the entire clip outline. At its floor the first M6 nut enters a sliding hex guide that continues into the insert. This nut still engages 3.7 mm of the guide when released.
 
-The 36 hemispherical sockets sit on a 35.1 mm radius. Each 1.25 mm radius socket accepts a 1.05 mm radius dome. This leaves a 1.35 mm gap to the outside of the 6810 bearing. The full housing face remains between adjacent sockets. Check the fit on a print before relying on the rounded stops under load.
+The 9.6 mm wheel turns a second nut in its 5.6 mm deep hex recess. The wheel rests on the flat black cover with 0.8 mm clearance beneath the rim. The bolt tip stays 0.6 mm inside the wheel when locked, with 3.9 mm thread engagement after release.
+
+The larger 4.2 mm bumps stand 1.05 mm high. The matching 5 mm sockets are 1.25 mm deep. Their parent sphere radii are 2.625 and 3.125 mm. Allow for light contact on release. The nominal clearances are 0.05 mm over the housing and 0.1 mm under a flat payload.
+
+The locking 6810 insert measures 50 mm across. Its seat is 7 mm deep and 65.2 mm across. The insert and depth match the OOBB 6810 holder. The tighter housing gives 0.1 mm radial clearance. Check the fit of one set before printing multiples.
 
 The [mesh checks](checks.json) test aligned and halfway positions. Verify bearing play, tool access and tooth engagement on a print before applying a load. Hardware in the CAD is simplified. Payload and external mounting hardware are application-specific.

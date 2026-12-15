@@ -1,0 +1,324 @@
+{
+  "3dpr_1.scad": {
+    "note": "Moved the lock to 45 degrees. Added crossed M6 channels, M3 mounting holes, perimeter holes and a centred single upright option.",
+    "origin": "Generated",
+    "sha256": "ff568048b9c8d3144475c704cfd357e594f0efa7fa6549d059b869d782f0e0fc",
+    "captured_utc": "2026-12-15T17:01:55+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "3c7d4ccd58b02a01b6ec7dc9220cdcfc637744aebaa61b162e2b3592189e8dd1"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "4a47d6bb058b7071810a0547bfbb26c11191d132139b533270fbf456ef950987"
+    }
+  },
+  "3dpr_2.scad": {
+    "note": "Adjusted the mounting recess for clearance under the centred upright.",
+    "origin": "Generated",
+    "sha256": "4416c80fdb356b53d7f7ce7fea8c6e8d329adb91b8bf7a9a898abc920651fba3",
+    "captured_utc": "2026-12-15T17:06:04+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "937a474488f70aaae7954976c94f95bbad7ecbf499cb89aa90cabdf281fc2868"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "74ad5820b5c743e321432e36893bb9f2498b97e4015dc96a8b5a2632d90256c8"
+    }
+  },
+  "3dpr_3.scad": {
+    "note": "Moved the clamp and indexing sockets to the teal side. Added four M3 midpoints and a raised, scalloped wheel on the black side.",
+    "origin": "Generated",
+    "sha256": "e667bbc46d990c533de0d68e170ba3fece9618bcdad68fb80bd790de3643e896",
+    "captured_utc": "2026-12-15T17:39:34+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "2a5953e174c75ca333cc8f568be546287e28939508d0189f30b9bf41f618b256"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "3d0502e4a41877fe1baf33310465d86b16d4109a6644cb8bf31877f9da28d518"
+    }
+  },
+  "3dpr_4.scad": {
+    "note": "Turned the M4 slot sideways so the nut slides in clear of the raised clamp rim.",
+    "origin": "Generated",
+    "sha256": "54da6735cd9ce78285255e65b8d0cf357c1679098511a83a408666a2080f580c",
+    "captured_utc": "2026-12-15T17:42:01+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "b415c962ab54e005be38944cf69c3eba32cd892332a12bdd3cb5b68bc5790d67"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "bc73e2d9db22543710b4dd481c1b31b1f89e65a26b7a41be2e157ba9e33e4a92"
+    }
+  },
+  "3dpr_5.scad": {
+    "note": "Added a 31.5 mm stepped wheel and bridged hex pockets. Matched the pan and tilt stacks with a raised teal face around the recessed clamp.",
+    "origin": "Generated",
+    "sha256": "4670a893b4c666f1ab410b58caedca95d624398071561259abb76515761f84cc",
+    "captured_utc": "2026-12-15T17:50:44+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "dc87b122b3cc6e5f22c2c9e2feee36253685c95537cb3d35bd637e97d07c41cb"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "7ff626d792ceb7909f7669580197dcd62e4f96d10d20b72ab7cfc3ffcfef3ebc"
+    }
+  },
+  "3dpr_6.scad": {
+    "note": "Recessed the yellow arm into the full-width teal hub and aligned the lower tilt M3 screws above the M6 anchors.",
+    "origin": "Generated",
+    "sha256": "567fd0b79d78e9ac73f8635efe77148c6b753c99c4c31ff83d2a501b6644eef4",
+    "captured_utc": "2026-12-15T17:52:37+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "2f2d1a7ddc594663419399722041cade2ee8d093cc00f3df74fe9f1a7dc8d9bc"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "5a24890cfad3c771a01ab966980ca3e7638c7a94bab5e99e131bd0a4b14d23ad"
+    }
+  },
+  "3dpr_7.scad": {
+    "note": "Switched the lock to M6 with a top-loading nut, bridged hex seats and clearance under a flat mounting plate. Adjusted tilt foot spacing to clear the detents.",
+    "origin": "Generated",
+    "sha256": "3c2a5a60a6cac2a1d74d5eb747e42e045d96bceacc437fada864b2c155632cb2",
+    "captured_utc": "2026-12-15T17:54:47+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "8c45bbbed563dad336187e42a5fd4a00f04cb3b2c7eb0211001e2f5742df5679"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "3c75547007ae93c594d4d3261764f97c846cbfae126a073073aebd7f4883427d"
+    }
+  },
+  "3dpr_8.scad": {
+    "note": "Recessed the M6 nut into the hub, shortened the lock bolt to 20 mm and lowered the yellow shoe to 4.6 mm. The raised face clears the released shoe.",
+    "origin": "Generated",
+    "sha256": "984e154da39c66ac4ffcdadc36b5f12cf446fda23f500fd9f045b7828e8992b3",
+    "captured_utc": "2026-12-15T17:56:04+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "17abbf02b871bebe5c689ff5e53138ea81232f383585657a5991071e80f216d6"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "268d366600d10808dddb8e2a68a01f03a91ae2ffc7da365563678f2360b58707"
+    }
+  },
+  "3dpr_9.scad": {
+    "note": "Side-load the tilt anchors through the uprights into integral base tabs. The M3 housing screws sit directly above the new M6 bolts.",
+    "origin": "Generated",
+    "sha256": "29cc0d2517aab390546a2e89b057f27305afdf1c337f406db876e1f2ba6c70dd",
+    "captured_utc": "2026-12-15T17:58:06+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "d60c43aaf0778fe254684da4fe5eed4adf4f6dcf9f1da02dd7ded7d17db1f401"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "ee79f48bbf45f88c8258638a3c333cbe068135b8952c749a1e4e6999b7e62825"
+    }
+  },
+  "3dpr_10.scad": {
+    "note": "Lowered the side screws into recessed feet. Removed the nut traps from the teal spacer and seated the pan nuts in the black insert.",
+    "origin": "Generated",
+    "sha256": "325dfe63f8247908f3277dda88234a49b9b73be349eaecde63c756e2a089be23",
+    "captured_utc": "2026-12-15T18:00:17+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "0975bf5335b5392e779ed559abca28aefa4bb10597a1266c7629d8f40603e3f6"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "ce6359adb5836a9fb1be328ecd6819832153b626e22db572b85e824a007ad1a1"
+    }
+  },
+  "3dpr_11.scad": {
+    "note": "Opened the low side channels to the top for driver clearance and seated the upright feet against the inside walls.",
+    "origin": "Generated",
+    "sha256": "4e843a54636852dede007ccf3abc13436f768113d663f5f6a566e725c516f437",
+    "captured_utc": "2026-12-15T18:01:02+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "237976dab01d5342865e01ed1337933e121cc7b3379c9b9f0171b7db9ae031d4"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "4f9c3b1665915fe5f4eefa8a91052146cd54db9bad4f7681a077c221e3cafd5e"
+    }
+  },
+  "3dpr_12.scad": {
+    "note": "Trimmed the common teal spacer to 6.8 mm for 0.6 mm clearance over the fully released yellow clamp.",
+    "origin": "Generated",
+    "sha256": "649325a7aea304883fe63205ec6eba9795e0386879f6f77516edf6d20c898b67",
+    "captured_utc": "2026-12-15T18:02:11+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "9f1f0bf6925a2ca7c42e2ea6bcebbbaab6c0a62c9db3cb84bb826aa421d5a999"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "455ca70eed13f472a91bf5f8f267a056b4cfaee31f0578124b6687b958d92f6c"
+    }
+  },
+  "3dpr_13.scad": {
+    "note": "Reduced the release stroke to 1.1 mm for 0.05 mm nominal clearance at the domes and trimmed the teal spacer to 5.8 mm.",
+    "origin": "Generated",
+    "sha256": "9692028d7e9b1ee7597e4fba3b66b065fccec39e8a220b58302cb2dad65b276e",
+    "captured_utc": "2026-12-15T18:02:50+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "146840800fce4d33298717043f900e758cc149e2e55bae8c91bb3ad3b5f4f4d3"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "e85485e608277ce8ad4061acf3715191da159f3e1aaeb078d19dc2a9bebb3856"
+    }
+  },
+  "3dpr_14.scad": {
+    "note": "Butted each upright flat against the base. Added a 15 mm centre key, open side windows for the M6 nuts and a full grid of clear base holes.",
+    "origin": "Generated",
+    "sha256": "996ee2ce553afb94578e7a089040957896c9ad78f0acb65ae87071d7104f2cf8",
+    "captured_utc": "2026-12-15T18:05:37+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "9e2f180141b0c71caa15432cb26da3b5ccfaed67cede5756c9f8438ba04505c7"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "f0be841ebd8a7aa8062d9bb0afbf095b93dd0b96fee737eb5fb6ca6a7a3cb2cf"
+    }
+  },
+  "3dpr_15.scad": {
+    "note": "Opened the tilt nut slots and centre keys through both faces. Kept full-depth M3 base holes and corrected the pan half-pitch holes to M3.",
+    "origin": "Generated",
+    "sha256": "d16e0d971c1373eed3482ee158266c3156a266f7d9a6f00006cba2f45eeb2c4a",
+    "captured_utc": "2026-12-15T18:10:50+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "e17f29eb698f0d58289e446d4a80a698341f08504758d8155b3a334754a4f21f"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "b8a3eb1b02d2edd37429b3baebf9d7ef844d700b3b63947aa813a920900656b9"
+    }
+  },
+  "3dpr_16.scad": {
+    "note": "Changed the three M3 nut seats in the teal spacer to hexagonal pockets while retaining the plain M6 bores.",
+    "origin": "Generated",
+    "sha256": "34878fdd0b015259add9f8cb95d9cb4499e943bfa6318e2a4b950c853276b377",
+    "captured_utc": "2026-12-15T18:11:43+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "d916908d7e0ba62134e8c5fbe12ce8dd4e4e43d635e16b9fe3134fde2828f23b"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "bdf1852fcb52c4c6a151676241a0644ee6ecee598c760b8e4c0759329d0e01bb"
+    }
+  },
+  "3dpr_17.scad": {
+    "note": "Enabled the two 0.2 mm overhang steps on each M3 hex pocket in the teal spacer.",
+    "origin": "Generated",
+    "sha256": "704cc947f647c4d1b907a1ed07f376eea8e0a3a93d1f7e5a4b3bf83c0f0e1fc4",
+    "captured_utc": "2026-12-15T18:13:39+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "634aac0e0dd73bed4bdb416e7de2d4de9e68d71a9f9e34eab441e3385cac77fd"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "ea8aad8a904ef0de5618d63788a8694f4f0a6914ecb9f70d241930ef243277eb"
+    }
+  },
+  "3dpr_18.scad": {
+    "note": "Shared the 7 × 5 pan station with both tilts. Doubled dome and socket radii, keyed the yellow clamp with the steel M6 nut and tightened the bearing fit.",
+    "origin": "Generated",
+    "sha256": "d78667f2b16daacef4b90b5489f2a0aedf26185b6c8093345b57262f03e1c0be",
+    "captured_utc": "2026-12-15T20:48:39+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "78e607e0e40d3ff66b74ba4279e3708d5312ddd62296acf2c48eeebdf10bcbd7"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "35175bc078430ca2735270a11d3edbb958247f0dbc2309fd3c05824e5955da5d"
+    }
+  },
+  "3dpr_19.scad": {
+    "note": "Kept the 5 mm socket mouths and 4.2 mm bump widths, halved both depths with spherical caps and preserved the printed base interfaces.",
+    "origin": "Generated",
+    "sha256": "d346cacc399a6c1973d1367a1aa57ff09dd16f3d8f38b24522e253ec9c98e1ab",
+    "captured_utc": "2026-12-15T20:51:12+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "4b69267c16a69a80d240e60470ca8f393b6e8da928d152c3306a72520d02fa5a"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "984eadd00d1daf27b3797a14aa19e2199b0f7d9c1bea406b48e900d6a26ca096"
+    }
+  },
+  "3dpr_20.scad": {
+    "note": "Reversed the M6 bolt into a flush reinforced yellow clip. Lowered the wheel onto a flat M6 seat, moved the nut to the wheel and printed the inner spacer in black.",
+    "origin": "Generated",
+    "sha256": "21c2ec143a952717dfea4ca07630d87a350cf15939b84096aa7408df2c36e7ec",
+    "captured_utc": "2026-12-15T20:54:58+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "6145e6fa8c18c6a93e52f534c85c82adbadd265d4fa11bd45b0674337db7105e"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "d38f8347c39db7c7ebb204d4a0c628c9e5453cf8cb61c77a396f9061a2df3be5"
+    }
+  },
+  "3dpr_21.scad": {
+    "note": "Closed the sides of the yellow clip and widened its black spacer recess. The flush head and the wheel nut both have M6 hex seats.",
+    "origin": "Generated",
+    "sha256": "30c1320731e1dcb888e18e18b91205e885fdce042a185e3d6193664f968f660d",
+    "captured_utc": "2026-12-15T20:58:23+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "00fd55025e7a29bde1ac51493cc8e25bc995cc37973575b83a5c306778b3bce5"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "a60c114b70f42b4b4e4ba7acee558282eb1af3a9a1f02d4f1814dea89658f964"
+    }
+  },
+  "3dpr_22.scad": {
+    "note": "7 mm clip with a 3 mm web, full outline spacer recess and sliding M6 key nut. Twin tilt pairs one lock with a free 6810 holder.",
+    "origin": "Generated",
+    "sha256": "7b916e6c80988880003b55d3336c69fe31b536b65e5a8de1ed215e00846dcbfa",
+    "captured_utc": "2026-12-15T21:09:44+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "190d36fbb02d3d7277edea59d15c9e3900954f20b0c1f453a7b07dc2fe24ce95"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "dd94a0b9ab505115a5d72e010d56dbf52e2330fe1eb632c0e56bd684a8368835"
+    }
+  },
+  "3dpr_23.scad": {
+    "note": "7 mm clip with a 3 mm web, full outline spacer recess and sliding M6 key nut. Twin tilt pairs one lock with a free 6810 holder.",
+    "origin": "Generated",
+    "sha256": "83b7a4dbfdb39d6b470089958f2ebb6b77537a7f222ff25b7ecb94a7a9b6d15e",
+    "captured_utc": "2026-12-15T21:10:46+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "5e22e447ee4ad15ab0539d31f832d3d73aca86749d60b6f6999c51e8d3e07e90"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "082acbc5fa2c66ce8ae93650d2aaad52ecffbea91ea797b1e02854ee135346d7"
+    }
+  }
+}

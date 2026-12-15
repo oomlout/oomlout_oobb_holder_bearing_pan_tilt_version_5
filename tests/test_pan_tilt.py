@@ -19,18 +19,18 @@ def test_current_modules_and_archives():
         assert 360/data["index_degrees"] == 36
         tilt = data["oobb_type"] == "tilt"
         single = data.get("single",False)
-        assert len(data["pieces"]) == (8 if single else 15 if tilt else 7)
+        assert len(data["pieces"]) == (8 if single else 12 if tilt else 7)
         if tilt:
             assert (folder/"stacked.scad").is_file()
             assert (folder/"step_10.scad").read_bytes()==(folder/"stacked.scad").read_bytes()
         assert len(list(folder.glob("step_*.scad"))) == (10 if tilt else 8)
         assert (folder/"3dpr.scad").read_text() == library(data)+layout(data["pieces"])+"\n"
         for piece in data["pieces"]:
-            if piece["role"] in ("wheel","latch"):
+            if piece["role"] in ("wheel","latch","retainer"):
                 assert piece["slot"] == (3 if piece["role"]=="latch" else 1)
         assert "cap" not in {piece["role"] for piece in data["pieces"]}
         assert not list(folder.glob("3dpr_cap.*"))
-        assert data["wheel_depth"] == 6.2
+        assert data["wheel_depth"] == 9.6
         latest = history(folder)
         for view,current in (("3dpr","3dpr"),("assembled","assembly"),("exploded","exploded")):
             archived = folder/"history"/view/f"{view}_{latest}.scad"
@@ -50,31 +50,63 @@ def test_all_scad_sources_evaluate():
 
 def test_complete_project_counts():
     data = yaml.safe_load((ROOT/"output/main/plates.yaml").read_bytes())
-    assert [p["printed_pieces"] for p in data["files"][0]["plates"]] == [7,6,9,8]
+    assert [p["printed_pieces"] for p in data["files"][0]["plates"]] == [7,5,7,8]
 
 
 def test_low_profile_lock_and_feet():
     for folder, data in records():
         fit = json.loads((folder/"checks.json").read_bytes())
         assert fit["indexed_positions"] == fit["blocked_midpoints"] == fit["released_midpoints"] == 36
-        assert fit["locked_bolt_recess_mm"] >= 1
-        assert data["drive_length"] == 12
-        assert fit["drive_nuts"] == 1
+        assert fit["locked_bolt_recess_mm"] >= 0.6
+        assert fit["nut_in_wheel"] and fit["drive_nut"] == "M6"
+        assert fit["overhang"] and data["overhang"]
+        assert fit["released_engagement_mm"] >= 3
+        assert fit["grip_diameter_mm"] == 32.8
+        assert fit["grip_past_bearing_mm"] == 1.8
+        assert fit["locked_clamp_height_mm"] == 8
+        assert fit["flush_head_mm"] == 0
+        assert fit["steel_head_key"] and fit["solid_clip_sides"]
+        assert fit["wheel_shoulder_mm"] == 0.8
+        assert fit["clip_thickness_mm"] == 7
+        assert fit["bearing_pocket_diameter_mm"] == 65.2
+        assert fit["insert_diameter_mm"] == 50 and fit["bearing_axial_mm"] == 7
+        assert data["nut_seat"] == 5.6
+        assert fit["mounting_face_mm"] == 9.2
+        assert fit["released_clamp_setback_mm"] == 0.1
+        assert fit["loose_dome_clearance_mm"] == 0.05
+        assert fit["kick_travel_checked_mm"] == 1.1
+        assert data["drive_length"] == 25
+        assert fit["drive_nuts"] == 2
+        assert fit["locks"] == 1
+        assert fit["free_holders"] == int(data["oobb_type"]=="tilt" and not data.get("single"))
+        assert fit["yellow_web_mm"] == 3 and fit["head_depth_mm"] == 4
+        assert fit["recess_depth_mm"] == 8.4
+        assert fit["key_nut"] == "M6" and fit["key_nut_overlap_released_mm"] == 3.7
         assert fit["drive_angle"] == 45
-        assert (fit["hub_m6"],fit["hub_m3"]) == (5,3)
-        assert fit["exterior_m6"] >= (22 if data["oobb_type"] == "pan" else 4)
+        assert (fit["hub_m6"],fit["hub_m3"]) == (5,7)
+        assert fit["midpoint_m3"] == 4
+        assert fit["spacer_m3_hex_seats"] == 3
+        assert fit["spacer_m3_bridge_steps_mm"] == [.2,.2]
+        assert fit["exterior_m6"] == 11
         assert fit["bearing_to_track_mm"] >= 1.3
         assert fit["floor_over_seat_mm"] > 1
-        assert fit["pocket_radius_mm"] > fit["dome_radius_mm"]
-        assert fit["wheel_projection_past_hub_mm"] == 0
-        assert fit["released_nut_top_mm"] < fit["bolt_tip_mm"] <= 12
+        assert (fit["pocket_radius_mm"],fit["socket_depth_mm"],fit["socket_sphere_radius_mm"]) == (2.5,1.25,3.125)
+        assert (fit["dome_radius_mm"],fit["bump_height_mm"],fit["bump_sphere_radius_mm"]) == (2.1,1.05,2.625)
+        assert fit["wheel_projection_past_hub_mm"] == 9.6
+        assert fit["wheel_nut_start_mm"] < fit["bolt_tip_mm"] < 12 + data["wheel_depth"]
         assert fit["detent_pitch_degrees"] == 10
-        assert data["kick_top"] + fit["kick_travel_checked_mm"] < data["pad_top"]
+        assert fit["rear_projection_mm"] == 9.1
         if data["oobb_type"] == "tilt":
-            assert (data["width"],data["height"],data["depth"]) == (5,5 if data.get("single") else 7,90)
+            assert (data["width"],data["height"],data["depth"]) == (5,5 if data.get("single") else 7,105)
             assert fit["uprights"] == (1 if data.get("single") else 2)
-            assert data["anchor_length"] == 12
-            assert fit["axis_height_mm"] == 45
+            assert data["anchor_length"] == (55 if data.get("single") else 25)
+            assert fit["key_width_mm"] == 15
+            assert fit["key_through_mm"] == 12
+            assert fit["through_nut_slots"] == (2 if data.get("single") else 4)
+            assert (fit["base_m3"],fit["base_m6"]) == ((26,14) if data.get("single") else (32,21))
+            assert fit["anchor_entry"] == "side"
+            assert fit["anchor_height_mm"] == 6 < data["base_depth"]
+            assert fit["axis_height_mm"] == 52.5
             assert fit["exposed_thread_mm"] > 0
             assert fit["radial_clearance_to_base_mm"] >= 0.5
             if data.get("single"):
@@ -82,3 +114,34 @@ def test_low_profile_lock_and_feet():
         else:
             assert (folder/"lock_section.scad").is_file()
 
+
+def test_one_pan_lock_per_tilt_and_standard_free_side():
+    from collections import Counter
+    (pan, station), *tilts = records()
+    components = Counter(piece["role"] for piece in station["pieces"])
+    assert len(components) == 7
+    for folder,data in tilts:
+        locking_side = "" if data.get("single") else "right"
+        assert Counter(p["role"] for p in data["pieces"]
+                       if p["role"]!="base" and p["side"]==locking_side) == components
+        if not data.get("single"):
+            assert sorted(p["role"] for p in data["pieces"] if p["side"]=="left") == [
+                "plain_back","plain_front","plain_inner","plain_outer"]
+        for role in components:
+            import trimesh
+            name = f"3dpr_{role}.stl"
+            assert trimesh.load_mesh(pan/name).identifier_hash == trimesh.load_mesh(folder/name).identifier_hash
+
+def test_black_spacer_in_print_projects():
+    from zipfile import ZipFile
+    from xml.etree import ElementTree as ET
+    for folder,_ in [*records(),(ROOT/"output/main",None)]:
+        with ZipFile(folder/"working.3mf") as project:
+            colours=json.loads(project.read("Metadata/project_settings.config"))["filament_colour"]
+            config=ET.fromstring(project.read("Metadata/model_settings.config"))
+            spacers=[]
+            for item in config.findall("object"):
+                info={node.get("key"):node.get("value") for node in item.findall("metadata")}
+                if info.get("name","").endswith("Retainer"):
+                    spacers.append(colours[int(info["extruder"])-1])
+            assert spacers == ["#000000"]*(3 if folder.name=="main" else 1)
