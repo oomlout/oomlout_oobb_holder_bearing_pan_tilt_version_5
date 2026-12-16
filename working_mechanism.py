@@ -49,19 +49,12 @@ def base_grid(data, **kwargs):
                 return False
         elif near_box(x,y,pitch+6.3,6.3,2) or near_box(y,x,pitch+6.3,6.3,2):
             return False
-        # Each horizontal cylinder has its widest cut at the top surface.
-        drop = data["base_relief_z"]-data["base_depth"]
-        def reach(radius):
-            return math.sqrt(max(0,radius**2-drop**2))
-        u = x if single else abs(x)-half+6
-        if near_box(u+9.15,y,3.25,reach(drop+data["ledge"])):
-            return False
-        return not (single and near_box(u-10.6,y,4.6,reach(data["station"]+data["grip_radius"]+.55)))
+        return True
 
     def fits(x,y,r):
         if abs(x)+r+margin>edge or abs(y)+r+margin>end:
             return False
-        if single and abs(x)<6.15+r+margin:
+        if single and abs(x)<6+r+margin:
             return False
         # Work in local coordinates pointing toward each screw head.
         for u in ([x] if single else [abs(x)-half+6]):
@@ -86,15 +79,13 @@ def library(data, **kwargs):
     mode = kwargs.get("mode", "3dpr")
     dimensions = ("width", "height", "depth", "pitch", "index_degrees", "pad_top",
                   "clip_web", "key_nut_height", "guide_clearance", "floor_gap",
-                  "shoe_clearance", "plate_width", "plate_height", "base_relief_z", "wheel_radius", "head_radius", "fit", "axial_play",
-                  "grip_radius", "shoulder", "overhang", "outer_play", "wheel_depth", "nut_seat", "head_height", "ledge",
-                  "drive_length", "drive_angle", "axis_z", "base_depth", "foot", "anchor_z", "tab_seat", "key_width", "key_height", "pocket_floor", "travel", "hub_radius",
+                  "shoe_clearance", "plate_width", "plate_height", "wheel_radius", "head_radius", "fit", "axial_play",
+                  "grip_radius", "shoulder", "overhang", "outer_play", "wheel_depth", "nut_seat", "head_height", "recess_depth", "clearance_radius",
+                  "drive_length", "drive_angle", "axis_z", "base_depth", "foot", "anchor_z", "tab_seat", "mount_seat", "mount_length", "pocket_floor", "travel", "hub_radius",
                   "anchor_length", "station", "kick_depth", "retainer_depth", "detent_radius", "socket_r", "ball_r",
                   "ball_h", "socket_h", "ball_curve", "socket_curve")
     params = {k: data[k] for k in dimensions}
     params["single"] = data.get("single",False)
-    if params["single"]:
-        params["mount_seat"] = data["mount_seat"]
     params["tilt"] = data["oobb_type"] == "tilt"
     for name, variable in (("m6", "hole_radius_m6"), ("m3", "hole_radius_m3"),
                            ("nut6", "nut_radius_m6"), ("nut3", "nut_radius_m3")):
@@ -153,6 +144,9 @@ translate([-44,0,0]) unit(9,0,0,0);
 translate([44,0,12]) rotate([0,180,0]) unit(9,0,0,0);
 """)
     if data["oobb_type"] == "pan":
+        # Show the open channels before loading the pan nuts or fitting the wheel.
+        write(folder, "hub_front", scene.replace("pan_fixings=cross_points;", "pan_fixings=[];")
+              + "drive(6,0,0);")
         write(folder, "hub_rear", scene + "rotate([180,0,0]) drive(9,0,0);")
         write(folder, "track_detail", scene + """
 // Exploded detail with extra separation so the rounded seats can be seen.
@@ -179,6 +173,8 @@ intersection() {
     save_views(folder, document_oobb_development=enabled, note=note)
     for role in sorted({p["role"] for p in pieces}):
         files.append(write(folder, f"3dpr_{role}", lib + f'print_piece("{role}");'))
+    if data.get("single"):
+        files.append(write(folder, "3dpr_base", lib + 'print_piece("base");'))
     if max(p["plate"] for p in pieces)>1:
         for plate in sorted({p["plate"] for p in pieces}):
             files.append(write(folder, f"3dpr_plate_{plate}", lib + layout(pieces, plate)))
@@ -209,9 +205,9 @@ def stack(pan, tilt):
             scene = scene.replace("pan_fixings=cross_points;", f"pan_fixings={fixings};")
         content += f"module {name}(turn) {{\n" + scene + "model(turn=turn);\n"
         if name == "lower":
-            seat = tilt[1].get("mount_seat",2.5)
+            seat = tilt[1]["mount_seat"]
             content += f"""rotate(turn) show(steel) for (p={fixings}) {{
-    translate([p.x,p.y,{height}+{seat}]) rotate([180,0,0]) socket(0,0,0,20);
+    translate([p.x,p.y,{height}+{seat}]) rotate([180,0,0]) socket(0,0,0,{tilt[1]["mount_length"]});
 }}
 """
         content += "}\n"

@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 4
 files:
 - file: working.3mf
-  sha256: b29227d3a378ddce0167e8b2e4be8601aa0e842a8946ff18f6d1400c7de94d66
+  sha256: 41dadccedc3cc55ebf09e7cd7e3c8e6263cbd9d6981a481c5a3f27231ccd0048
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -13,7 +13,7 @@ files:
     source_stls:
     - parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/3dpr.stl
     source_sha256:
-    - f6419685c7e50aa4e8d49de4f02e6945d196fbef0d4aabc53c8bc93bb7c8b8a4
+    - bd933190ef3504ec4a7864e410d7d489b9d2f2fbbf6613762e5ace8ff9b76359
     objects:
     - name: Back
       filament: 2
@@ -38,7 +38,7 @@ files:
     source_stls:
     - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth/3dpr_plate_1.stl
     source_sha256:
-    - 9692c7c8fc95e801a41222f286d421807f6af013f00da55ad8aee3a27bd12731
+    - f5d44788e76b52325faeb2762dce325179fa205cea79e9b15635758750e8e73b
     objects:
     - name: Left Plain_Back
       filament: 2
@@ -59,7 +59,7 @@ files:
     source_stls:
     - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth/3dpr_plate_2.stl
     source_sha256:
-    - f11ef70a6acf42a8922c2583b9bcdd3a19e4129600a46feebdb8873a8e1707a0
+    - fafff3307a4d069c3f1aa9f5265d4e19e88bc74dc371d856fce81db5a5dad81c
     objects:
     - name: Left Plain_Inner
       filament: 1
@@ -84,13 +84,15 @@ files:
     source_stls:
     - parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/3dpr.stl
     source_sha256:
-    - da36daf1ce700e2ed00cfbfb763eeb45d2ff476d0153e64af5fa4934eb144021
+    - 8a09a0bde9a476a6d6241d49d0ab3f8224e10932d3a3bd26ac02d59231a3853e
     objects:
     - name: Back
       filament: 2
     - name: Front
       filament: 2
-    - name: Base
+    - name: Nut_Foot
+      filament: 2
+    - name: Bolt_Foot
       filament: 2
     - name: Insert
       filament: 1
@@ -102,7 +104,7 @@ files:
       filament: 3
     - name: Wheel
       filament: 1
-    printed_pieces: 8
+    printed_pieces: 9
     notes: Single upright option. Use instead of the two twin plates.
 makerworld:
   design_type: Original
@@ -142,7 +144,7 @@ template: source_file/print_profiles/pan_tilt.3mf
 template_sha256: 71d9f45e8b34df04a6b2f77285a107002fd833b9a8b6442b68de5fc759dfb1be
 slice_validation:
 - file: working.3mf
-  sha256: b29227d3a378ddce0167e8b2e4be8601aa0e842a8946ff18f6d1400c7de94d66
+  sha256: 41dadccedc3cc55ebf09e7cd7e3c8e6263cbd9d6981a481c5a3f27231ccd0048
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -152,7 +154,7 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 14657106
+    gcode_bytes: 16091395
     warnings: ''
     pause_after_mm: []
   - plate: 2
@@ -160,7 +162,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 28215076
+    gcode_bytes: 30596703
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -169,16 +171,16 @@ slice_validation:
     filament_slots:
     - 1
     - 3
-    gcode_bytes: 11761196
+    gcode_bytes: 12428610
     warnings: ''
     pause_after_mm: []
   - plate: 4
-    objects: 8
+    objects: 9
     filament_changes: 94
     filament_slots:
     - 1
     - 2
     - 3
-    gcode_bytes: 24045341
+    gcode_bytes: 25382032
     warnings: ''
     pause_after_mm: []

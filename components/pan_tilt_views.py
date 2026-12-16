@@ -73,7 +73,7 @@ def render(name, pieces, folder):
     scene.camera = cam
     direction = {"assembled": (1.28,-1.6,1.65), "exploded": (1.4,-1.9,1.25),
                  "stacked": (1.4,-1.9,1.1), "lock_section": (-2.5,0.65,0.5),
-                 "hub_rear": (0.85,-1.55,1.8), "track_detail": (1.2,2.1,1.3),
+                 "hub_front": (0.45,-1,3.5), "hub_rear": (0.85,-1.55,1.8), "track_detail": (1.2,2.1,1.3),
                  "both_faces": (0,-1,3.6), "base": (0.85,-1.55,1.95),
                  "drive_exploded": (-0.86,-1.85,0.9)}[name]
     if name=="exploded" and "pan_" in folder.name:

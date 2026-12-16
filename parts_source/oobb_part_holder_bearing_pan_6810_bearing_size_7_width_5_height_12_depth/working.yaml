@@ -1,24 +1,24 @@
 anchor_length: 25
-anchor_z: 6
+anchor_z: 7.5
 axial_play: 0.0
 axis_z: 52.5
 ball_curve: 2.625
 ball_h: 1.05
 ball_r: 2.1
 base_depth: 12
-base_relief_z: 45
 bearing_size: '6810'
+clearance_radius: 6.4
 clip_web: 3.0
 depth: 12
 detent_radius: 34.4
-development_note: 7 mm clip with a 3 mm web, full outline spacer recess and sliding
-  M6 key nut. Twin tilt pairs one lock with a free 6810 holder.
+development_note: Keep the full exterior M6 grid by centring the M3 frame screws half
+  a pitch above the new flat joint.
 document_oobb_development: true
 drive_angle: 45
 drive_length: 25
 fit: 0.0
 floor_gap: 0.2
-foot: 32.5
+foot: 30
 grip_radius: 16.4
 guide_clearance: 0.14
 head_height: 4.0
@@ -26,34 +26,33 @@ head_radius: 5.85
 height: 5
 hub_radius: 27.25
 index_degrees: 10
-key_height: 6
 key_nut_height: 5
-key_width: 15
 kick_depth: 7.0
-ledge: 3.8
+mount_length: 25
+mount_seat: 4
 nut_seat: 5.6
 oobb_details:
   anchor_length: 25
-  anchor_z: 6
+  anchor_z: 7.5
   axial_play: 0.0
   axis_z: 52.5
   ball_curve: 2.625
   ball_h: 1.05
   ball_r: 2.1
   base_depth: 12
-  base_relief_z: 45
   bearing_size: '6810'
+  clearance_radius: 6.4
   clip_web: 3.0
   depth: 12
   detent_radius: 34.4
-  development_note: 7 mm clip with a 3 mm web, full outline spacer recess and sliding
-    M6 key nut. Twin tilt pairs one lock with a free 6810 holder.
+  development_note: Keep the full exterior M6 grid by centring the M3 frame screws
+    half a pitch above the new flat joint.
   document_oobb_development: true
   drive_angle: 45
   drive_length: 25
   fit: 0.0
   floor_gap: 0.2
-  foot: 32.5
+  foot: 30
   grip_radius: 16.4
   guide_clearance: 0.14
   head_height: 4.0
@@ -61,11 +60,10 @@ oobb_details:
   height: 5
   hub_radius: 27.25
   index_degrees: 10
-  key_height: 6
   key_nut_height: 5
-  key_width: 15
   kick_depth: 7.0
-  ledge: 3.8
+  mount_length: 25
+  mount_seat: 4
   nut_seat: 5.6
   oobb_type: pan
   outer_play: 0.1
@@ -118,6 +116,7 @@ oobb_details:
   plate_height: 5
   plate_width: 7
   pocket_floor: 1.0
+  recess_depth: 5.6
   retainer_depth: 4.4
   run_scad: true
   run_solidcraft: false
@@ -136,11 +135,13 @@ oobb_details:
   - Press three M3 nuts down to the shoulders in the hex pockets on the raised face
     of the black spacer.
   - Feed the insert through the bearing from the indexed side and align the spacer
-    holes. Press the mounting nuts into the hex seats in the black crossed channels.
+    holes. Place one M6 nut on each required flat seat in the black crossed channels.
     Use all five for the twin base or only the two on the horizontal axis for the
     single base. Keep the nuts seated until the base screws are threaded.
   - Place the black cover over the insert. Fit three M3 × 16 countersunk screws through
     to the black spacer. Keep the nuts seated against the flats while tightening.
+    Before fitting the wheel, fasten the tilt base through the black spacer. Use M6
+    × 25 socket screws. Hold the loose nuts by their flats while tightening.
   - Seat the fully threaded M6 × 25 hex bolt flush in the yellow clip. Thread an M6
     nut against the 3 mm web. Back off only enough to align its flats with the black
     hex guide (less than one sixth of a turn). Slide the nut into the guide and the
@@ -171,6 +172,7 @@ pitch: 15
 plate_height: 5
 plate_width: 7
 pocket_floor: 1.0
+recess_depth: 5.6
 retainer_depth: 4.4
 run_scad: true
 run_solidcraft: false

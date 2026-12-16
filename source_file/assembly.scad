@@ -49,7 +49,7 @@ module drive(t,gap,lift) {
     }
     if (t>=5) {
         show(black) translate([0,0,-1.9*gap]) insert();
-        if (!tilt) show(steel) for(p=pan_fixings) translate(p) rotate(p.y==0?30:0) nut(0,0,2+1.05*gap,6);
+        if (!tilt) show(steel) for(p=pan_fixings) translate(p) rotate(p.y==0?30:0) nut(0,0,recess_floor+1.05*gap,6);
     }
     if (t>=6) {
         show(black) translate([0,0,2.55*gap]) dial();
@@ -123,7 +123,8 @@ module model(t=9,gap=0,turn=0,lift=0) {
                 else unit(t,gap,s*turn,lift);
         }
         if (t>=9) {
-            show(teal) translate([0,0,-gap]) base();
+            if(single) for(side=[-1,1]) show(teal) translate([side*gap,0,-gap]) base(side);
+            else show(teal) translate([0,0,-gap]) base();
             show(steel) for(s=uprights,y=[-foot,foot]) {
                 x=anchor(s);
                 translate([x+s*((single?across/2:6)+(single?5:13)*gap),y,anchor_z+gap])

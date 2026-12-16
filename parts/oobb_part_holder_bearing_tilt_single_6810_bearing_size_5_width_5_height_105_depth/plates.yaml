@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 1
 files:
 - file: working.3mf
-  sha256: 2e425b0bc0be89de2cd0bc4a57c763e1de6af6e01976aee98ab86d9f3213790c
+  sha256: 174c868e582cf82d9e12fd8d125fb704dae19ab3c390b00906b39d30908e55f2
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -13,13 +13,15 @@ files:
     source_stls:
     - parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/3dpr.stl
     source_sha256:
-    - da36daf1ce700e2ed00cfbfb763eeb45d2ff476d0153e64af5fa4934eb144021
+    - 8a09a0bde9a476a6d6241d49d0ab3f8224e10932d3a3bd26ac02d59231a3853e
     objects:
     - name: Back
       filament: 2
     - name: Front
       filament: 2
-    - name: Base
+    - name: Nut_Foot
+      filament: 2
+    - name: Bolt_Foot
       filament: 2
     - name: Insert
       filament: 1
@@ -31,7 +33,7 @@ files:
       filament: 3
     - name: Wheel
       filament: 1
-    printed_pieces: 8
+    printed_pieces: 9
     notes: Single upright option. Use instead of the two twin plates.
 print_setup:
   printer: Bambu Lab P1S
@@ -63,16 +65,16 @@ template: source_file/print_profiles/pan_tilt.3mf
 template_sha256: 71d9f45e8b34df04a6b2f77285a107002fd833b9a8b6442b68de5fc759dfb1be
 slice_validation:
 - file: working.3mf
-  sha256: 2e425b0bc0be89de2cd0bc4a57c763e1de6af6e01976aee98ab86d9f3213790c
+  sha256: 174c868e582cf82d9e12fd8d125fb704dae19ab3c390b00906b39d30908e55f2
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
-    objects: 8
+    objects: 9
     filament_changes: 94
     filament_slots:
     - 1
     - 2
     - 3
-    gcode_bytes: 24044719
+    gcode_bytes: 25381149
     warnings: ''
     pause_after_mm: []

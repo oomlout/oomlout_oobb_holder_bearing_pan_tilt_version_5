@@ -19,7 +19,7 @@ def test_current_modules_and_archives():
         assert 360/data["index_degrees"] == 36
         tilt = data["oobb_type"] == "tilt"
         single = data.get("single",False)
-        assert len(data["pieces"]) == (8 if single else 12 if tilt else 7)
+        assert len(data["pieces"]) == (9 if single else 12 if tilt else 7)
         if tilt:
             assert (folder/"stacked.scad").is_file()
             assert (folder/"step_10.scad").read_bytes()==(folder/"stacked.scad").read_bytes()
@@ -50,7 +50,7 @@ def test_all_scad_sources_evaluate():
 
 def test_complete_project_counts():
     data = yaml.safe_load((ROOT/"output/main/plates.yaml").read_bytes())
-    assert [p["printed_pieces"] for p in data["files"][0]["plates"]] == [7,5,7,8]
+    assert [p["printed_pieces"] for p in data["files"][0]["plates"]] == [7,5,7,9]
 
 
 def test_low_profile_lock_and_feet():
@@ -87,7 +87,10 @@ def test_low_profile_lock_and_feet():
         assert fit["midpoint_m3"] == 4
         assert fit["spacer_m3_hex_seats"] == 3
         assert fit["spacer_m3_bridge_steps_mm"] == [.2,.2]
-        assert fit["exterior_m6"] == 11
+        assert fit["exterior_m6"] == 14
+        assert fit["flat_m6_seats"] == 5 and fit["cross_recess_mm"] == 5.6
+        assert fit["access_diameter_mm"] == 12.8
+        assert fit["mount_screw_mm"] == 25 and fit["mount_thread_mm"] >= 5
         assert fit["bearing_to_track_mm"] >= 1.3
         assert fit["floor_over_seat_mm"] > 1
         assert (fit["pocket_radius_mm"],fit["socket_depth_mm"],fit["socket_sphere_radius_mm"]) == (2.5,1.25,3.125)
@@ -100,12 +103,12 @@ def test_low_profile_lock_and_feet():
             assert (data["width"],data["height"],data["depth"]) == (5,5 if data.get("single") else 7,105)
             assert fit["uprights"] == (1 if data.get("single") else 2)
             assert data["anchor_length"] == (55 if data.get("single") else 25)
-            assert fit["key_width_mm"] == 15
-            assert fit["key_through_mm"] == 12
+            assert fit["flat_joint"] and fit["anchor_spacing_mm"] == 60
+            assert fit["base_pieces"] == (2 if data.get("single") else 1)
             assert fit["through_nut_slots"] == (2 if data.get("single") else 4)
-            assert (fit["base_m3"],fit["base_m6"]) == ((26,14) if data.get("single") else (32,21))
+            assert (fit["base_m3"],fit["base_m6"]) == ((24,14) if data.get("single") else (38,21))
             assert fit["anchor_entry"] == "side"
-            assert fit["anchor_height_mm"] == 6 < data["base_depth"]
+            assert fit["anchor_height_mm"] == 7.5 < data["base_depth"]
             assert fit["axis_height_mm"] == 52.5
             assert fit["exposed_thread_mm"] > 0
             assert fit["radial_clearance_to_base_mm"] >= 0.5
@@ -123,7 +126,7 @@ def test_one_pan_lock_per_tilt_and_standard_free_side():
     for folder,data in tilts:
         locking_side = "" if data.get("single") else "right"
         assert Counter(p["role"] for p in data["pieces"]
-                       if p["role"]!="base" and p["side"]==locking_side) == components
+                       if p["role"] not in ("base","nut_foot","bolt_foot") and p["side"]==locking_side) == components
         if not data.get("single"):
             assert sorted(p["role"] for p in data["pieces"] if p["side"]=="left") == [
                 "plain_back","plain_front","plain_inner","plain_outer"]
@@ -131,6 +134,22 @@ def test_one_pan_lock_per_tilt_and_standard_free_side():
             import trimesh
             name = f"3dpr_{role}.stl"
             assert trimesh.load_mesh(pan/name).identifier_hash == trimesh.load_mesh(folder/name).identifier_hash
+
+
+def test_frame_screws_leave_material_between_mounting_holes():
+    import trimesh
+    from manifold3d import Manifold
+    from working_validate import solid
+
+    # Check a continuous 0.7 mm web at each side of both bottom M3 fasteners.
+    folder, _ = next(records())
+    back = solid(trimesh.load_mesh(folder/"3dpr_back.stl"))
+    front = solid(trimesh.load_mesh(folder/"3dpr_front.stl"))
+    frame = back + front.rotate((180,0,0)).translate((0,0,12))
+    for y in (-30,30):
+        for x in (-41.35,-33.65):
+            web = Manifold.cube((.7,1,11.98)).translate((x-.35,y-.5,.01))
+            assert (web-frame).volume() < .001
 
 def test_black_spacer_in_print_projects():
     from zipfile import ZipFile

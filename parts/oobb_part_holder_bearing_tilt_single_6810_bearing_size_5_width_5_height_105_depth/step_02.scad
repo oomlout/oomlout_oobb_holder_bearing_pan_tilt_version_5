@@ -12,7 +12,6 @@ floor_gap = 0.2;
 shoe_clearance = 0.8;
 plate_width = 7;
 plate_height = 5;
-base_relief_z = 45;
 wheel_radius = 6.0;
 head_radius = 5.85;
 fit = 0.0;
@@ -24,16 +23,17 @@ outer_play = 0.1;
 wheel_depth = 9.6;
 nut_seat = 5.6;
 head_height = 4.0;
-ledge = 3.8;
+recess_depth = 5.6;
+clearance_radius = 6.4;
 drive_length = 25;
 drive_angle = 45;
 axis_z = 52.5;
 base_depth = 12;
-foot = 32.5;
-anchor_z = 6;
+foot = 30;
+anchor_z = 7.5;
 tab_seat = 6;
-key_width = 15;
-key_height = 6;
+mount_seat = 4;
+mount_length = 25;
 pocket_floor = 1.0;
 travel = 1.1;
 hub_radius = 27.25;
@@ -49,14 +49,13 @@ socket_h = 1.25;
 ball_curve = 2.625;
 socket_curve = 3.125;
 single = true;
-mount_seat = 2.1;
 tilt = true;
 m6 = 3.25;
 m3 = 1.8;
 nut6 = 5.914249999999999;
 nut3 = 3.4619999999999997;
 seat_r = 32.6;
-base_holes = [[-30.0, -30.0, 6], [-30.0, -22.5, 3], [-30.0, -15.0, 6], [-30.0, -7.5, 3], [-30.0, 0.0, 6], [-30.0, 7.5, 3], [-30.0, 15.0, 6], [-30.0, 22.5, 3], [-30.0, 30.0, 6], [-22.5, -30.0, 3], [-22.5, -22.5, 3], [-22.5, -15.0, 3], [-22.5, -7.5, 3], [-22.5, 7.5, 3], [-22.5, 15.0, 3], [-22.5, 22.5, 3], [-22.5, 30.0, 3], [-15.0, -22.5, 3], [-15.0, -15.0, 6], [-15.0, 0.0, 6], [-15.0, 15.0, 6], [-15.0, 22.5, 3], [15.0, -22.5, 3], [15.0, -15.0, 6], [15.0, 0.0, 6], [15.0, 15.0, 6], [15.0, 22.5, 3], [22.5, -22.5, 3], [22.5, -15.0, 3], [22.5, -7.5, 3], [22.5, 7.5, 3], [22.5, 15.0, 3], [22.5, 22.5, 3], [30.0, -22.5, 3], [30.0, -15.0, 6], [30.0, -7.5, 3], [30.0, 0.0, 6], [30.0, 7.5, 3], [30.0, 15.0, 6], [30.0, 22.5, 3]];
+base_holes = [[-30.0, -30.0, 6], [-30.0, -22.5, 3], [-30.0, -15.0, 6], [-30.0, -7.5, 3], [-30.0, 0.0, 6], [-30.0, 7.5, 3], [-30.0, 15.0, 6], [-30.0, 22.5, 3], [-30.0, 30.0, 6], [-22.5, -30.0, 3], [-22.5, -22.5, 3], [-22.5, -15.0, 3], [-22.5, -7.5, 3], [-22.5, 7.5, 3], [-22.5, 15.0, 3], [-22.5, 22.5, 3], [-22.5, 30.0, 3], [-15.0, -15.0, 6], [-15.0, 0.0, 6], [-15.0, 15.0, 6], [15.0, -22.5, 3], [15.0, -15.0, 6], [15.0, 0.0, 6], [15.0, 15.0, 6], [15.0, 22.5, 3], [22.5, -22.5, 3], [22.5, -15.0, 3], [22.5, -7.5, 3], [22.5, 7.5, 3], [22.5, 15.0, 3], [22.5, 22.5, 3], [30.0, -22.5, 3], [30.0, -15.0, 6], [30.0, -7.5, 3], [30.0, 0.0, 6], [30.0, 7.5, 3], [30.0, 15.0, 6], [30.0, 22.5, 3]];
 // One bearing station, local Z points from the yellow clamp side to the black wheel side.
 $fn=64;
 eps=0.02;
@@ -77,6 +76,9 @@ plate_span=plate_width*pitch;
 plate_half=plate_height*pitch/2;
 foot_x=anchor_z-plate_span/2;
 wheel_face=12;
+recess_floor=wheel_face-recess_depth;
+assert(recess_depth>=5 && recess_floor>0 && clearance_radius>head_radius);
+assert(mount_length-mount_seat-pad_top<=0 && mount_length-mount_seat-pad_top+recess_depth>=5);
 nut_z=wheel_face+wheel_depth-nut_seat;
 kick_back=-pocket_floor-kick_depth;
 under_head=kick_back+head_height;
@@ -88,7 +90,7 @@ ring_outer=detent_radius+socket_r;
 mount_z=12-pad_top;
 grip_z=wheel_face+shoulder;
 count=360/index_degrees;
-joins=[for(s=[-1,1]) each [[foot_x+9,s*foot],[plate_span/2-4,s*22.5]]];
+joins=[for(s=[-1,1]) each [[foot_x+pitch/2,s*foot],[plate_span/2-4,s*22.5]]];
 hub_screws=[[10.4,10.4],[-10.4,-10.4],[10.4,-10.4]];
 assert(count==round(count) && socket_r>ball_r && ball_r>0);
 assert(wheel_depth>=nut_seat+1.2 && nut_seat>=5);
@@ -146,17 +148,15 @@ module join_cut(x,y,low,high) {
     m3_nut_cut(x,y,low,low+3.15,overhang=overhang);
     translate([x,y,high-1.9]) cylinder(r1=1.5,r2=3.42,h=1.92);
 }
-// All stations use this same horizontal 7 x 5 plate. The short edge
-// at -X registers on the original tilt base when the unit stands on end.
+// Both mounts use the outer holes on the lowest full-pitch row.
 function clear_join(p,r) = min([for(j=joins) norm(j-p)])>r+3.8;
 module frame_grid() {
     for (i=[-6:6],j=[-4:4]) {
         p=[i,j]*pitch/2;
         r=(i%2==0 && j%2==0) ? m6 : m3;
         near_foot=norm([p.x-foot_x,abs(p.y)-foot])<r+m6+0.9;
-        near_key=p.x<key_height-plate_span/2+r+1 && abs(p.y)<key_width/2+r+1;
         if (abs(p.x)<plate_span/2-r-1 && abs(p.y)<plate_half-r-1
-            && norm(p)>ring_outer+r+0.8 && clear_join(p,r) && !near_foot && !near_key)
+            && norm(p)>ring_outer+r+0.8 && clear_join(p,r) && !near_foot)
             bore(p.x,p.y,0,12,r);
     }
     for(s=[-1,1]) bore(foot_x,s*foot,0,12,m6);
@@ -172,8 +172,6 @@ module spherical_cap(r,h,R) {
 module frame(front) {
     difference() {
         outline(-plate_half,plate_half,front?6:0,6,5,false,plate_span);
-        translate([-plate_span/2-eps,-key_width/2-0.25,-eps])
-            cube([key_height+0.25+eps,key_width+0.5,12+2*eps]);
         bore(0,0,0,12,29.35);
         pin(0,0,seat_low,seat_high-seat_low,seat_r,160);
         frame_grid();
@@ -207,7 +205,11 @@ module hub_cuts() {
     for(p=auxiliary) bore(p.x,p.y,mount_z,pad_top,m3);
     for(p=cross_points) bore(p.x,p.y,mount_z,pad_top,m6);
     rotate(drive_angle) drive_cuts();
-    cross_channel(head_radius,pitch+head_radius,4,8+eps);
+    // The cross and all five counterbores share a flat floor. Only the
+    // round M6 shank bores continue through the stock below the seats.
+    cross_channel(head_radius,pitch+head_radius,recess_floor,recess_depth+eps);
+    for(p=cross_points)
+        pin(p.x,p.y,recess_floor,recess_depth+eps,clearance_radius);
 }
 module insert() {
     difference() {
@@ -216,9 +218,6 @@ module insert() {
             pin(0,0,seat_low-eps,seat_high-seat_low+eps,25-fit,160);
         }
         hub_cuts();
-        // Top entry from the open black channels. The black spacer is common.
-        for(p=cross_points) translate(p)
-            rotate(p.y==0?30:0) hex(0,0,2,2+eps,nut6);
     }
 }
 module dial() {
@@ -245,34 +244,23 @@ module side_anchor(side) {
     translate([nut_x-6.2,side>0?foot-6.15:-span/2-eps,-eps])
         cube([6.2,span/2-foot+6.15+eps,base_depth+2*eps]);
 }
-module flat_base() {
+// The twin plate fits between uprights. On the single, two independent
+// feet clamp the flat faces of the upright with the same through bolts.
+module base(side=0) {
     half=across/2;
-    if(single) {
-        // The key bridges the two wings through the notch in the upright.
-        for(s=[-1,1]) translate([s>0?6.15:-half,-span/2,0])
-            cube([half-6.15,span,base_depth]);
-        translate([-6.2,-key_width/2,0]) cube([12.4,key_width,key_height]);
-    } else {
-        translate([12-half,-span/2,0]) cube([across-24,span,base_depth]);
-        for(s=uprights) translate([s>0?half-12-eps:-half,-key_width/2,0])
-            cube([12+eps,key_width,key_height]);
-    }
-}
-module base() {
     difference() {
-        flat_base();
-        for(s=uprights) translate([anchor(s),0,0]) rotate(s>0?0:180) {
-            for(side=[-1,1]) side_anchor(side);
-            // Relieve only the material within the moving parts' sweep.
-            translate([-12.4,0,base_relief_z]) rotate([0,90,0])
-                cylinder(h=6.5,r=base_relief_z-base_depth+ledge,$fn=192);
-            if(single) translate([6,0,base_relief_z]) rotate([0,90,0])
-                cylinder(h=9.2,r=station+grip_radius+0.55,$fn=192);
+        if(single) {
+            for(s=[-1,1]) if(side==0 || side==s)
+                translate([s>0?6:-half,-span/2,0]) cube([half-6,span,base_depth]);
+        } else {
+            translate([12-half,-span/2,0]) cube([across-24,span,base_depth]);
         }
+        for(s=uprights) translate([anchor(s),0,0]) rotate(s>0?0:180)
+            for(b=[-1,1]) side_anchor(b);
         for(p=base_holes) bore(p.x,p.y,0,base_depth,p.z==6?m6:m3);
         if(single) for(s=[-1,1]) translate([s*pitch,0,0])
             channel(6.3,6.3,mount_seat,base_depth-mount_seat+eps,3);
-        else cross_channel(6.3,pitch+6.3,2.5,base_depth-2.5+eps);
+        else cross_channel(6.3,pitch+6.3,mount_seat,base_depth-mount_seat+eps);
     }
 }
 // The outer shoe reaches past the retainer to the dimpled housing.
@@ -320,7 +308,7 @@ module wheel() {
 }
 // OOBB holder v5, 6810 7x5x12 standard 3dpr geometry (50 facets).
 // Retain the original alternating M3 fasteners, relief, hub and pitch grid.
-// Only the five holes conflicting with the key and side bolts at -X change.
+// Both short edges retain the complete standard grid.
 plain_frame_joins=[[48.5,22.5,1],[-48.5,22.5,-1],[-48.5,-22.5,1],[48.5,-22.5,-1]];
 plain_hub_joins=[[-7.5,7.5,1],[7.5,-7.5,-1]];
 function plain_phase(j)=abs(j.x)>40 && j.z>0 ? 30 : 0;
@@ -350,13 +338,9 @@ module plain_frame(front) {
                 pin(s*30,t*22.5,-1,14,m3,50);
                 pin(s*22.5,t*30,-1,14,m3,50);
             }
-            pin(45,s*7.5,-1,14,m3,50);
-            pin(-45,s*15,-1,14,m6,50);
-            bore(foot_x,s*foot,0,12,m6);
+            for(t=[-1,1]) pin(s*45,t*7.5,-1,14,m3,50);
+            for(y=[-30:15:30]) pin(s*45,y,-1,14,m6,50);
         }
-        for(y=[-30:15:30]) pin(45,y,-1,14,m6,50);
-        translate([-plate_span/2-eps,-key_width/2-0.25,-eps])
-            cube([key_height+0.25+eps,key_width+0.5,12+2*eps]);
     }
 }
 module plain_hub(front) {
@@ -387,6 +371,8 @@ module print_piece(role) {
     if (role=="insert") insert();
     if (role=="dial") translate([0,0,-seat_high]) dial();
     if (role=="base") base();
+    if (role=="nut_foot") base(-1);
+    if (role=="bolt_foot") base(1);
     if (role=="plain_back") plain_frame(false);
     if (role=="plain_front") translate([0,0,12]) rotate([180,0,0]) plain_frame(true);
     if (role=="plain_inner") plain_hub(false);
@@ -446,7 +432,7 @@ module drive(t,gap,lift) {
     }
     if (t>=5) {
         show(black) translate([0,0,-1.9*gap]) insert();
-        if (!tilt) show(steel) for(p=pan_fixings) translate(p) rotate(p.y==0?30:0) nut(0,0,2+1.05*gap,6);
+        if (!tilt) show(steel) for(p=pan_fixings) translate(p) rotate(p.y==0?30:0) nut(0,0,recess_floor+1.05*gap,6);
     }
     if (t>=6) {
         show(black) translate([0,0,2.55*gap]) dial();
@@ -520,7 +506,8 @@ module model(t=9,gap=0,turn=0,lift=0) {
                 else unit(t,gap,s*turn,lift);
         }
         if (t>=9) {
-            show(teal) translate([0,0,-gap]) base();
+            if(single) for(side=[-1,1]) show(teal) translate([side*gap,0,-gap]) base(side);
+            else show(teal) translate([0,0,-gap]) base();
             show(steel) for(s=uprights,y=[-foot,foot]) {
                 x=anchor(s);
                 translate([x+s*((single?across/2:6)+(single?5:13)*gap),y,anchor_z+gap])

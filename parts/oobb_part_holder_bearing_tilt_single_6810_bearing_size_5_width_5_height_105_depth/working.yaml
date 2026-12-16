@@ -1,12 +1,11 @@
 anchor_length: 55
-anchor_z: 6
+anchor_z: 7.5
 axial_play: 0.0
 axis_z: 52.5
 ball_curve: 2.625
 ball_h: 1.05
 ball_r: 2.1
 base_depth: 12
-base_relief_z: 45
 bearing_size: '6810'
 bip_39_2_word_array:
 - fuel
@@ -38,18 +37,19 @@ bip_39_full_no_space: fuelpermitbenchlunarobligepillmuseuminheritwincatchbroomwa
 bip_39_full_space: fuel permit bench lunar oblige pill museum inherit win catch broom
     want
 bip_39_full_underscore: fuel_permit_bench_lunar_oblige_pill_museum_inherit_win_catch_broom_want
+clearance_radius: 6.4
 clip_web: 3.0
 depth: 105
 detent_radius: 34.4
-development_note: 7 mm clip with a 3 mm web, full outline spacer recess and sliding
-    M6 key nut. Twin tilt pairs one lock with a free 6810 holder.
+development_note: Keep the full exterior M6 grid by centring the M3 frame screws half
+    a pitch above the new flat joint.
 directory: parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth
 document_oobb_development: true
 drive_angle: 45
 drive_length: 25
 fit: 0.0
 floor_gap: 0.2
-foot: 32.5
+foot: 30
 grip_radius: 16.4
 guide_clearance: 0.14
 head_height: 4.0
@@ -61,11 +61,8 @@ id_no_class: oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_he
 id_no_size: oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth
 id_no_type: oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth
 index_degrees: 10
-key_height: 6
 key_nut_height: 5
-key_width: 15
 kick_depth: 7.0
-ledge: 3.8
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth
@@ -78,7 +75,8 @@ md5_6: 5df464
 md5_6_alpha: 3nz38
 md5_6_alpha_upper: 3NZ38
 md5_6_upper: 5DF464
-mount_seat: 2.1
+mount_length: 25
+mount_seat: 4
 name: Oobb Part Holder Bearing Tilt Single 6810 Bearing Size 5 Width 5 Height 105
     Depth
 name_no_class: Oobb Part Holder Bearing Tilt Single 6810 Bearing Size 5 Width 5 Height
@@ -96,26 +94,26 @@ name_upper: OOBB PART HOLDER BEARING TILT SINGLE 6810 BEARING SIZE 5 WIDTH 5 HEI
 nut_seat: 5.6
 oobb_details:
     anchor_length: 55
-    anchor_z: 6
+    anchor_z: 7.5
     axial_play: 0.0
     axis_z: 52.5
     ball_curve: 2.625
     ball_h: 1.05
     ball_r: 2.1
     base_depth: 12
-    base_relief_z: 45
     bearing_size: '6810'
+    clearance_radius: 6.4
     clip_web: 3.0
     depth: 105
     detent_radius: 34.4
-    development_note: 7 mm clip with a 3 mm web, full outline spacer recess and sliding
-        M6 key nut. Twin tilt pairs one lock with a free 6810 holder.
+    development_note: Keep the full exterior M6 grid by centring the M3 frame screws
+        half a pitch above the new flat joint.
     document_oobb_development: true
     drive_angle: 45
     drive_length: 25
     fit: 0.0
     floor_gap: 0.2
-    foot: 32.5
+    foot: 30
     grip_radius: 16.4
     guide_clearance: 0.14
     head_height: 4.0
@@ -123,12 +121,10 @@ oobb_details:
     height: 5
     hub_radius: 27.25
     index_degrees: 10
-    key_height: 6
     key_nut_height: 5
-    key_width: 15
     kick_depth: 7.0
-    ledge: 3.8
-    mount_seat: 2.1
+    mount_length: 25
+    mount_seat: 4
     nut_seat: 5.6
     oobb_type: tilt
     outer_play: 0.1
@@ -148,7 +144,13 @@ oobb_details:
         x: 56
         y: 45
     -   plate: 1
-        role: base
+        role: nut_foot
+        side: ''
+        slot: 2
+        x: -52
+        y: -42
+    -   plate: 1
+        role: bolt_foot
         side: ''
         slot: 2
         x: -52
@@ -187,6 +189,7 @@ oobb_details:
     plate_height: 5
     plate_width: 7
     pocket_floor: 1.0
+    recess_depth: 5.6
     retainer_depth: 4.4
     run_scad: true
     run_solidcraft: false
@@ -218,10 +221,10 @@ oobb_details:
     - Seat the second M6 nut in the outer hex pocket of the black wheel. Hold the
         clip down and turn the wheel clockwise until the shoulder seats against the
         cover and the domes engage.
-    - "Stand one 7 \xD7 5 pan unit on its notched short end. Lower it over the central\
-        \ 15 mm key between the two halves of the base. Hold the M6 nuts in the open\
-        \ through-slots and insert two M6 \xD7 55 socket screws horizontally from\
-        \ the wheel side."
+    - "Stand one 7 \xD7 5 pan unit on its flat short end between the two feet. Place\
+        \ the foot with nut windows on the yellow side and the bolt foot on the wheel\
+        \ side. Align the bottom faces. Hold the M6 nuts in the open through-slots\
+        \ and insert two M6 \xD7 55 socket screws horizontally from the wheel side."
     tab_seat: 6
     taxonomy_1: oobb
     taxonomy_2: part
@@ -245,28 +248,27 @@ oomlout_ai_roboclick_1:
         convert_to_png: false
         dict_data:
             anchor_length: 55
-            anchor_z: 6
+            anchor_z: 7.5
             axial_play: 0.0
             axis_z: 52.5
             ball_curve: 2.625
             ball_h: 1.05
             ball_r: 2.1
             base_depth: 12
-            base_relief_z: 45
             bearing_size: '6810'
+            clearance_radius: 6.4
             clip_web: 3.0
             depth: 105
             detent_radius: 34.4
-            development_note: 7 mm clip with a 3 mm web, full outline spacer recess
-                and sliding M6 key nut. Twin tilt pairs one lock with a free 6810
-                holder.
+            development_note: Keep the full exterior M6 grid by centring the M3 frame
+                screws half a pitch above the new flat joint.
             directory: parts\oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth
             document_oobb_development: true
             drive_angle: 45
             drive_length: 25
             fit: 0.0
             floor_gap: 0.2
-            foot: 32.5
+            foot: 30
             grip_radius: 16.4
             guide_clearance: 0.14
             head_height: 4.0
@@ -274,12 +276,10 @@ oomlout_ai_roboclick_1:
             height: 5
             hub_radius: 27.25
             index_degrees: 10
-            key_height: 6
             key_nut_height: 5
-            key_width: 15
             kick_depth: 7.0
-            ledge: 3.8
-            mount_seat: 2.1
+            mount_length: 25
+            mount_seat: 4
             name: oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth
             name_proper: Oobb Part Holder Bearing Tilt Single 6810 Bearing Size 5
                 Width 5 Height 105 Depth
@@ -290,27 +290,26 @@ oomlout_ai_roboclick_1:
             nut_seat: 5.6
             oobb_details:
                 anchor_length: 55
-                anchor_z: 6
+                anchor_z: 7.5
                 axial_play: 0.0
                 axis_z: 52.5
                 ball_curve: 2.625
                 ball_h: 1.05
                 ball_r: 2.1
                 base_depth: 12
-                base_relief_z: 45
                 bearing_size: '6810'
+                clearance_radius: 6.4
                 clip_web: 3.0
                 depth: 105
                 detent_radius: 34.4
-                development_note: 7 mm clip with a 3 mm web, full outline spacer recess
-                    and sliding M6 key nut. Twin tilt pairs one lock with a free 6810
-                    holder.
+                development_note: Keep the full exterior M6 grid by centring the M3
+                    frame screws half a pitch above the new flat joint.
                 document_oobb_development: true
                 drive_angle: 45
                 drive_length: 25
                 fit: 0.0
                 floor_gap: 0.2
-                foot: 32.5
+                foot: 30
                 grip_radius: 16.4
                 guide_clearance: 0.14
                 head_height: 4.0
@@ -318,12 +317,10 @@ oomlout_ai_roboclick_1:
                 height: 5
                 hub_radius: 27.25
                 index_degrees: 10
-                key_height: 6
                 key_nut_height: 5
-                key_width: 15
                 kick_depth: 7.0
-                ledge: 3.8
-                mount_seat: 2.1
+                mount_length: 25
+                mount_seat: 4
                 nut_seat: 5.6
                 oobb_type: tilt
                 outer_play: 0.1
@@ -343,7 +340,13 @@ oomlout_ai_roboclick_1:
                     x: 56
                     y: 45
                 -   plate: 1
-                    role: base
+                    role: nut_foot
+                    side: ''
+                    slot: 2
+                    x: -52
+                    y: -42
+                -   plate: 1
+                    role: bolt_foot
                     side: ''
                     slot: 2
                     x: -52
@@ -382,6 +385,7 @@ oomlout_ai_roboclick_1:
                 plate_height: 5
                 plate_width: 7
                 pocket_floor: 1.0
+                recess_depth: 5.6
                 retainer_depth: 4.4
                 run_scad: true
                 run_solidcraft: false
@@ -415,10 +419,11 @@ oomlout_ai_roboclick_1:
                 - Seat the second M6 nut in the outer hex pocket of the black wheel.
                     Hold the clip down and turn the wheel clockwise until the shoulder
                     seats against the cover and the domes engage.
-                - "Stand one 7 \xD7 5 pan unit on its notched short end. Lower it\
-                    \ over the central 15 mm key between the two halves of the base.\
-                    \ Hold the M6 nuts in the open through-slots and insert two M6\
-                    \ \xD7 55 socket screws horizontally from the wheel side."
+                - "Stand one 7 \xD7 5 pan unit on its flat short end between the two\
+                    \ feet. Place the foot with nut windows on the yellow side and\
+                    \ the bolt foot on the wheel side. Align the bottom faces. Hold\
+                    \ the M6 nuts in the open through-slots and insert two M6 \xD7\
+                    \ 55 socket screws horizontally from the wheel side."
                 tab_seat: 6
                 taxonomy_1: oobb
                 taxonomy_2: part
@@ -442,6 +447,7 @@ oomlout_ai_roboclick_1:
             plate_height: 5
             plate_width: 7
             pocket_floor: 1.0
+            recess_depth: 5.6
             retainer_depth: 4.4
             run_scad: true
             run_solidcraft: false
@@ -490,6 +496,7 @@ pitch: 15
 plate_height: 5
 plate_width: 7
 pocket_floor: 1.0
+recess_depth: 5.6
 retainer_depth: 4.4
 run_scad: true
 run_solidcraft: false

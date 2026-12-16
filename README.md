@@ -1,24 +1,24 @@
 # OOBB 6810 pan and tilt
 
-The horizontal pan and the locking tilt upright share seven printed parts. The twin tilt has one lock on the right. On the left, a standard OOBB 7 × 5 6810 holder uses its original two hub halves and a frame adapted for the base key and side bolts. Stand a 7 × 5 pan on its notched short edge to put the tilt axis 52.5 mm above the bottom of the base. The upright is 105 mm tall. Both bases from the 90 mm version still fit.
+The horizontal pan and the locking tilt upright share seven printed parts. The twin tilt locks on the right. A standard 7 × 5 OOBB 6810 holder fits unchanged on the left. Both tilt versions bolt flat through the two outer holes in the lowest row. The tilt axis is 52.5 mm above the bottom and the upright is 105 mm tall. The new bolt pattern requires the updated base parts.
 
 [![Single upright on pan](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/stacked.png)](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/stacked.scad)
 
 [Four-plate print project](output/main/working.3mf) · [Single assembly](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/stacked.scad) · [Twin assembly](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth/stacked.scad)
 
-Print plate 1 for the pan. Add plate 4 for the single upright or plates 2 and 3 for the twin version. Plate 2 contains the teal frames and base. Plate 3 contains the black rotating parts and one yellow clip. If reusing a base, omit that object from the print.
+Print plate 1 for the pan. Add plate 4 for the single upright or plates 2 and 3 for the twin version. Plate 2 contains the teal frames and base. Plate 3 contains the black rotating parts and one yellow clip. If you already have the standard holder, omit the four parts labelled Plain on plates 2 and 3. Plate 4 includes two separate feet.
 
 | Module | Printed pieces | Files |
 | --- | ---: | --- |
 | [Pan and assembly steps](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/README.md) | 7 | [3MF](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/working.3mf) · [STL](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/3dpr.stl) |
 | [Twin tilt and assembly steps](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth/README.md) | 12 | [3MF](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth/working.3mf) · [STL 1](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth/3dpr_plate_1.stl) · [STL 2](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth/3dpr_plate_2.stl) |
-| [Single tilt and assembly steps](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/README.md) | 8 | [3MF](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/working.3mf) · [STL](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/3dpr.stl) |
+| [Single tilt and assembly steps](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/README.md) | 9 | [3MF](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/working.3mf) · [STL](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/3dpr.stl) |
 
 [![Twin tilt on pan](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth/stacked.png)](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth/stacked.scad)
 
 ## Shared bearing module
 
-On the locking side, the 50 mm insert and 7 mm seat depth follow the standard OOBB 6810 holder. The housing bore is 65.2 mm, giving 0.1 mm radial clearance. The notched end takes the existing 15 mm base key and the two side bolts.
+On the locking side, the 50 mm insert and 7 mm seat depth follow the standard OOBB 6810 holder. The housing bore is 65.2 mm, giving 0.1 mm radial clearance. The two side bolts are 60 mm apart and 7.5 mm above the bottom edge.
 
 The 36 stops are spaced 10° apart. Each 5 mm socket is 1.25 mm deep, cut from a sphere of radius 3.125 mm. Six 4.2 mm wide bumps on the yellow clip rise 1.05 mm from a sphere of radius 2.625 mm. These shallow caps preserve the wider openings with half the depth.
 
@@ -34,9 +34,13 @@ The 9.2 mm black spacer leaves 0.1 mm above the fully released clip. Allow 9.6 m
 
 [Black spacer and yellow clip](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/hub_rear.png) · [Hub CAD](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/hub_rear.scad) · [Rounded stop detail](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/track_detail.png) · [Track CAD](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/track_detail.scad) · [Lock cutaway](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/lock_section.png) · [Section CAD](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/lock_section.scad)
 
-The five M6 positions form two perpendicular rows of three. The seven M3 through holes include four row midpoints at half pitch and three corners. The twin base uses all five pan mounts. The single base uses the outer pair on either side of its upright. Set `pan_angle` and `tilt_angle` in the combined assembly to multiples of 10°. The twin mounting faces are 71.8 mm apart. On the free side keep the payload clear of the frame with a washer or a boss that fits inside the rotating hub.
+[![Wheel-side bolt recesses before fitting the wheel](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/hub_front.png)](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/hub_front.scad)
 
-The 15 mm centre key passes through both upright halves. The slots for the side nuts open through the top and bottom of the plate. Hold the nuts in place while tightening. The twin uses four horizontal M6 × 25 screws. The single uses two M6 × 55 screws through the base. The twin plate has 21 M6 and 32 M3 holes. The single plate has 14 M6 and 26 M3 holes. Each M3 bore has a continuous wall through the full plate thickness. These totals include the base mounting holes. Check clearance for the fastener heads and the payload at the intended angle.
+The five M6 positions form two perpendicular rows of three. Each has a Ø12.8 mm counterbore in the 5.6 mm deep cross. The flat floors have Ø6.5 mm through-holes. Hold the loose nuts by their flats and tighten the M6 × 25 pan mounting screws before fitting the pan wheel.
+
+The seven M3 through holes include four row midpoints at half pitch and three corners. The twin base uses all five pan mounts. The single base uses the outer pair on either side of its upright. Set `pan_angle` and `tilt_angle` in the combined assembly to multiples of 10°. The twin mounting faces are 71.8 mm apart. On the free side keep the payload clear of the frame with a washer or a boss that fits inside the rotating hub.
+
+Align the flat bottom faces before tightening the horizontal bolts. The single tilt has one foot on each side of the upright. The slots for the side nuts open through the top and bottom of the plate. Hold the nuts in place while tightening. The twin uses four horizontal M6 × 25 screws. The single uses two M6 × 55 screws through the base. The twin plate has 21 M6 and 38 M3 holes. Together the two single-tilt feet have 14 M6 and 24 M3 holes. Each M3 bore has a continuous wall through the full plate thickness. These totals include the base mounting holes. Check clearance for the fastener heads and the payload at the intended angle.
 
 | Twin base | Single base |
 | --- | --- |

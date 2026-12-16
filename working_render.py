@@ -20,6 +20,7 @@ def render(folder, data, **kwargs):
         views["lock_section"] = "lock_section"
         views["track_detail"] = "track_detail"
         views["hub_rear"] = "hub_rear"
+        views["hub_front"] = "hub_front"
     if data["oobb_type"] == "tilt":
         views["stacked"] = "stacked"
         if not selected or "base" in selected:
@@ -35,6 +36,8 @@ def render(folder, data, **kwargs):
             scene = (folder/(stem + ".scad")).read_text(encoding="utf-8")
             for material, colour in (("teal","#00B1B7"), ("black","#17191B"), ("yellow","#FEC601"), ("steel","#B5BEC6")):
                 if view == "hub_rear" and material == "teal":
+                    continue
+                if view == "hub_front" and material not in ("black", "steel"):
                     continue
                 source = write(studio, view+"_"+material, scene.replace('layer = "";',f'layer = "{colour}";'))
                 tasks.append(pool.submit(export_stl,source))

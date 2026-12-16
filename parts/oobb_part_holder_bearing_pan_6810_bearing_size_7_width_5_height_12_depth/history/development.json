@@ -446,5 +446,33 @@
       "origin": "Generated",
       "sha256": "73d1777c002bfce79daf52e592fca947326b4e541f75e296bab632e3307d153b"
     }
+  },
+  "3dpr_33.scad": {
+    "note": "Flat bolted feet on the standard 6810 grid. Shallow crossed recess with five round head clearances and plain M6 bores.",
+    "origin": "Generated",
+    "sha256": "5fd431be014f50094b54fbcbb1497e002ef7f57b30e1d7c4a2365f23da2c68af",
+    "captured_utc": "2026-12-16T09:33:28+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "8b71306b5eb5b2cae86ce30624abcda78be1e81245977447efefc1ace79cb20d"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "b00536583c5f3d5407cd8b40dac0dd5ca4f8a656f229eb8c42c9318aabe539a6"
+    }
+  },
+  "3dpr_34.scad": {
+    "note": "Keep the full exterior M6 grid by centring the M3 frame screws half a pitch above the new flat joint.",
+    "origin": "Generated",
+    "sha256": "75febca9e820ba4bcc678e63fd4302fda0c4884208b207c030332c559e44ac72",
+    "captured_utc": "2026-12-16T09:37:38+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "090412bafe4d50f41f5311bd8677e64ca7b75fdd09335f0bb121311ddb9f072f"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "c1069d49ad1f87714bc63a06a2842c0bc3201b556a34303122b3dda72e06d33c"
+    }
   }
 }

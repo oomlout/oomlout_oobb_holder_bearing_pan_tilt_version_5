@@ -89,21 +89,26 @@ def verify(folder, data):
             (0,0,phase)).translate((x,y,z))
 
     rotor = parts["insert"] + parts["dial"] + parts["retainer"]
+    floor_z=12-data["recess_depth"]
+    access=data["clearance_radius"]
+    tip_z=mount-data["mount_seat"]+data["mount_length"]
+    if not floor_z+5 <= tip_z <= 12:
+        raise ValueError("Pan bolts must thread through a whole nut and stay below the wheel")
     for x,y in cross:
-        clear("M6 shank",rotor,rod(x,y,-22,45,3))
-        clear("M6 head access before wheel",rotor,rod(x,y,4,42,5.6))
-        if tilt:
-            clear("seated payload screw",parts["wheel"],rod(x,y,4,10,5))
-            clear("payload hex seat",rotor,hexagon(x,y,2,5,10,0 if y==0 else 30))
-        else:
-            nut=hexagon(x,y,2,5,10,0 if y==0 else 30)
-            clear("captured pan nut",rotor,nut)
-            clear("pan nut and kick",latch,nut)
-            clear("nut loading",rotor,hexagon(x,y,2,14,10,0 if y==0 else 30))
-            for seat_depth in (2.1,2.5):
-                shank=rod(x,y,mount-seat_depth,mount-seat_depth+20,3)
-                for body in (rotor,latch,parts["wheel"]):
-                    clear("seated base bolt",body,shank)
+        clear("M6 shank",rotor,rod(x,y,-22,45,3.2))
+        clear("M6 head access before wheel",rotor,rod(x,y,floor_z,42,access-.02))
+        # Check the complete flat shoulder and the old hex region below it.
+        shoulder=rod(x,y,.02,floor_z,5.35)-rod(x,y,0,floor_z+.1,3.32)
+        if (shoulder-rotor).volume()>.001:
+            raise ValueError(f"Stepped or missing M6 seat at {x}, {y}")
+        nut=hexagon(x,y,floor_z,5,10,0 if y==0 else 30)
+        clear("nut loading",rotor,hexagon(x,y,floor_z,14,10,0 if y==0 else 30))
+        clear("nut below wheel",parts["wheel"],nut)
+        clear("pan nut and kick",latch,nut)
+        clear("seated socket head",parts["wheel"],rod(x,y,floor_z,floor_z+6,5))
+        shank=rod(x,y,mount-data["mount_seat"],tip_z,3)
+        for body in (rotor,latch,parts["wheel"]):
+            clear("seated base bolt",body,shank)
     half=pitch/2
     midpoints=((half,0),(-half,0),(0,half),(0,-half))
     accessory=((pitch,pitch),(pitch,-pitch),(-pitch,-pitch))+midpoints
@@ -113,7 +118,7 @@ def verify(folder, data):
             clear(f"M3 accessory {x},{y} through {name}",parts[name],tool)
         if not tilt:
             for nx,ny in cross:
-                clear("M3 past pan nuts",tool,hexagon(nx,ny,2,5,10,0 if ny==0 else 30))
+                clear("M3 past pan nuts",tool,hexagon(nx,ny,floor_z,5,10,0 if ny==0 else 30))
         # Each bore needs a continuous annular seat, not just free space.
         ring=rod(x,y,6,7,2.35)-rod(x,y,5.9,7.1,1.9)
         if (ring-rotor).volume()>.001 and (x,y) not in midpoints:
@@ -279,6 +284,11 @@ def verify(folder, data):
         clear("unlocked",between.translate((0,0,-travel)),fixed)
     radius=max(np.linalg.norm(latch.to_mesh().vert_properties[:,:2],axis=1))
     if tilt:
+        if single:
+            meshes["base"]=meshes["nut_foot"]+meshes["bolt_foot"]
+            combined=trimesh.load_mesh(folder/"3dpr_base.stl")
+            if len(combined.split())!=2 or not np.isclose(combined.volume,meshes["base"].volume()):
+                raise ValueError("Single tilt requires two separately printable feet")
         recessed_base=data["base_depth"]
         grid=base_grid(data)
         for x,y,size in grid:
@@ -291,7 +301,7 @@ def verify(folder, data):
                 raise ValueError(f"Base hole missing wall at {x}, {y}")
         if radius+recessed_base >= data["axis_z"]:
             raise ValueError("Tilt sweep clashes with base")
-        # Stand the whole horizontal housing on its keyed end. The rotor
+        # Stand the horizontal housing on its flat end. The rotor
         # may turn independently and starts in the same position as the pan.
         for name in ("back","front"):
             parts[name]=parts[name].rotate((0,0,90))
@@ -339,21 +349,30 @@ def verify(folder, data):
                 body = shape.rotate((90,0,90*s))
                 clear("upright step "+name,meshes["base"],body.translate(origin))
             # Conservative swept cylinders include the entire wheel and the
-            # released clamp at every angle, including the tab corners.
+            # released clamp at every angle, including the feet.
             def to_base(shape):
                 return shape.rotate((90,0,90*s)).translate(origin)
             envelopes = [rod(0,0,0,12,28.35)] if s<0 else [
                 rod(0,0,kick_back-travel,0,float(radius)),rod(0,0,12,face+thickness,station+grip)]
             for envelope in envelopes:
-                clear("tab vs moving envelope",meshes["base"],to_base(envelope))
+                clear("base vs moving envelope",meshes["base"],to_base(envelope))
             head_x=data["height"]*pitch/2 if single else 6
             tip=data["anchor_length"]-head_x-6-data["tab_seat"]-5
-            key=Manifold.cube((12,data["key_width"]-.01,data["key_height"]-.01))
-            key=key.translate((-6,-data["key_width"]/2+.005,.005))
-            if (key.rotate((0,0,0 if s>0 else 180)).translate((axis,0,0))-meshes["base"]).volume()>.001:
-                raise ValueError("Missing centre key")
+            halves = ("plain_back","plain_front") if s<0 else ("back","front")
+            upright_frame=upright_parts[halves[0]]+upright_parts[halves[1]]
+            # The full 12 mm plate sits between two planes. Neither the
+            # base nor a foot may project into the old key volume.
+            strip=Manifold.cube((12,75,12)).translate((axis-6,-37.5,0))
+            clear("flush base end",meshes["base"],strip)
+            edge=Manifold.cube((12,16,3)).translate((axis-6,-8,0))
+            if (edge-to_base(upright_frame)).volume()>.001:
+                raise ValueError("Notch remains in the upright")
+            for lateral in (-30,-15,0,15,30):
+                clear("standard bottom row",upright_frame,rod(lateral,-45,-1,13,3.15))
+            for lateral in (-7.5,7.5):
+                clear("standard M3 near foot",upright_frame,rod(lateral,-45,-1,13,1.7))
             if not .25<=tip<=1.5:
-                raise ValueError("Incorrect thread projection at tab")
+                raise ValueError("Incorrect thread projection at foot")
             for y in (-data["foot"],data["foot"]):
                 h=data["anchor_z"]
                 def from_side(shape):
@@ -370,16 +389,15 @@ def verify(folder, data):
                 clear("through nut slot",meshes["base"],probe.rotate((0,0,0 if s>0 else 180)).translate((axis,0,0)))
                 for rise in range(14):
                     clear("base nut insertion",meshes["base"],nut.translate((0,np.sign(y)*rise,0)))
-                halves = ("plain_back","plain_front") if s<0 else ("back","front")
                 for item in (meshes["base"],*(to_base(upright_parts[n]) for n in halves)):
                     for piece in (shank,anchor_head,nut):
                         clear("side attachment",item,piece)
                 hub_y=h-data["axis_z"]
                 for half_body in (() if s<0 else halves):
-                    clear("M3 above M6",parts[half_body],rod(y,hub_y+9,-1,13,1.5))
+                    clear("M3 above M6",parts[half_body],rod(y,hub_y+pitch/2,-1,13,1.5))
                 if np.hypot(y,hub_y)<=radius+6:
                     raise ValueError("Anchor too close to the moving clamp")
-        seat_z=data.get("mount_seat",2.5)
+        seat_z=data["mount_seat"]
         cap_gap=20.0
         for x,y in (cross[1:3] if single else cross):
             clear("base mounting",meshes["base"],rod(x,y,-2,15,3)+rod(x,y,seat_z,15,5.6))
@@ -418,12 +436,14 @@ def verify(folder, data):
                   bearing_to_track_mm=round(float(np.hypot(mid-32.5-data["outer_play"],12-seat+R-depth)-R),3),
                   floor_over_seat_mm=round(12-depth-seat,3),
                   pieces=len(data["pieces"]), watertight=True, indexed_positions=count,
-                  blocked_midpoints=count, released_midpoints=count, access_diameter_mm=11.2,
+                  blocked_midpoints=count, released_midpoints=count, access_diameter_mm=2*access,
+                  cross_recess_mm=data["recess_depth"],flat_m6_seats=len(cross),
+                  mount_screw_mm=data["mount_length"],mount_thread_mm=round(tip_z-floor_z,2),
                   exterior_m6=periphery, hub_m6=len(cross), hub_m3=len(accessory), midpoint_m3=len(midpoints), drive_angle=angle,
                   archive_revisions=history(folder) if data.get("document_oobb_development") else 0)
     if tilt:
-        checks.update(through_nut_slots=2 if single else 4,key_through_mm=12,base_m3=sum(k==3 for _,_,k in grid),base_m6=sum(k==6 for _,_,k in grid),
-                      key_width_mm=data["key_width"], uprights=1 if single else 2, axis_height_mm=data["axis_z"], exposed_thread_mm=round(tip,2), anchor_entry="side", anchor_height_mm=data["anchor_z"],
+        checks.update(through_nut_slots=2 if single else 4,flat_joint=True,base_m3=sum(k==3 for _,_,k in grid),base_m6=sum(k==6 for _,_,k in grid),
+                      anchor_spacing_mm=2*data["foot"],base_pieces=2 if single else 1, uprights=1 if single else 2, axis_height_mm=data["axis_z"], exposed_thread_mm=round(tip,2), anchor_entry="side", anchor_height_mm=data["anchor_z"],
                       radial_clearance_to_base_mm=round(data["axis_z"]-recessed_base-float(radius),2))
         if single:
             checks.update(minimum_mounted_head_gap_mm=round(cap_gap,3))

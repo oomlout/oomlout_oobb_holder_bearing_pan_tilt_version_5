@@ -42,5 +42,7 @@ Run [make_animation.py](make_animation.py) to regenerate the STL and PNG views a
 | [3dpr_32.scad](3dpr/3dpr_32.scad) | [Generated](assembled/assembled_32.scad) | [Generated](exploded/exploded_32.scad) | Generated | Closed the sides of the yellow clip and widened its black spacer recess. The flush head and the wheel nut both have M6 hex seats. |
 | [3dpr_33.scad](3dpr/3dpr_33.scad) | [Generated](assembled/assembled_33.scad) | [Generated](exploded/exploded_33.scad) | Generated | 7 mm clip with a 3 mm web, full outline spacer recess and sliding M6 key nut. Twin tilt pairs one lock with a free 6810 holder. |
 | [3dpr_34.scad](3dpr/3dpr_34.scad) | [Generated](assembled/assembled_34.scad) | [Generated](exploded/exploded_34.scad) | Generated | 7 mm clip with a 3 mm web, full outline spacer recess and sliding M6 key nut. Twin tilt pairs one lock with a free 6810 holder. |
+| [3dpr_35.scad](3dpr/3dpr_35.scad) | [Generated](assembled/assembled_35.scad) | [Generated](exploded/exploded_35.scad) | Generated | Flat bolted feet on the standard 6810 grid. Shallow crossed recess with five round head clearances and plain M6 bores. |
+| [3dpr_36.scad](3dpr/3dpr_36.scad) | [Generated](assembled/assembled_36.scad) | [Generated](exploded/exploded_36.scad) | Generated | Keep the full exterior M6 grid by centring the M3 frame screws half a pitch above the new flat joint. |
 
 See [development.json](development.json) for UTC capture times and SHA-256 hashes.

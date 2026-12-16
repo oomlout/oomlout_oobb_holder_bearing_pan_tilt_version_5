@@ -1,6 +1,10 @@
 # Twin tilt · 5 × 7 × 7
 
-The uprights sit flush against the ends of an 81 × 75 mm plate. A 15 mm wide key passes through both halves of each upright and finishes flush with its outside face. The overall width is 105 mm across the housings. The right side locks. The left is a standard 7 × 5 OOBB 6810 holder, 12 mm thick, with a 65.4 mm bearing seat and a modified foot for the key and bolts. Its nine M6 holes turn freely. Keep the payload clear of the fixed frame using a washer or a mounting boss within the hub. The two inward mounting faces are 71.8 mm apart. The 12 mm plate has 21 M6 and 32 M3 through-holes, including the pan mounts. The M6 × 25 screws enter from the side, 6 mm above the bottom. The open nut slots run through both faces of the plate. Hold the nuts while tightening. The tips extend 0.5 mm past the nuts. The locking upright uses the same seven printed parts as the pan. The bearing centre is 52.5 mm above the bottom. The overall height is 105 mm. Reuse the earlier 90 mm version’s base. Fit payload hardware before installing the wheel. The black channels on the locking side accept M6 nuts or hex heads. On the locking side allow 11.2 mm from the bottom of each hex seat to the mounting face, plus the thread engagement your payload needs.
+The right side locks. The free left side takes an unchanged 7 × 5 OOBB 6810 holder (12 mm thick). Its bearing seat is 65.4 mm across. If you have a standard holder, omit the two free frame halves and both free hub pieces. The uprights bolt flush to the ends of an 81 × 75 mm base. The width across both housings is 105 mm and the inward mounting faces are 71.8 mm apart. Keep the payload clear of the fixed frame with a washer or a boss inside the rotating hub.
+
+The 12 mm base has 21 M6 and 38 M3 through-holes, including the pan mounts. The M6 × 25 side bolts use the outer holes in the bottom row, 60 mm apart and 7.5 mm above the bottom. Hold the nuts in their open windows while tightening. Each bolt extends 0.5 mm beyond its nut. Use the new base parts with this bolt pattern. The locking upright shares all seven printed parts with the pan. Its axis is 52.5 mm above the bottom and its total height is 105 mm. For payload hardware allow 15.6 mm from the floor of the wheel-side recess to the mounting face, plus the thread engagement needed.
+
+The crossed recess on the wheel face is 5.6 mm deep. Each position has a 12.8 mm diameter counterbore and a round 6.5 mm clearance hole. Each 5 mm thick M6 nut sits 0.6 mm below the face. The nuts can turn, so hold them by the flats during assembly.
 
 The 9.2 mm black spacer has straight M6 holes and three hexagonal M3 nut seats. Each nut seat has two 0.2 mm overhang steps at the screw hole. The yellow clamp stands 8 mm above the housing when locked and 9.1 mm when released. The 32.8 mm black grip extends 1.8 mm past the bearing rim and rises 9.6 mm above the black cover. Two rows of three M6 holes share the centre. Four M3 holes sit at the row midpoints and three at the free corners. Use adjacent holes as alternatives where heads would overlap.
 
@@ -36,7 +40,7 @@ The 9.2 mm black spacer has straight M6 holes and three hexagonal M3 nut seats. 
 - 1 × M6 × 25 hex bolt, fully threaded, 1 mm pitch, head 10 mm across flats and 4 mm high
 - 2 × M6 nuts, 10 mm across flats and 5 mm thick, one under the clip and one in the wheel
 - 4 × M6 × 25 socket screws and 4 × M6 nuts for the side joints
-- 5 × M6 × 20 socket screws for mounting the base to the pan
+- 5 × M6 × 25 socket screws for mounting the base to the pan
 
 ## Assembly
 
@@ -50,12 +54,12 @@ The 9.2 mm black spacer has straight M6 holes and three hexagonal M3 nut seats. 
 6. [Step 6](step_06.scad) · Place the black cover over the insert. Fit three M3 × 16 countersunk screws through to the black spacer. Keep the nuts seated against the flats while tightening. Use the same pan insert. Seat payload nuts in the crossed channels before fitting the wheel, or use M6 hex heads from this side. On the left, fit the other standard hub half with two M3 × 12 countersunk screws and nuts from opposite faces.
 7. [Step 7](step_07.scad) · Seat the fully threaded M6 × 25 hex bolt flush in the yellow clip. Thread an M6 nut against the 3 mm web. Back off only enough to align its flats with the black hex guide (less than one sixth of a turn). Slide the nut into the guide and the clip into the outline recess, domes towards the sockets.
 8. [Step 8](step_08.scad) · Seat the second M6 nut in the outer hex pocket of the black wheel. Hold the clip down and turn the wheel clockwise until the shoulder seats against the cover and the domes engage.
-9. [Step 9](step_09.scad) · Stand the free 6810 holder on the left and the locking pan unit on the right with its wheel outside. Engage the 15 mm keys. Fit four M6 × 25 socket screws from the outside into the nuts in the base windows.
-10. [Mount to pan](step_10.scad) · Align the five holes in the crossed base recess with the black pan spacer. Fit five M6 × 20 socket screws from above.
+9. [Step 9](step_09.scad) · Stand the free 6810 holder on the left and the locking pan unit on the right with its wheel outside. Align the flat bottom edges with the underside of the base. Use the two outer holes in the lowest row on each plate. Fit four M6 × 25 socket screws from the outside into the nuts in the base windows.
+10. [Mount to pan](step_10.scad) · With the pan wheel removed, align the five holes in the crossed base recess with the black pan spacer. Fit five M6 × 25 socket screws from above. Hold the nuts in the pan while tightening, then fit its wheel.
 
 [Combined assembly](stacked.scad) · [Rendered assembly](stacked.png)
 
-[![Base, side windows and centre key](base.png)](3dpr_base.scad)
+[![Flat base with open nut windows](base.png)](3dpr_base.scad)
 
 ## Adjust the angle
 

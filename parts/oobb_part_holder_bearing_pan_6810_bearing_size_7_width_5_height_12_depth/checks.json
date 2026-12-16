@@ -53,11 +53,15 @@
   "indexed_positions": 36,
   "blocked_midpoints": 36,
   "released_midpoints": 36,
-  "access_diameter_mm": 11.2,
-  "exterior_m6": 11,
+  "access_diameter_mm": 12.8,
+  "cross_recess_mm": 5.6,
+  "flat_m6_seats": 5,
+  "mount_screw_mm": 25,
+  "mount_thread_mm": 5.4,
+  "exterior_m6": 14,
   "hub_m6": 5,
   "hub_m3": 7,
   "midpoint_m3": 4,
   "drive_angle": 45,
-  "archive_revisions": 32
+  "archive_revisions": 34
 }
