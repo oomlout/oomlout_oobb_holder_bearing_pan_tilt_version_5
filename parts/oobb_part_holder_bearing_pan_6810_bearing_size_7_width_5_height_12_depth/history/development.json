@@ -474,5 +474,61 @@
       "origin": "Generated",
       "sha256": "c1069d49ad1f87714bc63a06a2842c0bc3201b556a34303122b3dda72e06d33c"
     }
+  },
+  "3dpr_35.scad": {
+    "note": "Twin widths measure the usable payload opening between rotating faces. Include the locking spacer in the base length.",
+    "origin": "Generated",
+    "sha256": "f077df3664d9607fbbb4394cea948f833a42dfddf103684224b65df40dbf77c9",
+    "captured_utc": "2026-12-16T10:33:03+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "e33e843623c85caa640efa48bd0e92788ebf97104bc4c5566956eac9c90e1724"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "1161f9bb8fdd0566c420a5c84b01250a60ff1b3a38cbe3fba7957e38c01c3acf"
+    }
+  },
+  "3dpr_36.scad": {
+    "note": "External M6 hex heads. Longer pan ends grow equally, taller tilt frames grow below the bearing.",
+    "origin": "Generated",
+    "sha256": "7703699b548635fb553be88b3a9bf00f8d991a6aa4695d566079433135ba12c4",
+    "captured_utc": "2026-12-16T10:52:48+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "8cfc002c969e47deb7783dd8dfc4434841e80b60df8823b703c24ee055c85230"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "d740a31c33da6c957977fab804ddb1c3e622936bb91fefd879c056a0b82bf193"
+    }
+  },
+  "3dpr_37.scad": {
+    "note": "External M6 hex heads. Longer pan ends grow equally, taller tilt frames grow below the bearing.",
+    "origin": "Generated",
+    "sha256": "28360c2a51f8d3c3300acbe94738a5236fb65004a2ed1a06ea8452d99ae141a7",
+    "captured_utc": "2026-12-16T10:59:58+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "03b25bd97df7b5665acc23a4bf5385b5d3ca7a078a2eab64ba512b76ef075ae1"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "a9f4ede91bb66d0aa2defd0e8f6908564917b31f327951a77631ed7e37146c45"
+    }
+  },
+  "3dpr_38.scad": {
+    "note": "Use the standard 6810 smooth half and alternating diagonal M3 fixings. Keep the tighter seat on the dotted half.",
+    "origin": "Generated",
+    "sha256": "14851978d4d2bc8820dc6e598bb2fa56b205c3c94f079020de580a755a9f9d10",
+    "captured_utc": "2026-12-16T13:25:51+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "fe3f37673cbb6ba39b314592e29bcababbe23076e13e0d297d76bb237aa3e957"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "8cdb3e536cd660a871fcd5e376a3cb137e946e3a77e6834f7b7e5e1e3f7cc595"
+    }
   }
 }

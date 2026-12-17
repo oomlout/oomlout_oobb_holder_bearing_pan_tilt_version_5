@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth
+index: 9
+role: bolt_foot
+name: Wheel-side foot
+folder: part_9
+plate: 1
+links:
+  a: https://oom.lt/a/13ibz_9
+  bip: https://oom.lt/bip/bring_afford_together_9
+  md5: https://oom.lt/md5/1c208f_9
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth_9

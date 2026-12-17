@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth
+index: 6
+role: wheel
+name: Black thumbwheel
+folder: part_6
+plate: 1
+links:
+  a: https://oom.lt/a/13ibz_6
+  bip: https://oom.lt/bip/bring_afford_together_6
+  md5: https://oom.lt/md5/1c208f_6
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth_6

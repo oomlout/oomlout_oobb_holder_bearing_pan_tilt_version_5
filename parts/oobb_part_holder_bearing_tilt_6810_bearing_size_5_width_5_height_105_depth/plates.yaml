@@ -1,0 +1,104 @@
+project: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 2
+files:
+- file: working.3mf
+  sha256: d3a4e5cf4abad8d2097f247cf644f558babe5a1ca68244b65a243f29837723e0
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth
+    name: OOBB 6810 Twin tilt 5 units - 7x5 - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth/3dpr_plate_1.stl
+    source_sha256:
+    - cfc9dd3b3c0b225f52055a61f0923edd2cc457d8dce2e09f37b3df1555bae63a
+    objects:
+    - name: Left Plain_Back
+      filament: 2
+    - name: Left Plain_Front
+      filament: 2
+    - name: Right Back
+      filament: 2
+    - name: Right Front
+      filament: 2
+    - name: Base
+      filament: 2
+    printed_pieces: 5
+    notes: 75 mm opening. Print both plates of this width.
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth
+    name: OOBB 6810 Twin tilt 5 units - 7x5 - 2
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth/3dpr_plate_2.stl
+    source_sha256:
+    - 4ade29b4461481825ecc31ab9ac1478447ce7f0b6a410bc02225fa78a35b26ba
+    objects:
+    - name: Left Plain_Inner
+      filament: 1
+    - name: Left Plain_Outer
+      filament: 1
+    - name: Right Retainer
+      filament: 1
+    - name: Right Insert
+      filament: 1
+    - name: Right Dial
+      filament: 1
+    - name: Right Latch
+      filament: 3
+    - name: Right Wheel
+      filament: 1
+    printed_pieces: 7
+    notes: 75 mm opening. Print both plates of this width.
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  - slot: 3
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#FEC600'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 4
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: false
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/pan_tilt.3mf
+template_sha256: 548514ba2337773e8fef390b4fa905e09d07caa7a2cd117b4395ba007720ca0f
+slice_validation:
+- file: working.3mf
+  sha256: d3a4e5cf4abad8d2097f247cf644f558babe5a1ca68244b65a243f29837723e0
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 28154990
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 7
+    filament_changes: 46
+    filament_slots:
+    - 1
+    - 3
+    gcode_bytes: 13818648
+    warnings: ''
+    pause_after_mm: []

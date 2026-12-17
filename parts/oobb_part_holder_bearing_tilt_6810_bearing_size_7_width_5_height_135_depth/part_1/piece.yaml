@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth
+index: 1
+role: plain_back
+name: Free inner frame
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/9wk9h_1
+  bip: https://oom.lt/bip/worry_royal_juice_1
+  md5: https://oom.lt/md5/fdd795_1
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_1

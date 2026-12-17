@@ -6,14 +6,9 @@ module nut(x,y,z,m=3) {
         bore(x,y,z,6,m/2);
     }
 }
-module socket(x,y,z,len) {
-    difference() {
-        union() {
-            pin(x,y,z,len,3);
-            pin(x,y,z-6,6,5);
-        }
-        hex(x,y,z-6.1,3.3,2.89);
-    }
+module hex_bolt(x,y,z,len) {
+    pin(x,y,z,len,3);
+    hex(x,y,z-4,4,10/sqrt(3));
 }
 // Pass a material selector for studio renders, or leave it blank for full CAD.
 module show(material) {
@@ -23,17 +18,14 @@ module unit(t,gap,turn,lift) {
     rotate(tilt?90:0) station_body(t,gap,turn,lift);
 }
 module station_body(t,gap,turn,lift) {
-    if (t>=1) show(teal) translate([0,0,-gap]) frame(false);
+    if (t>=1) show(teal) translate([0,0,-gap]) frame(false,true);
     if (t>=2) show(steel) difference() {
         pin(0,0,2.5,7,32.5,160);
         pin(0,0,2.5-eps,7+2*eps,25,160);
     }
     if (t>=3) {
         show(teal) translate([0,0,gap]) frame(true);
-        show(steel) for(j=joins) {
-            translate([j.x,j.y,11.65+2*gap]) countersunk(12);
-            nut(j.x,j.y,0.75-2*gap);
-        }
+        plain_hardware(frame_joins,2*gap);
     }
     rotate(turn-(tilt?90:0)) drive(t,gap,lift);
 }
@@ -82,7 +74,7 @@ module drive_detail(gap=15) {
     rotate([0,90,0]) translate([0,-station,0]) rotate(-drive_angle) {
         drive(9,gap,0);
         show(teal) translate([0,0,-gap]) intersection() {
-            frame(false);
+            frame(false,true);
             rotate(drive_angle) translate([-19,18,-1]) cube([38,19,14]);
         }
     }
@@ -95,14 +87,14 @@ module plain_hardware(points,gap) {
 }
 module plain_unit(t,gap,turn) {
     rotate(90) {
-        if(t>=1) show(teal) translate([0,0,-gap]) plain_frame(false);
+        if(t>=1) show(teal) translate([0,0,-gap]) frame(false);
         if(t>=2) show(steel) difference() {
             pin(0,0,2.5,7,32.5,160);
             pin(0,0,2.5-eps,7+2*eps,25,160);
         }
         if(t>=3) {
-            show(teal) translate([0,0,gap]) plain_frame(true);
-            plain_hardware(plain_frame_joins,2*gap);
+            show(teal) translate([0,0,gap]) frame(true);
+            plain_hardware(frame_joins,2*gap);
         }
         rotate(turn-90) {
             if(t>=5) show(black) translate([0,0,-1.9*gap]) plain_hub(false);
@@ -128,7 +120,7 @@ module model(t=9,gap=0,turn=0,lift=0) {
             show(steel) for(s=uprights,y=[-foot,foot]) {
                 x=anchor(s);
                 translate([x+s*((single?across/2:6)+(single?5:13)*gap),y,anchor_z+gap])
-                    rotate([0,-s*90,0]) socket(0,0,0,anchor_length);
+                    rotate([0,-s*90,0]) hex_bolt(0,0,0,anchor_length);
                 translate([x-s*(6+tab_seat+5),y+sign(y)*gap,anchor_z-gap])
                     rotate([0,s*90,0]) nut(0,0,0,6);
             }

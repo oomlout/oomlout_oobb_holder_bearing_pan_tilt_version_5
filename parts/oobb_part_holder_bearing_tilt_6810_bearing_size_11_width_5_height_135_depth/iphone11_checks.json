@@ -1,0 +1,15 @@
+{
+  "follower_lip_mm": 1.5,
+  "case_to_free_frame_mm": 2.0,
+  "sweep_limit": "corner_bolts",
+  "swept_anchor_margin_mm": 4.989,
+  "closest_stop_degrees": 290,
+  "minimum_indexed_base_clearance_mm": 0.485,
+  "swept_base_clearance_mm": 0.485,
+  "angle_degrees": 50,
+  "case_width_mm": 164.0,
+  "shim_per_side_mm": 0.5,
+  "corner_bolt_gap_mm": 3.0,
+  "clear_width_mm": 165,
+  "payload_interference": false
+}

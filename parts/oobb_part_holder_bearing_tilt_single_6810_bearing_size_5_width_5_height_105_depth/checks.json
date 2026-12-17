@@ -1,10 +1,17 @@
 {
+  "assembly_head": "M6 hex",
+  "extension_m6": 0,
+  "extension_m3": 0,
   "steel_head_key": true,
   "solid_clip_sides": true,
   "shoe_clearance_mm": 0.8,
   "flush_head_mm": 0.0,
   "wheel_shoulder_mm": 0.8,
   "clip_thickness_mm": 7.0,
+  "standard_frame_screws": 4,
+  "frame_screw_end_inset_mm": 4,
+  "frame_screw_spacing_mm": 45,
+  "smooth_bearing_pocket_diameter_mm": 65.4,
   "bearing_pocket_diameter_mm": 65.2,
   "insert_diameter_mm": 50.0,
   "bearing_axial_mm": 7.0,
@@ -63,7 +70,7 @@
   "hub_m3": 7,
   "midpoint_m3": 4,
   "drive_angle": 45,
-  "archive_revisions": 25,
+  "archive_revisions": 29,
   "through_nut_slots": 2,
   "flat_joint": true,
   "base_m3": 24,
@@ -76,5 +83,5 @@
   "anchor_entry": "side",
   "anchor_height_mm": 7.5,
   "radial_clearance_to_base_mm": 3.65,
-  "minimum_mounted_head_gap_mm": 5.65
+  "minimum_mounted_head_gap_mm": 7.65
 }

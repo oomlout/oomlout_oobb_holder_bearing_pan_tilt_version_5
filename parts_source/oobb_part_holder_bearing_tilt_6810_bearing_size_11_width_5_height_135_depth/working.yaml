@@ -1,0 +1,335 @@
+anchor_length: 25
+anchor_z: 7.5
+axial_play: 0.0
+axis_z: 82.5
+ball_curve: 2.625
+ball_h: 1.05
+ball_r: 2.1
+base_depth: 12
+base_length_mm: 175.7
+bearing_size: '6810'
+clear_width_mm: 165
+clearance_radius: 6.4
+clip_web: 3.0
+depth: 135
+detent_radius: 34.4
+development_note: Use the standard 6810 smooth half and alternating diagonal M3 fixings.
+  Keep the tighter seat on the dotted half.
+document_oobb_development: true
+drive_angle: 45
+drive_length: 25
+fit: 0.0
+floor_gap: 0.2
+follower_depth: 15
+follower_lip: 1.5
+foot: 30
+grip_radius: 16.4
+guide_clearance: 0.14
+head_height: 4.0
+head_radius: 5.85
+height: 5
+hub_radius: 27.25
+index_degrees: 10
+key_nut_height: 5
+kick_depth: 7.0
+mount_length: 25
+mount_seat: 4
+nut_seat: 5.6
+oobb_details:
+  anchor_length: 25
+  anchor_z: 7.5
+  axial_play: 0.0
+  axis_z: 82.5
+  ball_curve: 2.625
+  ball_h: 1.05
+  ball_r: 2.1
+  base_depth: 12
+  base_length_mm: 175.7
+  bearing_size: '6810'
+  clear_width_mm: 165
+  clearance_radius: 6.4
+  clip_web: 3.0
+  depth: 135
+  detent_radius: 34.4
+  development_note: Use the standard 6810 smooth half and alternating diagonal M3
+    fixings. Keep the tighter seat on the dotted half.
+  document_oobb_development: true
+  drive_angle: 45
+  drive_length: 25
+  fit: 0.0
+  floor_gap: 0.2
+  follower_depth: 15
+  follower_lip: 1.5
+  foot: 30
+  grip_radius: 16.4
+  guide_clearance: 0.14
+  head_height: 4.0
+  head_radius: 5.85
+  height: 5
+  hub_radius: 27.25
+  index_degrees: 10
+  key_nut_height: 5
+  kick_depth: 7.0
+  mount_length: 25
+  mount_seat: 4
+  nut_seat: 5.6
+  oobb_type: tilt
+  outer_play: 0.1
+  outside_width_mm: 199.7
+  overhang: true
+  pad_top: 21.2
+  pieces: &id001
+  - plate: 1
+    role: plain_back
+    rotation: 0
+    side: left
+    slot: 2
+    x: -25
+    y: 70.5
+  - plate: 1
+    role: plain_front
+    rotation: 0
+    side: left
+    slot: 2
+    x: 55
+    y: -70.5
+  - plate: 1
+    role: back
+    rotation: 90
+    side: right
+    slot: 2
+    x: -70.5
+    y: -25
+  - plate: 1
+    role: front
+    rotation: 90
+    side: right
+    slot: 2
+    x: 70.5
+    y: 55
+  - plate: 2
+    role: base
+    rotation: 0
+    side: ''
+    slot: 2
+    x: 0
+    y: 78
+  - plate: 2
+    role: plain_inner
+    rotation: 0
+    side: left
+    slot: 1
+    x: -78
+    y: 3
+  - plate: 2
+    role: plain_outer
+    rotation: 0
+    side: left
+    slot: 1
+    x: -14
+    y: 3
+  - plate: 2
+    role: retainer
+    rotation: 0
+    side: right
+    slot: 1
+    x: 50
+    y: 3
+  - plate: 2
+    role: insert
+    rotation: 0
+    side: right
+    slot: 1
+    x: -78
+    y: -60
+  - plate: 2
+    role: dial
+    rotation: 0
+    side: right
+    slot: 1
+    x: -14
+    y: -60
+  - plate: 2
+    role: latch
+    rotation: 0
+    side: right
+    slot: 3
+    x: 76
+    y: -46
+  - plate: 2
+    role: wheel
+    rotation: 0
+    side: right
+    slot: 1
+    x: 32
+    y: -48
+  pitch: 15
+  plate_height: 5
+  plate_width: 9
+  pocket_floor: 1.0
+  recess_depth: 5.6
+  retainer_depth: 4.4
+  printed_pieces:
+  - index: 1
+    name: Free inner frame
+    plate: 1
+    role: plain_back
+    slot: 2
+    step: 1
+  - index: 2
+    name: Follower outer half
+    plate: 1
+    role: plain_front
+    slot: 2
+    step: 3
+  - index: 3
+    name: Indexed rear housing
+    plate: 1
+    role: back
+    slot: 2
+    step: 1
+  - index: 4
+    name: Smooth outer half
+    plate: 1
+    role: front
+    slot: 2
+    step: 3
+  - index: 5
+    name: Crossed base
+    plate: 2
+    role: base
+    slot: 2
+    step: 9
+  - index: 6
+    name: Free inner hub
+    plate: 2
+    role: plain_inner
+    slot: 1
+    step: 5
+  - index: 7
+    name: Free outer hub
+    plate: 2
+    role: plain_outer
+    slot: 1
+    step: 6
+  - index: 8
+    name: Black spacer
+    plate: 2
+    role: retainer
+    slot: 1
+    step: 4
+  - index: 9
+    name: Bearing insert
+    plate: 2
+    role: insert
+    slot: 1
+    step: 5
+  - index: 10
+    name: Front cover
+    plate: 2
+    role: dial
+    slot: 1
+    step: 6
+  - index: 11
+    name: Yellow kick
+    plate: 2
+    role: latch
+    slot: 3
+    step: 7
+  - index: 12
+    name: Black thumbwheel
+    plate: 2
+    role: wheel
+    slot: 1
+    step: 8
+  run_scad: true
+  run_solidcraft: false
+  shoe_clearance: 0.8
+  shoulder: 0.8
+  socket_curve: 3.125
+  socket_h: 1.25
+  socket_r: 2.5
+  station: 17.9
+  steps: &id002
+  - Place the plain left and indexed right inner frames with their bearing seats up.
+    Only the right side has indexing sockets.
+  - Seat one 50 × 65 × 7 mm 6810 bearing in each frame.
+  - Fit two copies of the same smooth outer half, bearing recesses inward. Use four
+    M3 × 12 countersunk screws per frame. Insert one diagonal pair from each face.
+    Fit the nuts in the opposite hex pockets before bolting the frames to the base.
+  - Press three M3 nuts down to the shoulders in the hex pockets on the raised face
+    of the black spacer. This spacer belongs only on the right.
+  - Feed the insert through the bearing from the indexed side and align the spacer
+    holes. On the left, seat the inner half of the 15 mm hub in the 12 mm housing
+    bearing seat.
+  - Place the black cover over the insert. Fit three M3 × 16 countersunk screws through
+    to the black spacer. Keep the nuts seated against the flats while tightening.
+    Use the same pan insert. Seat payload nuts in the crossed channels before fitting
+    the wheel, or use M6 hex heads from this side. On the left, fit the other 15 mm
+    hub half with two M3 × 12 countersunk screws and nuts from opposite faces.
+  - Seat the fully threaded M6 × 25 hex bolt flush in the yellow clip. Thread an M6
+    nut against the 3 mm web. Back off only enough to align its flats with the black
+    hex guide (less than one sixth of a turn). Slide the nut into the guide and the
+    clip into the outline recess, domes towards the sockets.
+  - Seat the second M6 nut in the outer hex pocket of the black wheel. Hold the clip
+    down and turn the wheel clockwise until the shoulder seats against the cover and
+    the domes engage.
+  - Stand the free 6810 holder on the left and the locking frame on the right with
+    its wheel outside. Align the flat bottom edges with the underside of the base.
+    Use the two outer holes in the lowest row on each plate. Fit four M6 × 25 hex
+    bolts from the outside into the nuts in the base windows.
+  tab_seat: 7.5
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: holder
+  taxonomy_4: bearing
+  taxonomy_5: tilt
+  taxonomy_6: 6810_bearing_size
+  taxonomy_7: 11_width
+  taxonomy_8: 5_height
+  taxonomy_9: 135_depth
+  travel: 1.1
+  wheel_depth: 9.6
+  wheel_radius: 6.0
+  width: 11
+oobb_type: tilt
+outer_play: 0.1
+outside_width_mm: 199.7
+overhang: true
+pad_top: 21.2
+pieces: *id001
+pitch: 15
+plate_height: 5
+plate_width: 9
+pocket_floor: 1.0
+recess_depth: 5.6
+retainer_depth: 4.4
+run_scad: true
+run_solidcraft: false
+shoe_clearance: 0.8
+shoulder: 0.8
+socket_curve: 3.125
+socket_h: 1.25
+socket_r: 2.5
+station: 17.9
+steps: *id002
+tab_seat: 7.5
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: holder
+taxonomy_4: bearing
+taxonomy_5: tilt
+taxonomy_6: 6810_bearing_size
+taxonomy_7: 11_width
+taxonomy_8: 5_height
+taxonomy_9: 135_depth
+travel: 1.1
+wheel_depth: 9.6
+wheel_radius: 6.0
+width: 11

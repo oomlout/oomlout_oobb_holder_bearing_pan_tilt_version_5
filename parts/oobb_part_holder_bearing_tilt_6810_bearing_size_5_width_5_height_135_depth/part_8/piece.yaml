@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth
+index: 8
+role: retainer
+name: Black spacer
+folder: part_8
+plate: 2
+links:
+  a: https://oom.lt/a/71or8_8
+  bip: https://oom.lt/bip/region_start_define_8
+  md5: https://oom.lt/md5/b49a94_8
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth_8

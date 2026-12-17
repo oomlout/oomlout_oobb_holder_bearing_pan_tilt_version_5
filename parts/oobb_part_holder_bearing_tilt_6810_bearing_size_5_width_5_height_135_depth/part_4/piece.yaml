@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth
+index: 4
+role: front
+name: Smooth outer half
+folder: part_4
+plate: 1
+links:
+  a: https://oom.lt/a/71or8_4
+  bip: https://oom.lt/bip/region_start_define_4
+  md5: https://oom.lt/md5/b49a94_4
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth_4

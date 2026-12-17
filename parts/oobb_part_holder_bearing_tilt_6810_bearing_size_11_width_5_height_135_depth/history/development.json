@@ -1,0 +1,58 @@
+{
+  "3dpr_1.scad": {
+    "note": "External M6 hex heads. Longer pan ends grow equally, taller tilt frames grow below the bearing.",
+    "origin": "Generated",
+    "sha256": "a49fc71f5e241f3b0d0451632bc40032d6e5132855779667bb773267ab1f1317",
+    "captured_utc": "2026-12-16T10:53:01+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "15b93d192c9975e2387489c6ffdd5e1c0afb12c2bcd6a165ed98598ce1082dbb"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "78ea7c5db18da425b101869a313b43aafffe426e0ba371908ae1151584f4e41c"
+    }
+  },
+  "3dpr_2.scad": {
+    "note": "Fit the 15 mm free hub in the 12 mm casing and lengthen the base to preserve the opening.",
+    "origin": "Generated",
+    "sha256": "493d1b5ba1136660b3f8399a4673aa464db005f12e9ac591b327c92d04a2b4df",
+    "captured_utc": "2026-12-16T11:01:01+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "bc5a2bab293cb35317c92ab2ee1b2d48a37d9938a7f4252f2111e41f985af429"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "a3ef1110011fa1fa2b90b66441972d5498f60103aec68b3b28511a110db391c0"
+    }
+  },
+  "3dpr_3.scad": {
+    "note": "Use the 15 mm hub and 12 mm casing. Keep the wheel and clip clear of the wipe tower.",
+    "origin": "Generated",
+    "sha256": "9cfac195f6c345054839524d8cb247ff09590d3071dd825d1a6ceb22c8337ab7",
+    "captured_utc": "2026-12-16T11:11:28+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "bc5a2bab293cb35317c92ab2ee1b2d48a37d9938a7f4252f2111e41f985af429"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "a3ef1110011fa1fa2b90b66441972d5498f60103aec68b3b28511a110db391c0"
+    }
+  },
+  "3dpr_4.scad": {
+    "note": "Use the standard 6810 smooth half and alternating diagonal M3 fixings. Keep the tighter seat on the dotted half.",
+    "origin": "Generated",
+    "sha256": "4d0c4e68a3940a54b34864543a305d99d6cd5c78443fb701ca30ea73e51b5d1a",
+    "captured_utc": "2026-12-16T13:26:22+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "a58d773755ff25a4a47eab968648377d422a8257cfbeef339b07fceb1ac29ed8"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "f7494a282f35166f77b54af03c045633202989edc162eaab26a209bd7da48b9a"
+    }
+  }
+}

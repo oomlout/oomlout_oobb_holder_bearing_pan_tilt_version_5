@@ -41,8 +41,8 @@ clearance_radius: 6.4
 clip_web: 3.0
 depth: 12
 detent_radius: 34.4
-development_note: Keep the full exterior M6 grid by centring the M3 frame screws half
-    a pitch above the new flat joint.
+development_note: Use the standard 6810 smooth half and alternating diagonal M3 fixings.
+    Keep the tighter seat on the dotted half.
 directory: parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
 document_oobb_development: true
 drive_angle: 45
@@ -100,8 +100,8 @@ oobb_details:
     clip_web: 3.0
     depth: 12
     detent_radius: 34.4
-    development_note: Keep the full exterior M6 grid by centring the M3 frame screws
-        half a pitch above the new flat joint.
+    development_note: Use the standard 6810 smooth half and alternating diagonal M3
+        fixings. Keep the tighter seat on the dotted half.
     document_oobb_development: true
     drive_angle: 45
     drive_length: 25
@@ -127,42 +127,49 @@ oobb_details:
     pieces: &id003
     -   plate: 1
         role: back
+        rotation: 0
         side: ''
         slot: 2
         x: -56
         y: 36
     -   plate: 1
         role: front
+        rotation: 0
         side: ''
         slot: 2
         x: 56
         y: 36
     -   plate: 1
         role: insert
+        rotation: 0
         side: ''
         slot: 1
         x: -79
         y: -40
     -   plate: 1
         role: dial
+        rotation: 0
         side: ''
         slot: 1
         x: -14
         y: -40
     -   plate: 1
         role: latch
+        rotation: 0
         side: ''
         slot: 3
         x: 43
         y: -40
     -   plate: 1
         role: wheel
+        rotation: 0
         side: ''
         slot: 1
         x: 91
         y: -40
     -   plate: 1
         role: retainer
+        rotation: 0
         side: ''
         slot: 1
         x: 0
@@ -171,6 +178,51 @@ oobb_details:
     plate_height: 5
     plate_width: 7
     pocket_floor: 1.0
+    recess_depth: 5.6
+    retainer_depth: 4.4
+    printed_pieces:
+    -   index: 1
+        name: Indexed rear housing
+        plate: 1
+        role: back
+        slot: 2
+        step: 1
+    -   index: 2
+        name: Smooth outer half
+        plate: 1
+        role: front
+        slot: 2
+        step: 3
+    -   index: 3
+        name: Bearing insert
+        plate: 1
+        role: insert
+        slot: 1
+        step: 5
+    -   index: 4
+        name: Front cover
+        plate: 1
+        role: dial
+        slot: 1
+        step: 6
+    -   index: 5
+        name: Yellow kick
+        plate: 1
+        role: latch
+        slot: 3
+        step: 7
+    -   index: 6
+        name: Black thumbwheel
+        plate: 1
+        role: wheel
+        slot: 1
+        step: 8
+    -   index: 7
+        name: Black spacer
+        plate: 1
+        role: retainer
+        slot: 1
+        step: 4
     recess_depth: 5.6
     retainer_depth: 4.4
     run_scad: true
@@ -185,8 +237,9 @@ oobb_details:
     - Place the dimpled rear housing half with the sockets down and the bearing seat
         up.
     - "Seat the 50 \xD7 65 \xD7 7 mm 6810 bearing."
-    - "Fit the smooth front housing half. Fit four M3 \xD7 12 countersunk screws and\
-        \ nuts per bearing."
+    - "Fit the smooth 6810 half with the bearing recess inward. Use four M3 \xD7 12\
+        \ countersunk screws. Insert one diagonal pair from the smooth face and the\
+        \ other from the dotted face. Seat the nuts in the opposite hex pockets."
     - Press three M3 nuts down to the shoulders in the hex pockets on the raised face
         of the black spacer.
     - Feed the insert through the bearing from the indexed side and align the spacer
@@ -196,8 +249,8 @@ oobb_details:
     - "Place the black cover over the insert. Fit three M3 \xD7 16 countersunk screws\
         \ through to the black spacer. Keep the nuts seated against the flats while\
         \ tightening. Before fitting the wheel, fasten the tilt base through the black\
-        \ spacer. Use M6 \xD7 25 socket screws. Hold the loose nuts by their flats\
-        \ while tightening."
+        \ spacer. Use M6 \xD7 25 hex bolts. Hold the loose nuts by their flats while\
+        \ tightening."
     - "Seat the fully threaded M6 \xD7 25 hex bolt flush in the yellow clip. Thread\
         \ an M6 nut against the 3 mm web. Back off only enough to align its flats\
         \ with the black hex guide (less than one sixth of a turn). Slide the nut\
@@ -241,8 +294,8 @@ oomlout_ai_roboclick_1:
             clip_web: 3.0
             depth: 12
             detent_radius: 34.4
-            development_note: Keep the full exterior M6 grid by centring the M3 frame
-                screws half a pitch above the new flat joint.
+            development_note: Use the standard 6810 smooth half and alternating diagonal
+                M3 fixings. Keep the tighter seat on the dotted half.
             directory: parts\oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
             document_oobb_development: true
             drive_angle: 45
@@ -283,8 +336,8 @@ oomlout_ai_roboclick_1:
                 clip_web: 3.0
                 depth: 12
                 detent_radius: 34.4
-                development_note: Keep the full exterior M6 grid by centring the M3
-                    frame screws half a pitch above the new flat joint.
+                development_note: Use the standard 6810 smooth half and alternating
+                    diagonal M3 fixings. Keep the tighter seat on the dotted half.
                 document_oobb_development: true
                 drive_angle: 45
                 drive_length: 25
@@ -310,42 +363,49 @@ oomlout_ai_roboclick_1:
                 pieces: &id001
                 -   plate: 1
                     role: back
+                    rotation: 0
                     side: ''
                     slot: 2
                     x: -56
                     y: 36
                 -   plate: 1
                     role: front
+                    rotation: 0
                     side: ''
                     slot: 2
                     x: 56
                     y: 36
                 -   plate: 1
                     role: insert
+                    rotation: 0
                     side: ''
                     slot: 1
                     x: -79
                     y: -40
                 -   plate: 1
                     role: dial
+                    rotation: 0
                     side: ''
                     slot: 1
                     x: -14
                     y: -40
                 -   plate: 1
                     role: latch
+                    rotation: 0
                     side: ''
                     slot: 3
                     x: 43
                     y: -40
                 -   plate: 1
                     role: wheel
+                    rotation: 0
                     side: ''
                     slot: 1
                     x: 91
                     y: -40
                 -   plate: 1
                     role: retainer
+                    rotation: 0
                     side: ''
                     slot: 1
                     x: 0
@@ -368,8 +428,10 @@ oomlout_ai_roboclick_1:
                 - Place the dimpled rear housing half with the sockets down and the
                     bearing seat up.
                 - "Seat the 50 \xD7 65 \xD7 7 mm 6810 bearing."
-                - "Fit the smooth front housing half. Fit four M3 \xD7 12 countersunk\
-                    \ screws and nuts per bearing."
+                - "Fit the smooth 6810 half with the bearing recess inward. Use four\
+                    \ M3 \xD7 12 countersunk screws. Insert one diagonal pair from\
+                    \ the smooth face and the other from the dotted face. Seat the\
+                    \ nuts in the opposite hex pockets."
                 - Press three M3 nuts down to the shoulders in the hex pockets on
                     the raised face of the black spacer.
                 - Feed the insert through the bearing from the indexed side and align
@@ -380,8 +442,8 @@ oomlout_ai_roboclick_1:
                 - "Place the black cover over the insert. Fit three M3 \xD7 16 countersunk\
                     \ screws through to the black spacer. Keep the nuts seated against\
                     \ the flats while tightening. Before fitting the wheel, fasten\
-                    \ the tilt base through the black spacer. Use M6 \xD7 25 socket\
-                    \ screws. Hold the loose nuts by their flats while tightening."
+                    \ the tilt base through the black spacer. Use M6 \xD7 25 hex bolts.\
+                    \ Hold the loose nuts by their flats while tightening."
                 - "Seat the fully threaded M6 \xD7 25 hex bolt flush in the yellow\
                     \ clip. Thread an M6 nut against the 3 mm web. Back off only enough\
                     \ to align its flats with the black hex guide (less than one sixth\

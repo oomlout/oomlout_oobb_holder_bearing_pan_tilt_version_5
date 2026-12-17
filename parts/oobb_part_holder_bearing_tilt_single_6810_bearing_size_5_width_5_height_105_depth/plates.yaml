@@ -1,19 +1,19 @@
-project: OOBB 6810 Single tilt - 1
+project: OOBB 6810 Single tilt - 7x5 - 1
 source_paths_relative_to: repository root
 max_plates_per_file: 9
 total_plates: 1
 files:
 - file: working.3mf
-  sha256: 174c868e582cf82d9e12fd8d125fb704dae19ab3c390b00906b39d30908e55f2
+  sha256: f66327354fcade6062708f56a936fc2c633c91fdc8213c6bc62dd657f310e9d8
   plates:
   - plate: 1
     catalogue_plate: 1
     part_id: oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth
-    name: OOBB 6810 Single tilt - 1
+    name: OOBB 6810 Single tilt - 7x5 - 1
     source_stls:
     - parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/3dpr.stl
     source_sha256:
-    - 8a09a0bde9a476a6d6241d49d0ab3f8224e10932d3a3bd26ac02d59231a3853e
+    - 394e485e2107de09ef109378edd8c852050422f416533a729eb7e393f0f26cee
     objects:
     - name: Back
       filament: 2
@@ -62,10 +62,10 @@ print_setup:
 format: oobb-print-projects-v1
 scope: part
 template: source_file/print_profiles/pan_tilt.3mf
-template_sha256: 71d9f45e8b34df04a6b2f77285a107002fd833b9a8b6442b68de5fc759dfb1be
+template_sha256: 548514ba2337773e8fef390b4fa905e09d07caa7a2cd117b4395ba007720ca0f
 slice_validation:
 - file: working.3mf
-  sha256: 174c868e582cf82d9e12fd8d125fb704dae19ab3c390b00906b39d30908e55f2
+  sha256: f66327354fcade6062708f56a936fc2c633c91fdc8213c6bc62dd657f310e9d8
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -75,6 +75,6 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 25381149
+    gcode_bytes: 23957998
     warnings: ''
     pause_after_mm: []

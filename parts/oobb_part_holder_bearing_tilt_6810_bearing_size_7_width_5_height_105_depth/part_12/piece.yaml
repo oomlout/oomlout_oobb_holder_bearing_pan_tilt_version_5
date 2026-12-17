@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth
+index: 12
+role: wheel
+name: Black thumbwheel
+folder: part_12
+plate: 2
+links:
+  a: https://oom.lt/a/4t0l3_12
+  bip: https://oom.lt/bip/kite_giant_tray_12
+  md5: https://oom.lt/md5/7b2c37_12
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_12

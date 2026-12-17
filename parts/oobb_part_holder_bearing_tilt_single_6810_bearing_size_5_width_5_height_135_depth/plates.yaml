@@ -1,0 +1,80 @@
+project: OOBB 6810 Single tilt - 9x5 - 1
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 1
+files:
+- file: working.3mf
+  sha256: 4b2cc8331875ca6693d4f9e744a7d0dfeb50e104848c6045a85ef879791a3ebe
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth
+    name: OOBB 6810 Single tilt - 9x5 - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth/3dpr.stl
+    source_sha256:
+    - 799d65a4e00beb1e76cb0221d25eb826bb9ef29a1af54548a6d9f6a17905b6c6
+    objects:
+    - name: Back
+      filament: 2
+    - name: Front
+      filament: 2
+    - name: Insert
+      filament: 1
+    - name: Dial
+      filament: 1
+    - name: Retainer
+      filament: 1
+    - name: Wheel
+      filament: 1
+    - name: Latch
+      filament: 3
+    - name: Nut_Foot
+      filament: 2
+    - name: Bolt_Foot
+      filament: 2
+    printed_pieces: 9
+    notes: Single upright option. Use instead of the two twin plates.
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  - slot: 3
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#FEC600'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 4
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: false
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/pan_tilt.3mf
+template_sha256: 548514ba2337773e8fef390b4fa905e09d07caa7a2cd117b4395ba007720ca0f
+slice_validation:
+- file: working.3mf
+  sha256: 4b2cc8331875ca6693d4f9e744a7d0dfeb50e104848c6045a85ef879791a3ebe
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 9
+    filament_changes: 94
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 29752856
+    warnings: ''
+    pause_after_mm: []

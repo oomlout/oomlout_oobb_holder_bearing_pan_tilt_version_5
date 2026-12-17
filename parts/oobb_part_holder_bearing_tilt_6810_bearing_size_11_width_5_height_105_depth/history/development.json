@@ -1,0 +1,58 @@
+{
+  "3dpr_1.scad": {
+    "note": "Twin widths measure the usable payload opening between rotating faces. Include the locking spacer in the base length.",
+    "origin": "Generated",
+    "sha256": "79fa57499b14ea1c760889c5118621349b4cbbe937d8ebe56f4276f0ba958aed",
+    "captured_utc": "2026-12-16T10:33:08+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "01312404b27f7af76332c2a4f2cd6fc1ef999f62109032a20d40ae4566d21997"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "aed119950efcd089017a6bc2f960298aa3b5f98903269fd9e34c30caa961d091"
+    }
+  },
+  "3dpr_2.scad": {
+    "note": "External M6 hex heads. Longer pan ends grow equally, taller tilt frames grow below the bearing.",
+    "origin": "Generated",
+    "sha256": "e8276880362179935bc220ed8978e380add95f57841b8ab967477369add8a45f",
+    "captured_utc": "2026-12-16T10:52:53+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "1da0a4684d73914241bab486b27880ce41083b6da5afc2465df0e02f480a2c98"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "778a8cf58a974b288761b326ce68959310376d997750a272595d0619ab6ecd30"
+    }
+  },
+  "3dpr_3.scad": {
+    "note": "Fit the 15 mm free hub in the 12 mm casing and lengthen the base to preserve the opening.",
+    "origin": "Generated",
+    "sha256": "97a5b7549d898dd806fdf45be61b0e2611a768cb3d8746824693c5a0fdf61bde",
+    "captured_utc": "2026-12-16T11:00:16+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "cc7f696b3a8c8bf9bfafab95183565fc152fae975bc7fbd2b0ef4791ac866035"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "04873c8379bd3db44dcadce9bb683a80720cfe9356eccc067dc991a6eac08df8"
+    }
+  },
+  "3dpr_4.scad": {
+    "note": "Use the standard 6810 smooth half and alternating diagonal M3 fixings. Keep the tighter seat on the dotted half.",
+    "origin": "Generated",
+    "sha256": "a7118d19b457975fb3f8bb6d6190ab448b0003828dc0a3865908cff4ec2ce266",
+    "captured_utc": "2026-12-16T13:26:01+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "6f5ba8cbe414371b4bf600afbf4b4836b5f56e3f6ae8a5f7fc6cbc0a1a7721b8"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "8b66d578d60f09eab6f32f6d923726b0c31f0b5e0d6c3645af5d4a9fbf105dca"
+    }
+  }
+}

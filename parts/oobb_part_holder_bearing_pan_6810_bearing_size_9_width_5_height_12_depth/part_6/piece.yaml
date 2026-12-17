@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth
+index: 6
+role: wheel
+name: Black thumbwheel
+folder: part_6
+plate: 1
+links:
+  a: https://oom.lt/a/xyge_6
+  bip: https://oom.lt/bip/blouse_grace_obtain_6
+  md5: https://oom.lt/md5/182cae_6
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth_6

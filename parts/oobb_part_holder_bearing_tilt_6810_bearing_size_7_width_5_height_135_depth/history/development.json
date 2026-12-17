@@ -1,0 +1,44 @@
+{
+  "3dpr_1.scad": {
+    "note": "Fit the 15 mm free hub in the 12 mm casing and lengthen the base to preserve the opening.",
+    "origin": "Generated",
+    "sha256": "6576e3980145a71b2d424212fc3297ea075501061daccc0847720394aec60572",
+    "captured_utc": "2026-12-16T11:10:34+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "f9595100b713516f212af486f7bda13ef741105e89cd2d0796eca95f619de6ad"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "89b652045155e6f541ceb3fefa2c309e1696d1538f71b6a4ea8ef1402df54a56"
+    }
+  },
+  "3dpr_2.scad": {
+    "note": "Use the 15 mm hub and 12 mm casing. Keep the wheel and clip clear of the wipe tower.",
+    "origin": "Generated",
+    "sha256": "b16f37aff708763b65c330fd4c8cd529134e829ae16e3f5215dda98a4d3a66dd",
+    "captured_utc": "2026-12-16T11:11:25+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "f9595100b713516f212af486f7bda13ef741105e89cd2d0796eca95f619de6ad"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "89b652045155e6f541ceb3fefa2c309e1696d1538f71b6a4ea8ef1402df54a56"
+    }
+  },
+  "3dpr_3.scad": {
+    "note": "Use the standard 6810 smooth half and alternating diagonal M3 fixings. Keep the tighter seat on the dotted half.",
+    "origin": "Generated",
+    "sha256": "ccc94cdbd6c386270a65aec8c52df834fdf108486e3f3218f2193c4e3738eda2",
+    "captured_utc": "2026-12-16T13:26:14+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "53b8be8d655f8341f2220ddf5aa5a04355ffd0f5fff51caafc8283efba848592"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "e74e7658db92e0f256d9f1a1912eecc29ad41e68ac37eb855924fcc8c9486118"
+    }
+  }
+}

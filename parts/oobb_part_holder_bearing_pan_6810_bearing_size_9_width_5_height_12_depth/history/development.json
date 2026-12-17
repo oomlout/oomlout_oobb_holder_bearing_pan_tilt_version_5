@@ -1,0 +1,44 @@
+{
+  "3dpr_1.scad": {
+    "note": "External M6 hex heads. Longer pan ends grow equally, taller tilt frames grow below the bearing.",
+    "origin": "Generated",
+    "sha256": "43ba564857ac79d5508e18effe0e4e28e11a9dfc007c46417391a3f0d72e40bd",
+    "captured_utc": "2026-12-16T10:52:57+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "0bc0ced634df2b602aed93ec58b4c8eff1baac6076c36f89a9ceca1247433a87"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "bf66bf24e0dd66948492beb8d64163c55e0e240f3fb1fd3cebec09c367f5ab11"
+    }
+  },
+  "3dpr_2.scad": {
+    "note": "External M6 hex heads. Longer pan ends grow equally, taller tilt frames grow below the bearing.",
+    "origin": "Generated",
+    "sha256": "996878a28bf8da27051f72e0ce958308d012ab9087fa1ab33a7c24a1d47385ba",
+    "captured_utc": "2026-12-16T11:00:40+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "fbca08a30b12d48de040bf1ad26193b53649ca03b95d14646f3761b4e7d6fc1c"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "5a32777df9b3babbad067e43c6656b96b257c903d1617f77a3f9b1e19b3e7c55"
+    }
+  },
+  "3dpr_3.scad": {
+    "note": "Use the standard 6810 smooth half and alternating diagonal M3 fixings. Keep the tighter seat on the dotted half.",
+    "origin": "Generated",
+    "sha256": "c62695ba3eee191da656ed410ebf021cbe675ca557096b72f5265e4939d02049",
+    "captured_utc": "2026-12-16T13:26:08+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "236d748345c1d617277f304a7d8f2cbfc57c7dd08790c8063c182e0e70ba290d"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "7cf02dbda29f4151a11bf01f2f176d4a94af40b2bad737e36a99ff8aab0831fb"
+    }
+  }
+}

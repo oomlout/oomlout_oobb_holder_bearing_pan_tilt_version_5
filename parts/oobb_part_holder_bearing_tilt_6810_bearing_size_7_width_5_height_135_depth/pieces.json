@@ -1,0 +1,170 @@
+[
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth",
+    "index": 1,
+    "role": "plain_back",
+    "name": "Free inner frame",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/9wk9h_1",
+      "bip": "https://oom.lt/bip/worry_royal_juice_1",
+      "md5": "https://oom.lt/md5/fdd795_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_1"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth",
+    "index": 2,
+    "role": "plain_front",
+    "name": "Follower outer half",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/9wk9h_2",
+      "bip": "https://oom.lt/bip/worry_royal_juice_2",
+      "md5": "https://oom.lt/md5/fdd795_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_2"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth",
+    "index": 3,
+    "role": "back",
+    "name": "Indexed rear housing",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/9wk9h_3",
+      "bip": "https://oom.lt/bip/worry_royal_juice_3",
+      "md5": "https://oom.lt/md5/fdd795_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_3"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth",
+    "index": 4,
+    "role": "front",
+    "name": "Smooth outer half",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/9wk9h_4",
+      "bip": "https://oom.lt/bip/worry_royal_juice_4",
+      "md5": "https://oom.lt/md5/fdd795_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_4"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth",
+    "index": 5,
+    "role": "base",
+    "name": "Crossed base",
+    "folder": "part_5",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/9wk9h_5",
+      "bip": "https://oom.lt/bip/worry_royal_juice_5",
+      "md5": "https://oom.lt/md5/fdd795_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_5"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth",
+    "index": 6,
+    "role": "plain_inner",
+    "name": "Free inner hub",
+    "folder": "part_6",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/9wk9h_6",
+      "bip": "https://oom.lt/bip/worry_royal_juice_6",
+      "md5": "https://oom.lt/md5/fdd795_6",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_6"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth",
+    "index": 7,
+    "role": "plain_outer",
+    "name": "Free outer hub",
+    "folder": "part_7",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/9wk9h_7",
+      "bip": "https://oom.lt/bip/worry_royal_juice_7",
+      "md5": "https://oom.lt/md5/fdd795_7",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_7"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth",
+    "index": 8,
+    "role": "retainer",
+    "name": "Black spacer",
+    "folder": "part_8",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/9wk9h_8",
+      "bip": "https://oom.lt/bip/worry_royal_juice_8",
+      "md5": "https://oom.lt/md5/fdd795_8",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_8"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth",
+    "index": 9,
+    "role": "insert",
+    "name": "Bearing insert",
+    "folder": "part_9",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/9wk9h_9",
+      "bip": "https://oom.lt/bip/worry_royal_juice_9",
+      "md5": "https://oom.lt/md5/fdd795_9",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_9"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth",
+    "index": 10,
+    "role": "dial",
+    "name": "Front cover",
+    "folder": "part_10",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/9wk9h_10",
+      "bip": "https://oom.lt/bip/worry_royal_juice_10",
+      "md5": "https://oom.lt/md5/fdd795_10",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_10"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth",
+    "index": 11,
+    "role": "latch",
+    "name": "Yellow kick",
+    "folder": "part_11",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/9wk9h_11",
+      "bip": "https://oom.lt/bip/worry_royal_juice_11",
+      "md5": "https://oom.lt/md5/fdd795_11",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_11"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth",
+    "index": 12,
+    "role": "wheel",
+    "name": "Black thumbwheel",
+    "folder": "part_12",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/9wk9h_12",
+      "bip": "https://oom.lt/bip/worry_royal_juice_12",
+      "md5": "https://oom.lt/md5/fdd795_12",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_12"
+    }
+  }
+]

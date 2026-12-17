@@ -48,6 +48,7 @@ ball_h = 1.05;
 socket_h = 1.25;
 ball_curve = 2.625;
 socket_curve = 3.125;
+follower_lip = 0;
 single = true;
 tilt = true;
 m6 = 3.25;
@@ -63,8 +64,11 @@ teal="#00B1B7";
 black="#17191B";
 yellow="#FEC601";
 steel="#B5BEC6";
-span=width*pitch;
-across=height*pitch;
+// Twin width counts 15 mm pitches between the rotating mounting faces.
+// Both the free hub lip and the locking spacer project into the gap.
+span=(tilt ? height : width)*pitch;
+opening=width*pitch;
+across=tilt && !single ? opening+follower_lip+(pad_top-12)+24 : height*pitch;
 seat_low=6-(7+axial_play)/2;
 seat_high=12-seat_low;
 cross_points=[[-pitch,0],[0,0],[pitch,0],[0,-pitch],[0,pitch]];
@@ -74,7 +78,9 @@ uprights=single ? [1] : [-1,1];
 function anchor(s)=single ? 0 : s*(across/2-6);
 plate_span=plate_width*pitch;
 plate_half=plate_height*pitch/2;
-foot_x=anchor_z-plate_span/2;
+// Local X runs from the foot to the top when mounted vertically.
+plate_min=-axis_z;
+plate_max=plate_min+plate_span;
 wheel_face=12;
 recess_floor=wheel_face-recess_depth;
 assert(recess_depth>=5 && recess_floor>0 && clearance_radius>head_radius);
@@ -90,7 +96,10 @@ ring_outer=detent_radius+socket_r;
 mount_z=12-pad_top;
 grip_z=wheel_face+shoulder;
 count=360/index_degrees;
-joins=[for(s=[-1,1]) each [[foot_x+pitch/2,s*foot],[plate_span/2-4,s*22.5]]];
+// Standard 6810 pattern. Positive Z marks the countersink side.
+// Measure off the ends so the same template works with an offset axis.
+frame_joins=[[plate_max-4,22.5,1],[plate_min+4,22.5,-1],
+             [plate_min+4,-22.5,1],[plate_max-4,-22.5,-1]];
 hub_screws=[[10.4,10.4],[-10.4,-10.4],[10.4,-10.4]];
 assert(count==round(count) && socket_r>ball_r && ball_r>0);
 assert(wheel_depth>=nut_seat+1.2 && nut_seat>=5);
@@ -121,13 +130,6 @@ module channel(half,extent,z,h,r=2) {
 module cross_channel(half,extent,z,h) {
     for(a=[0,90]) rotate(a) channel(half,extent,z,h);
 }
-module outline(lo,hi,z,h,r,square_foot=false,ws=span) {
-    hull() for (s=[-1,1]) {
-        pin(s*(ws/2-r),hi-r,z,h,r);
-        rr=square_foot ? 0.1 : r;
-        pin(s*(ws/2-rr),lo+rr,z,h,rr);
-    }
-}
 // Two bridge layers step from a large downward-facing pocket to the shank.
 module bridge(x,y,z,outer,inner) {
     translate([x,y,z-eps]) intersection() {
@@ -138,28 +140,21 @@ module bridge(x,y,z,outer,inner) {
         }
     }
 }
-// Both housing and spacer use the same stepped M3 nut-to-shank transition.
+// The spacer has its own shorter bridge steps.
 module m3_nut_cut(x,y,low,seat,overhang) {
     hex(x,y,low-eps,seat-low+eps,nut3);
     if(overhang) bridge(x,y,seat,nut3*0.866,m3);
 }
-module join_cut(x,y,low,high) {
-    bore(x,y,low,high-low,m3);
-    m3_nut_cut(x,y,low,low+3.15,overhang=overhang);
-    translate([x,y,high-1.9]) cylinder(r1=1.5,r2=3.42,h=1.92);
-}
-// Both mounts use the outer holes on the lowest full-pitch row.
-function clear_join(p,r) = min([for(j=joins) norm(j-p)])>r+3.8;
-module frame_grid() {
-    for (i=[-6:6],j=[-4:4]) {
+// Full-pitch M6 holes and half-pitch M3 holes on the standard holder.
+// The indexed half alone needs a solid band under the detents.
+module frame_grid(indexed) {
+    keepout=indexed ? ring_outer : 32.7;
+    for (i=[round(2*plate_min/pitch)+1:round(2*plate_max/pitch)-1],j=[-4:4]) {
         p=[i,j]*pitch/2;
         r=(i%2==0 && j%2==0) ? m6 : m3;
-        near_foot=norm([p.x-foot_x,abs(p.y)-foot])<r+m6+0.9;
-        if (abs(p.x)<plate_span/2-r-1 && abs(p.y)<plate_half-r-1
-            && norm(p)>ring_outer+r+0.8 && clear_join(p,r) && !near_foot)
-            bore(p.x,p.y,0,12,r);
+        near_join=min([for(q=frame_joins) norm([q.x,q.y]-p)]) < r+3.8;
+        if (norm(p)>keepout+r+0.8 && !near_join) pin(p.x,p.y,-1,14,r,50);
     }
-    for(s=[-1,1]) bore(foot_x,s*foot,0,12,m6);
 }
 // Revolve the exact cap arc, including its rim at z=0. The short skirt
 // below the rim makes the domes fuse without changing the mouth diameter.
@@ -169,15 +164,19 @@ module spherical_cap(r,h,R) {
         polygon(concat([[0,-eps],[r,-eps]],
             [for(i=[16:-1:0]) [R*sin(arc*i/16),h-R+R*cos(arc*i/16)]]));
 }
-module frame(front) {
+// The wheel side and the free side use the same 12 mm holder halves.
+// Only the dotted half has a tighter bearing seat and indexing sockets.
+module frame(front,indexed=false) {
+    assert(!indexed || !front);
     difference() {
-        outline(-plate_half,plate_half,front?6:0,6,5,false,plate_span);
-        bore(0,0,0,12,29.35);
-        pin(0,0,seat_low,seat_high-seat_low,seat_r,160);
-        frame_grid();
-        for (j=joins) join_cut(j.x,j.y,0,12);
-        // Isolated spherical-cap sockets leave the rest of the lip full depth.
-        if (!front) for(i=[0:count-1]) rotate(i*index_degrees)
+        hull() for(x=[plate_min+5,plate_max-5],y=[-32.5,32.5])
+            pin(x,y,front?6:0,6,5,50);
+        pin(0,0,-1,14,29.35,50);
+        if(indexed) pin(0,0,seat_low,seat_high-seat_low,seat_r,160);
+        else pin(0,0,2.5,7,32.7,50);
+        for(j=frame_joins) plain_join(j);
+        frame_grid(indexed);
+        if(indexed) for(i=[0:count-1]) rotate(i*index_degrees)
             translate([0,detent_radius,0]) spherical_cap(socket_r,socket_h,socket_curve);
     }
 }
@@ -308,16 +307,16 @@ module wheel() {
 }
 // OOBB holder v5, 6810 7x5x12 standard 3dpr geometry (50 facets).
 // Retain the original alternating M3 fasteners, relief, hub and pitch grid.
-// Both short edges retain the complete standard grid.
-plain_frame_joins=[[48.5,22.5,1],[-48.5,22.5,-1],[-48.5,-22.5,1],[48.5,-22.5,-1]];
+// The 15 mm hub has 4 mm flanges and recessed 12 mm joining screws.
 plain_hub_joins=[[-7.5,7.5,1],[7.5,-7.5,-1]];
 function plain_phase(j)=abs(j.x)>40 && j.z>0 ? 30 : 0;
-module plain_join(j) {
+module plain_join(j,lip=0) {
     translate([j.x,j.y,6]) rotate([0,j.z>0?0:180,0]) {
-        pin(0,0,-7,14,m3,50);
-        translate([0,0,4.1]) cylinder(h=1.9+eps,r1=1.8,r2=3.6+eps*1.8/1.9,$fn=50);
+        pin(0,0,-7-lip,14+2*lip,m3,50);
+        if(lip>0) pin(0,0,6,lip+eps,3.6,50);
+        translate([0,0,4.1]) cylinder(h=1.9,r1=1.8,r2=3.6,$fn=50);
         rotate(plain_phase(j)) {
-            pin(0,0,-6-eps,3+eps,nut3,6);
+            pin(0,0,-6-eps-lip,3+eps+lip,nut3,6);
             if(overhang) {
                 translate([-1.75,-3.25,-3-eps]) cube([3.5,6.5,.3+eps]);
                 translate([-1.75,-1.75,-3-eps]) cube([3.5,3.5,.6+eps]);
@@ -325,40 +324,22 @@ module plain_join(j) {
         }
     }
 }
-module plain_frame(front) {
-    difference() {
-        hull() for(x=[-47.5,47.5],y=[-32.5,32.5]) pin(x,y,front?6:0,6,5,50);
-        pin(0,0,-1,14,29.35,50);
-        pin(0,0,2.5,7,32.7,50);
-        for(j=plain_frame_joins) plain_join(j);
-        for(s=[-1,1]) {
-            for(y=[-30:7.5:30]) pin(s*37.5,y,-1,14,m3,50);
-            for(t=[-1,1]) {
-                pin(s*30,t*30,-1,14,m6,50);
-                pin(s*30,t*22.5,-1,14,m3,50);
-                pin(s*22.5,t*30,-1,14,m3,50);
-            }
-            for(t=[-1,1]) pin(s*45,t*7.5,-1,14,m3,50);
-            for(y=[-30:15:30]) pin(s*45,y,-1,14,m6,50);
-        }
-    }
-}
 module plain_hub(front) {
     difference() {
         union() {
-            pin(0,0,front?9.5:0,2.5,28.35,50);
+            pin(0,0,front?9.5:-follower_lip,2.5+follower_lip,28.35,50);
             pin(0,0,front?6:2.5-eps,3.5+eps,25,50);
         }
-        for(j=plain_hub_joins) plain_join(j);
-        for(x=[-15:15:15],y=[-15:15:15]) pin(x,y,-1,14,m6,50);
+        for(j=plain_hub_joins) plain_join(j,follower_lip);
+        for(x=[-15:15:15],y=[-15:15:15]) pin(x,y,-1-follower_lip,14+2*follower_lip,m6,50);
         for(s=[-1,1]) {
             for(t=[-15:15:15]) {
-                pin(7.5*s,t,-1,14,m3,50);
-                pin(t,7.5*s,-1,14,m3,50);
+                pin(7.5*s,t,-1-follower_lip,14+2*follower_lip,m3,50);
+                pin(t,7.5*s,-1-follower_lip,14+2*follower_lip,m3,50);
             }
-            pin(s*7.5,s*7.5,-1,14,m3,50);
-            pin(22.5*s,0,-1,14,m3,50);
-            pin(0,22.5*s,-1,14,m3,50);
+            pin(s*7.5,s*7.5,-1-follower_lip,14+2*follower_lip,m3,50);
+            pin(22.5*s,0,-1-follower_lip,14+2*follower_lip,m3,50);
+            pin(0,22.5*s,-1-follower_lip,14+2*follower_lip,m3,50);
         }
     }
 }
@@ -366,17 +347,16 @@ module print_piece(role) {
     if (role=="latch") translate([0,-22.75,-kick_back]) latch();
     if (role=="wheel") translate([0,0,wheel_depth]) rotate([180,0,0]) wheel();
     if (role=="retainer") rotate([180,0,0]) retainer();
-    if (role=="back") frame(false);
-    if (role=="front") translate([0,0,12]) rotate([180,0,0]) frame(true);
+    if (role=="back") frame(false,true);
+    if (role=="front" || role=="plain_front") translate([0,0,12]) rotate([180,0,0]) frame(true);
     if (role=="insert") insert();
     if (role=="dial") translate([0,0,-seat_high]) dial();
     if (role=="base") base();
     if (role=="nut_foot") base(-1);
     if (role=="bolt_foot") base(1);
-    if (role=="plain_back") plain_frame(false);
-    if (role=="plain_front") translate([0,0,12]) rotate([180,0,0]) plain_frame(true);
-    if (role=="plain_inner") plain_hub(false);
-    if (role=="plain_outer") translate([0,0,12]) rotate([180,0,0]) plain_hub(true);
+    if (role=="plain_back") frame(false);
+    if (role=="plain_inner") translate([0,0,follower_lip]) plain_hub(false);
+    if (role=="plain_outer") translate([0,0,12+follower_lip]) rotate([180,0,0]) plain_hub(true);
 }
 
 
@@ -389,14 +369,9 @@ module nut(x,y,z,m=3) {
         bore(x,y,z,6,m/2);
     }
 }
-module socket(x,y,z,len) {
-    difference() {
-        union() {
-            pin(x,y,z,len,3);
-            pin(x,y,z-6,6,5);
-        }
-        hex(x,y,z-6.1,3.3,2.89);
-    }
+module hex_bolt(x,y,z,len) {
+    pin(x,y,z,len,3);
+    hex(x,y,z-4,4,10/sqrt(3));
 }
 // Pass a material selector for studio renders, or leave it blank for full CAD.
 module show(material) {
@@ -406,17 +381,14 @@ module unit(t,gap,turn,lift) {
     rotate(tilt?90:0) station_body(t,gap,turn,lift);
 }
 module station_body(t,gap,turn,lift) {
-    if (t>=1) show(teal) translate([0,0,-gap]) frame(false);
+    if (t>=1) show(teal) translate([0,0,-gap]) frame(false,true);
     if (t>=2) show(steel) difference() {
         pin(0,0,2.5,7,32.5,160);
         pin(0,0,2.5-eps,7+2*eps,25,160);
     }
     if (t>=3) {
         show(teal) translate([0,0,gap]) frame(true);
-        show(steel) for(j=joins) {
-            translate([j.x,j.y,11.65+2*gap]) countersunk(12);
-            nut(j.x,j.y,0.75-2*gap);
-        }
+        plain_hardware(frame_joins,2*gap);
     }
     rotate(turn-(tilt?90:0)) drive(t,gap,lift);
 }
@@ -465,7 +437,7 @@ module drive_detail(gap=15) {
     rotate([0,90,0]) translate([0,-station,0]) rotate(-drive_angle) {
         drive(9,gap,0);
         show(teal) translate([0,0,-gap]) intersection() {
-            frame(false);
+            frame(false,true);
             rotate(drive_angle) translate([-19,18,-1]) cube([38,19,14]);
         }
     }
@@ -478,14 +450,14 @@ module plain_hardware(points,gap) {
 }
 module plain_unit(t,gap,turn) {
     rotate(90) {
-        if(t>=1) show(teal) translate([0,0,-gap]) plain_frame(false);
+        if(t>=1) show(teal) translate([0,0,-gap]) frame(false);
         if(t>=2) show(steel) difference() {
             pin(0,0,2.5,7,32.5,160);
             pin(0,0,2.5-eps,7+2*eps,25,160);
         }
         if(t>=3) {
-            show(teal) translate([0,0,gap]) plain_frame(true);
-            plain_hardware(plain_frame_joins,2*gap);
+            show(teal) translate([0,0,gap]) frame(true);
+            plain_hardware(frame_joins,2*gap);
         }
         rotate(turn-90) {
             if(t>=5) show(black) translate([0,0,-1.9*gap]) plain_hub(false);
@@ -511,12 +483,12 @@ module model(t=9,gap=0,turn=0,lift=0) {
             show(steel) for(s=uprights,y=[-foot,foot]) {
                 x=anchor(s);
                 translate([x+s*((single?across/2:6)+(single?5:13)*gap),y,anchor_z+gap])
-                    rotate([0,-s*90,0]) socket(0,0,0,anchor_length);
+                    rotate([0,-s*90,0]) hex_bolt(0,0,0,anchor_length);
                 translate([x-s*(6+tab_seat+5),y+sign(y)*gap,anchor_z-gap])
                     rotate([0,s*90,0]) nut(0,0,0,6);
             }
         }
     }
 }
-// Fit the smooth front housing half. Fit four M3 × 12 countersunk screws and nuts per bearing.
+// Fit the smooth 6810 half with the bearing recess inward. Use four M3 × 12 countersunk screws. Insert one diagonal pair from the smooth face and the other from the dotted face. Seat the nuts in the opposite hex pockets.
 model(t=3);

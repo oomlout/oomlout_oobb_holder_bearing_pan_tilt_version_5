@@ -33,5 +33,9 @@ Run [make_animation.py](make_animation.py) to regenerate the STL and PNG views a
 | [3dpr_23.scad](3dpr/3dpr_23.scad) | [Generated](assembled/assembled_23.scad) | [Generated](exploded/exploded_23.scad) | Generated | 7 mm clip with a 3 mm web, full outline spacer recess and sliding M6 key nut. Twin tilt pairs one lock with a free 6810 holder. |
 | [3dpr_24.scad](3dpr/3dpr_24.scad) | [Generated](assembled/assembled_24.scad) | [Generated](exploded/exploded_24.scad) | Generated | Flat bolted feet on the standard 6810 grid. Shallow crossed recess with five round head clearances and plain M6 bores. |
 | [3dpr_25.scad](3dpr/3dpr_25.scad) | [Generated](assembled/assembled_25.scad) | [Generated](exploded/exploded_25.scad) | Generated | Keep the full exterior M6 grid by centring the M3 frame screws half a pitch above the new flat joint. |
+| [3dpr_26.scad](3dpr/3dpr_26.scad) | [Generated](assembled/assembled_26.scad) | [Generated](exploded/exploded_26.scad) | Generated | Twin widths measure the usable payload opening between rotating faces. Include the locking spacer in the base length. |
+| [3dpr_27.scad](3dpr/3dpr_27.scad) | [Generated](assembled/assembled_27.scad) | [Generated](exploded/exploded_27.scad) | Generated | External M6 hex heads. Longer pan ends grow equally, taller tilt frames grow below the bearing. |
+| [3dpr_28.scad](3dpr/3dpr_28.scad) | [Generated](assembled/assembled_28.scad) | [Generated](exploded/exploded_28.scad) | Generated | External M6 hex heads. Longer pan ends grow equally, taller tilt frames grow below the bearing. |
+| [3dpr_29.scad](3dpr/3dpr_29.scad) | [Generated](assembled/assembled_29.scad) | [Generated](exploded/exploded_29.scad) | Generated | Use the standard 6810 smooth half and alternating diagonal M3 fixings. Keep the tighter seat on the dotted half. |
 
 See [development.json](development.json) for UTC capture times and SHA-256 hashes.

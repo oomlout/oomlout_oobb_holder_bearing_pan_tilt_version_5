@@ -21,7 +21,11 @@ def navigation(folder, data):
         raise ValueError(target)
     (leaf/"oomp_id.txt").write_text(folder.name+"\n")
     link = os.path.relpath(folder,leaf).replace(os.sep,"/")
-    (leaf/"README.md").write_text(f"# OOBB 6810 {data['oobb_type']}\n\n[All files and assembly]({link}/README.md)\n")
+    from working_readme import book_links, catalogue_entry
+    title, detail = catalogue_entry(data)
+    (leaf/"README.md").write_text(
+        f"# OOBB 6810 {title}\n\n{detail}\n\n[Design folder]({link}/) · {book_links(folder)}\n",
+        encoding="utf-8")
 
 
 def main(**kwargs):
@@ -32,14 +36,16 @@ def main(**kwargs):
     import working_validate
     import working_3mf
     import working_render
-    import working_readme
+    import working_assembly
     working_validate.main(**kwargs)
     for folder,data in records(**kwargs):
         navigation(folder,data)
     working_3mf.main(**kwargs)
     if render:
         working_render.main(**kwargs)
-    working_readme.main(**kwargs)
+        import working_phone
+        working_phone.main(**kwargs)
+    working_assembly.main(**kwargs)
     if make_movie:
         for folder,data in records(**kwargs):
             if data.get("document_oobb_development"):

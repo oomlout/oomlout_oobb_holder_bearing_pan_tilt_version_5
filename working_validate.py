@@ -57,6 +57,8 @@ def verify(folder, data):
         role = piece["role"]
         mesh = trimesh.load_mesh(folder/f"3dpr_{role}.stl")
         meshes[role] = solid(mesh)
+        if piece["rotation"]:
+            mesh.apply_transform(trimesh.transformations.rotation_matrix(np.radians(piece["rotation"]), [0,0,1]))
         offset = [piece["x"]+235*(piece["plate"]-1), piece["y"], 0]
         index = next(i for i,b in enumerate(bodies) if np.allclose(b.bounds, mesh.bounds+offset, atol=.001))
         body = bodies.pop(index)
@@ -105,7 +107,7 @@ def verify(folder, data):
         clear("nut loading",rotor,hexagon(x,y,floor_z,14,10,0 if y==0 else 30))
         clear("nut below wheel",parts["wheel"],nut)
         clear("pan nut and kick",latch,nut)
-        clear("seated socket head",parts["wheel"],rod(x,y,floor_z,floor_z+6,5))
+        clear("seated hex head",parts["wheel"],hexagon(x,y,floor_z,4,10))
         shank=rod(x,y,mount-data["mount_seat"],tip_z,3)
         for body in (rotor,latch,parts["wheel"]):
             clear("seated base bolt",body,shank)
@@ -126,13 +128,57 @@ def verify(folder, data):
         if (x,y) in midpoints:
             if (ring.translate((0,0,-5))-rotor).volume()>.001:
                 raise ValueError("M3 channel floor missing")
+    low=-data["axis_z"]
+    high=low+data["plate_width"]*pitch
+    # Same four corners as the 12 mm 6810 holder, measured from each end.
+    # Check real screw heads and nut flats on alternating faces.
+    def frame_fasteners(body):
+        for x,side in ((low+4,-1),(high-4,1)):
+            for y in (-22.5,22.5):
+                front=side*y>0
+                nut=hexagon(x,y,.6 if front else 9,2.4,5.5,30 if front else 0)
+                sink=Manifold.cylinder(1.5,1.5,3,circular_segments=40)
+                sink=sink.rotate((0,0 if front else 180,0)).translate((x,y,10.5 if front else 1.5))
+                clear("diagonal frame fastener",body,nut+sink+rod(x,y,0,12,1.5))
+                wall=rod(x,y,4,5,2.3)-rod(x,y,3.9,5.1,1.9)
+                if (wall-body).volume()>.001:
+                    raise ValueError(f"Missing M3 frame seat at {x},{y}")
+
+    def check_extension(frame):
+        for i in (range(-10,-6) if tilt else (-8,-7,7,8)):
+            for j in range(-4,5):
+                x,y=i*pitch/2,j*pitch/2
+                # The frame screw replaces the outermost M3 at this height.
+                if abs(y)==22.5 and min(x-low,high-x)==pitch/2:
+                    continue
+                r=1.8 if i%2 or j%2 else 3.25
+                clear(f"Extended row {x},{y}",frame,rod(x,y,0,12,r-.1))
+                ring=rod(x,y,4,5,r+.45)-rod(x,y,3.9,5.1,r+.1)
+                if (ring-frame).volume()>.001:
+                    raise ValueError(f"Oversized extension hole at {x}, {y}")
+    frame=parts["back"]+parts["front"]
+    frame_fasteners(frame)
+    extended=data["plate_width"]>7
+    if extended:
+        check_extension(frame)
+    # Slicing a triangulated wall returns both original corners and
+    # points along the chords of the 50- or 160-sided seat.
+    for half,z,expected,facets in (("back",4,32.5+data["outer_play"],160),("front",8,32.7,50)):
+        loops=parts[half].slice(z).to_polygons()
+        pocket, = [poly for poly in loops if 60<np.ptp(poly[:,0])<70]
+        radii=np.linalg.norm(pocket,axis=1)
+        if not np.isclose(radii.max(),expected,atol=.0001) or radii.min()<expected*np.cos(np.pi/facets)-.0001:
+            raise ValueError(f"Wrong 6810 seat on {half}")
+    bounds=frame.bounding_box()
+    if not np.allclose([bounds[0],bounds[3]], [low,high]):
+        raise ValueError("Housing not aligned with bearing centre")
     periphery=0
-    for i in range(-6,7):
-        for j in range(-6,7):
-            x,y=i*pitch/2,j*pitch/2
+    for i in range(int(np.ceil(low/pitch)),int(np.floor(high/pitch))+1):
+        for j in range(-2,3):
+            x,y=i*pitch,j*pitch
             if np.hypot(x,y)<39: continue
             wall=rod(x,y,3.3,4,4.2)-rod(x,y,3.2,4.1,3.4)
-            if (wall-parts["back"]).volume()<.001 and ((parts["back"]+parts["front"])^rod(x,y,0,12,3.05)).volume()<.001:
+            if (wall-parts["back"]).volume()<.001 and (frame^rod(x,y,0,12,3.05)).volume()<.001:
                 periphery+=1
     if not tilt:
         # All full-pitch exterior bores take M6. The rows 2.5 pitches off
@@ -141,12 +187,11 @@ def verify(folder, data):
         for x in (-2.5*pitch,2.5*pitch):
             for row in (-2,-1.5,-1,1,1.5,2):
                 y=row*pitch
-                if x<0 and abs(row)==2: continue  # M3 frame screws above the foot
                 clear("pan half-pitch M3",frame,rod(x,y,0,12,1.7))
                 sleeve=rod(x,y,.01,11.99,2.15)-rod(x,y,0,12,1.9)
                 if (sleeve-frame).volume()>.001:
                     raise ValueError(f"Oversized pan half-pitch bore at {x}, {y}")
-    if periphery<4:
+    if periphery!=(24 if extended else 14):
         raise ValueError("Missing exterior M6 holes")
     head=data["head_height"]
     under=kick_back+head
@@ -229,8 +274,8 @@ def verify(folder, data):
         clear("M6 top loading",body,load)
     for height in np.linspace(0,travel,12):
         kick = latch.translate((0,0,-float(height)))
-        low=kick_back-float(height)
-        key=diagonal(hexagon(0,station,low,head,10,30))
+        head_z=kick_back-float(height)
+        key=diagonal(hexagon(0,station,head_z,head,10,30))
         # Include up to 1/6 turn of thread clocking to line up the two hexes.
         z=key_start-float(height)
         moving_nut=diagonal(hexagon(0,station,z,nut_height+1/6,10))
@@ -242,7 +287,7 @@ def verify(folder, data):
                 raise ValueError("No hex keying in "+name)
         clear("M6 key in hub",rotor,key)
         clear("M6 key in shoe",kick,key)
-        if (kick ^ diagonal(hexagon(0,station,low,head,10,0))).volume()<.5:
+        if (kick ^ diagonal(hexagon(0,station,head_z,head,10,0))).volume()<.5:
             raise ValueError("M6 head can turn in the yellow pocket")
         for name in ("back","retainer","insert"):
             clear("kick stroke "+name,parts[name],kick)
@@ -307,18 +352,30 @@ def verify(folder, data):
             parts[name]=parts[name].rotate((0,0,90))
         if not single:
             # Reconstruct both halves, using the actual print orientation.
+            lip=data["follower_lip"]
             plain={}
             for role in ("plain_back","plain_front","plain_inner","plain_outer"):
                 shape=meshes[role]
+                if role=="plain_inner":
+                    shape=shape.translate((0,0,-lip))
                 if role in ("plain_front","plain_outer"):
-                    shape=shape.rotate((180,0,0)).translate((0,0,12))
+                    shape=shape.rotate((180,0,0)).translate((0,0,12+(lip if role=="plain_outer" else 0)))
                 if role in ("plain_front","plain_back"):
                     shape=shape.rotate((0,0,90))
                 plain[role]=shape
             for a,b in combinations(plain,2):
                 clear("plain "+a+b,plain[a],plain[b])
             frame=plain["plain_back"]+plain["plain_front"]
+            frame_fasteners(frame.rotate((0,0,-90)))
+            if (folder/"3dpr_front.stl").read_bytes()!=(folder/"3dpr_plain_front.stl").read_bytes():
+                raise ValueError("The two smooth outer frame halves must be interchangeable")
+            if extended:
+                check_extension(frame.rotate((0,0,-90)))
             hub=plain["plain_inner"]+plain["plain_outer"]
+            if not np.allclose(hub.bounding_box()[2::3],[-lip,12+lip],atol=.001):
+                raise ValueError("The free hub must project equally on both sides")
+            if not np.isclose(12+2*lip,data["follower_depth"]):
+                raise ValueError("Incorrect free hub depth")
             clear("standard bearing OD",frame,parts["bearing"])
             # The catalogue hub has 50 facets. Test the true circular bore,
             # since a 160-sided inscribed bore clips some of its vertices.
@@ -330,19 +387,16 @@ def verify(folder, data):
             clear("free hub sweep",frame,rod(0,0,0,12,28.35))
             for x in (-pitch,0,pitch):
                 for y in (-pitch,0,pitch):
-                    clear("standard hub M6",hub,rod(x,y,-1,13,3.15))
-            for x,y,sign in ((-22.5,48.5,1),(-22.5,-48.5,-1),(22.5,-48.5,1),
-                             (22.5,48.5,-1),(-7.5,7.5,1),(7.5,-7.5,-1)):
-                def at_join(body):
-                    return body.rotate((0,0,90 if abs(y)>40 else 0)).translate((x,y,0))
-                phase=30 if abs(y)>40 and sign>0 else 0
-                nut=at_join(hexagon(0,0,.6 if sign>0 else 9,2.4,5.5,phase))
-                clear("plain joining nut",frame+hub,nut)
-                clear("plain M3 shank",frame+hub,rod(x,y,0,12,1.5))
+                    clear("standard hub M6",hub,rod(x,y,-1-lip,13+lip,3.15))
+            for x,y,sign in ((-7.5,7.5,1),(7.5,-7.5,-1)):
+                nut=hexagon(x,y,.6 if sign>0 else 9,2.4,5.5,0)
+                clear("plain joining nut",hub,nut)
+                clear("plain M3 shank",hub,rod(x,y,0,12,1.5))
                 sink=Manifold.cylinder(1.5,1.5,3,circular_segments=40).translate((0,0,4.5))
-                clear("plain M3 head",frame+hub,sink.rotate((0,0 if sign>0 else 180,0)).translate((x,y,6)))
+                clear("hub head access",hub,rod(x,y,12,12+lip,3.5) if sign>0 else rod(x,y,-lip,0,3.5))
+                clear("plain M3 head",hub,sink.rotate((0,0 if sign>0 else 180,0)).translate((x,y,6)))
         for s in ([1] if single else [-1,1]):
-            axis = 0 if single else s*(data["height"]*pitch/2-6)
+            axis = 0 if single else s*(data["outside_width_mm"]/2-6)
             origin=(axis-s*6,0,data["axis_z"])
             upright_parts = plain if s<0 else parts
             for name,shape in upright_parts.items():
@@ -356,7 +410,7 @@ def verify(folder, data):
                 rod(0,0,kick_back-travel,0,float(radius)),rod(0,0,12,face+thickness,station+grip)]
             for envelope in envelopes:
                 clear("base vs moving envelope",meshes["base"],to_base(envelope))
-            head_x=data["height"]*pitch/2 if single else 6
+            head_x=data["width"]*pitch/2 if single else 6
             tip=data["anchor_length"]-head_x-6-data["tab_seat"]-5
             halves = ("plain_back","plain_front") if s<0 else ("back","front")
             upright_frame=upright_parts[halves[0]]+upright_parts[halves[1]]
@@ -368,9 +422,9 @@ def verify(folder, data):
             if (edge-to_base(upright_frame)).volume()>.001:
                 raise ValueError("Notch remains in the upright")
             for lateral in (-30,-15,0,15,30):
-                clear("standard bottom row",upright_frame,rod(lateral,-45,-1,13,3.15))
+                clear("standard bottom row",upright_frame,rod(lateral,low+data["anchor_z"],-1,13,3.15))
             for lateral in (-7.5,7.5):
-                clear("standard M3 near foot",upright_frame,rod(lateral,-45,-1,13,1.7))
+                clear("standard M3 near foot",upright_frame,rod(lateral,low+data["anchor_z"],-1,13,1.7))
             if not .25<=tip<=1.5:
                 raise ValueError("Incorrect thread projection at foot")
             for y in (-data["foot"],data["foot"]):
@@ -378,11 +432,11 @@ def verify(folder, data):
                 def from_side(shape):
                     return shape.rotate((0,90*s,0)).translate((axis,y,h))
                 shank=from_side(rod(0,0,head_x-data["anchor_length"],head_x,3))
-                anchor_head=from_side(rod(0,0,head_x,head_x+30,5))
+                anchor_head=from_side(rod(0,0,head_x,head_x+30,5.8))
                 inner=-6-data["tab_seat"]
                 nut=from_side(hexagon(0,0,inner-5,5,10))
                 # A probe spanning the entire window must exit both faces.
-                span=data["width"]*pitch
+                span=data["height"]*pitch
                 near=data["foot"]-6.15
                 probe=Manifold.cube((6.18,span/2-near,data["base_depth"]+2))
                 probe=probe.translate((inner-6.19,near if y>0 else -span/2,-1))
@@ -397,25 +451,35 @@ def verify(folder, data):
                     clear("M3 above M6",parts[half_body],rod(y,hub_y+pitch/2,-1,13,1.5))
                 if np.hypot(y,hub_y)<=radius+6:
                     raise ValueError("Anchor too close to the moving clamp")
+        if not single:
+            # Measure the assembled payload clearance from the actual printing meshes.
+            base_bounds=meshes["base"].bounding_box()
+            base_length=base_bounds[3]-base_bounds[0]
+            gap=base_length + parts["retainer"].bounding_box()[2] + plain["plain_inner"].bounding_box()[2]
+            if not np.isclose(gap,data["width"]*pitch,atol=.001) or not np.isclose(base_length,data["base_length_mm"]):
+                raise ValueError("Wrong clear opening between hub faces")
         seat_z=data["mount_seat"]
         cap_gap=20.0
         for x,y in (cross[1:3] if single else cross):
-            clear("base mounting",meshes["base"],rod(x,y,-2,15,3)+rod(x,y,seat_z,15,5.6))
+            clear("base mounting",meshes["base"],rod(x,y,-2,15,3)+rod(x,y,seat_z,15,5.8))
             if single:
                 for name in ("front","back"):
                     upright=parts[name].rotate((90,0,90)).translate(origin)
-                    clear("single mount access",upright,rod(x,y,seat_z,35,5.5))
-                # Check the moving kick against the seated socket caps.
+                    clear("single mount access",upright,rod(x,y,seat_z,35,5.8))
+                # Check the moving kick against the seated hex heads.
                 for i in range(count):
                     moved=latch.rotate((0,0,i*step)).rotate((90,0,90)).translate(origin)
-                    cap=rod(x,y,seat_z,seat_z+6,5)
-                    clear("single cap clearance",moved,cap)
+                    cap=hexagon(x,y,seat_z,4,10)
+                    clear("single hex head clearance",moved,cap)
                     cap_gap=min(cap_gap,moved.min_gap(cap,20))
         if single and cap_gap<.5:
             raise ValueError("Insufficient clearance at single mount head")
-    checks = dict(steel_head_key=True,solid_clip_sides=True,shoe_clearance_mm=data["shoe_clearance"],
+    checks = dict(assembly_head="M6 hex",extension_m6=10 if extended else 0,extension_m3=26 if extended else 0,
+                  steel_head_key=True,solid_clip_sides=True,shoe_clearance_mm=data["shoe_clearance"],
                   flush_head_mm=round(kick_back-latch.bounding_box()[2],3),
                   wheel_shoulder_mm=data["shoulder"],clip_thickness_mm=data["kick_depth"],
+                  standard_frame_screws=4,frame_screw_end_inset_mm=4,frame_screw_spacing_mm=45,
+                  smooth_bearing_pocket_diameter_mm=65.4,
                   bearing_pocket_diameter_mm=round(65+2*data["outer_play"],3),
                   insert_diameter_mm=round(50-2*data["fit"],3),
                   bearing_axial_mm=round(7+data["axial_play"],3),
@@ -447,6 +511,11 @@ def verify(folder, data):
                       radial_clearance_to_base_mm=round(data["axis_z"]-recessed_base-float(radius),2))
         if single:
             checks.update(minimum_mounted_head_gap_mm=round(cap_gap,3))
+        else:
+            checks.update(follower_depth_mm=round(hub.bounding_box()[5]-hub.bounding_box()[2],3),
+                          follower_projection_mm=round(-hub.bounding_box()[2],3),
+                          clear_width_mm=round(gap,3),base_length_mm=round(base_length,3),
+                          outside_width_mm=round(base_length+24,3))
     (folder/"checks.json").write_text(json.dumps(checks,indent=2)+"\n")
     print(folder.name,checks)
 
@@ -456,6 +525,8 @@ def main(**kwargs):
     for folder,data in records(**kwargs):
         if data["oobb_type"]=="tilt":
             for role in ("back","front","insert","dial","retainer","latch","wheel"):
+                if data["plate_width"]>7 and role in ("back","front"):
+                    continue  # Tall frames have an offset bearing.
                 filename = f"3dpr_{role}.stl"
                 if (pan/filename).read_bytes() != (folder/filename).read_bytes():
                     a=solid(trimesh.load_mesh(pan/filename))

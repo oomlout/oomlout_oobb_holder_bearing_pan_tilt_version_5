@@ -1,0 +1,76 @@
+project: OOBB 6810 Pan - 9x5 - 1
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 1
+files:
+- file: working.3mf
+  sha256: b1f453f23d3926ea2e13dc9b1fb0c6632d484176d65fd48fc1adbe50573e33eb
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth
+    name: OOBB 6810 Pan - 9x5 - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/3dpr.stl
+    source_sha256:
+    - f749c4bbf3343037c92132da02effaf25b55aa950edea87b61a89e205b4a1c16
+    objects:
+    - name: Back
+      filament: 2
+    - name: Front
+      filament: 2
+    - name: Insert
+      filament: 1
+    - name: Dial
+      filament: 1
+    - name: Retainer
+      filament: 1
+    - name: Wheel
+      filament: 1
+    - name: Latch
+      filament: 3
+    printed_pieces: 7
+    notes: Choose a matching tilt or use the pan alone.
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  - slot: 3
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#FEC600'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 4
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: false
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/pan_tilt.3mf
+template_sha256: 548514ba2337773e8fef390b4fa905e09d07caa7a2cd117b4395ba007720ca0f
+slice_validation:
+- file: working.3mf
+  sha256: b1f453f23d3926ea2e13dc9b1fb0c6632d484176d65fd48fc1adbe50573e33eb
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 7
+    filament_changes: 76
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 20230186
+    warnings: ''
+    pause_after_mm: []

@@ -32,9 +32,9 @@ def base_grid(data, **kwargs):
     margin = kwargs.get("margin", 0.9)
     single = data.get("single", False)
     pitch = data["pitch"]
-    half = data["height"]*pitch/2
+    half = data["width"]*pitch/2 if single else data["outside_width_mm"]/2
     edge = half if single else half-12
-    end = data["width"]*pitch/2
+    end = data["height"]*pitch/2
     foot = data["foot"]
     seat = data["tab_seat"]
     holes = []
@@ -65,8 +65,9 @@ def base_grid(data, **kwargs):
             if math.hypot(max(0,window-u),foot-dy) < 3.25+r+margin:
                 return False
         return True
-    for i in range(-data["height"],data["height"]+1):
-        for j in range(-data["width"],data["width"]+1):
+    limit = math.floor(2*edge/pitch)
+    for i in range(-limit,limit+1):
+        for j in range(-data["height"],data["height"]+1):
             x,y=i*pitch/2,j*pitch/2
             if not (i%2 or j%2) and fits(x,y,3.25):
                 holes.append((x,y,6))
@@ -85,6 +86,7 @@ def library(data, **kwargs):
                   "anchor_length", "station", "kick_depth", "retainer_depth", "detent_radius", "socket_r", "ball_r",
                   "ball_h", "socket_h", "ball_curve", "socket_curve")
     params = {k: data[k] for k in dimensions}
+    params["follower_lip"] = data.get("follower_lip",0)
     params["single"] = data.get("single",False)
     params["tilt"] = data["oobb_type"] == "tilt"
     for name, variable in (("m6", "hole_radius_m6"), ("m3", "hole_radius_m3"),
@@ -120,7 +122,7 @@ def layout(pieces, plate=None):
             continue
         offset = 0 if plate else (p["plate"]-1)*235
         colour = {1:"black", 2:"teal", 3:"yellow"}[p["slot"]]
-        lines.append(f'color({colour}) translate([{offset+p["x"]},{p["y"]},0]) print_piece("{p["role"]}");')
+        lines.append(f'color({colour}) translate([{offset+p["x"]},{p["y"]},0]) rotate({p["rotation"]}) print_piece("{p["role"]}");')
     return "\n".join(lines)
 
 
@@ -184,13 +186,15 @@ intersection() {
 
 
 def main(**kwargs):
-    pan = None
+    pans = {}
     for folder,data in records(**kwargs):
         generate(folder, data, **kwargs)
         if data["oobb_type"]=="pan":
-            pan=(folder,data)
+            pans[data["plate_width"]]=(folder,data)
         else:
-            stack(pan or next(records(filter="bearing_pan_")), (folder,data))
+            length = data["plate_width"]
+            pan = pans.get(length) or next(r for r in records(filter="bearing_pan_") if r[1]["plate_width"]==length)
+            stack(pan, (folder,data))
 
 
 def stack(pan, tilt):
@@ -207,13 +211,16 @@ def stack(pan, tilt):
         if name == "lower":
             seat = tilt[1]["mount_seat"]
             content += f"""rotate(turn) show(steel) for (p={fixings}) {{
-    translate([p.x,p.y,{height}+{seat}]) rotate([180,0,0]) socket(0,0,0,{tilt[1]["mount_length"]});
+    translate([p.x,p.y,{height}+{seat}]) rotate([180,0,0]) hex_bolt(0,0,0,{tilt[1]["mount_length"]});
 }}
 """
         content += "}\n"
     content += f"lower(pan_angle);\nrotate(pan_angle) translate([0,0,{height}]) upper(tilt_angle);"
     write(tilt[0], "stacked", content)
     write(tilt[0], "step_10", content)
+    if tilt[1].get("clear_width_mm")==165:
+        from working_phone import example_source
+        write(tilt[0], "iphone11", example_source(*tilt))
 
 
 if __name__ == "__main__":

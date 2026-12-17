@@ -1,19 +1,19 @@
-project: OOBB 6810 Pan - 1
+project: OOBB 6810 Pan - 7x5 - 1
 source_paths_relative_to: repository root
 max_plates_per_file: 9
 total_plates: 1
 files:
 - file: working.3mf
-  sha256: 61b33709f69c60e18e26eae177eee2b830fbc022a86bc886d0dadeadc62d0065
+  sha256: 503b82a200a3cab6589fb0aa0be146a81e83fc67177f8cb1be2e1f8c6a9492bb
   plates:
   - plate: 1
     catalogue_plate: 1
     part_id: oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
-    name: OOBB 6810 Pan - 1
+    name: OOBB 6810 Pan - 7x5 - 1
     source_stls:
     - parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/3dpr.stl
     source_sha256:
-    - bd933190ef3504ec4a7864e410d7d489b9d2f2fbbf6613762e5ace8ff9b76359
+    - c2ed3b31d85599f82bb87ac62e1bd32ff75d5717d5f8852759a167c95eef5c0a
     objects:
     - name: Back
       filament: 2
@@ -30,7 +30,7 @@ files:
     - name: Retainer
       filament: 1
     printed_pieces: 7
-    notes: Common pan. Choose either tilt option.
+    notes: Choose a matching tilt or use the pan alone.
 print_setup:
   printer: Bambu Lab P1S
   nozzle_diameter_mm: 0.4
@@ -58,10 +58,10 @@ print_setup:
 format: oobb-print-projects-v1
 scope: part
 template: source_file/print_profiles/pan_tilt.3mf
-template_sha256: 71d9f45e8b34df04a6b2f77285a107002fd833b9a8b6442b68de5fc759dfb1be
+template_sha256: 548514ba2337773e8fef390b4fa905e09d07caa7a2cd117b4395ba007720ca0f
 slice_validation:
 - file: working.3mf
-  sha256: 61b33709f69c60e18e26eae177eee2b830fbc022a86bc886d0dadeadc62d0065
+  sha256: 503b82a200a3cab6589fb0aa0be146a81e83fc67177f8cb1be2e1f8c6a9492bb
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -71,6 +71,6 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 16090968
+    gcode_bytes: 14680760
     warnings: ''
     pause_after_mm: []

@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth
+index: 2
+role: front
+name: Smooth outer half
+folder: part_2
+plate: 1
+links:
+  a: https://oom.lt/a/xyge_2
+  bip: https://oom.lt/bip/blouse_grace_obtain_2
+  md5: https://oom.lt/md5/182cae_2
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth_2

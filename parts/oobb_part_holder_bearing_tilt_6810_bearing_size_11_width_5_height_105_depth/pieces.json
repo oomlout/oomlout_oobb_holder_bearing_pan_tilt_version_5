@@ -1,0 +1,170 @@
+[
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth",
+    "index": 1,
+    "role": "plain_back",
+    "name": "Free inner frame",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/4a119_1",
+      "bip": "https://oom.lt/bip/horror_digital_ginger_1",
+      "md5": "https://oom.lt/md5/6da7bd_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_1"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth",
+    "index": 2,
+    "role": "plain_front",
+    "name": "Follower outer half",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/4a119_2",
+      "bip": "https://oom.lt/bip/horror_digital_ginger_2",
+      "md5": "https://oom.lt/md5/6da7bd_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_2"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth",
+    "index": 3,
+    "role": "back",
+    "name": "Indexed rear housing",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/4a119_3",
+      "bip": "https://oom.lt/bip/horror_digital_ginger_3",
+      "md5": "https://oom.lt/md5/6da7bd_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_3"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth",
+    "index": 4,
+    "role": "front",
+    "name": "Smooth outer half",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/4a119_4",
+      "bip": "https://oom.lt/bip/horror_digital_ginger_4",
+      "md5": "https://oom.lt/md5/6da7bd_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_4"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth",
+    "index": 5,
+    "role": "base",
+    "name": "Crossed base",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/4a119_5",
+      "bip": "https://oom.lt/bip/horror_digital_ginger_5",
+      "md5": "https://oom.lt/md5/6da7bd_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_5"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth",
+    "index": 6,
+    "role": "plain_inner",
+    "name": "Free inner hub",
+    "folder": "part_6",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/4a119_6",
+      "bip": "https://oom.lt/bip/horror_digital_ginger_6",
+      "md5": "https://oom.lt/md5/6da7bd_6",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_6"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth",
+    "index": 7,
+    "role": "plain_outer",
+    "name": "Free outer hub",
+    "folder": "part_7",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/4a119_7",
+      "bip": "https://oom.lt/bip/horror_digital_ginger_7",
+      "md5": "https://oom.lt/md5/6da7bd_7",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_7"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth",
+    "index": 8,
+    "role": "retainer",
+    "name": "Black spacer",
+    "folder": "part_8",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/4a119_8",
+      "bip": "https://oom.lt/bip/horror_digital_ginger_8",
+      "md5": "https://oom.lt/md5/6da7bd_8",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_8"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth",
+    "index": 9,
+    "role": "insert",
+    "name": "Bearing insert",
+    "folder": "part_9",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/4a119_9",
+      "bip": "https://oom.lt/bip/horror_digital_ginger_9",
+      "md5": "https://oom.lt/md5/6da7bd_9",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_9"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth",
+    "index": 10,
+    "role": "dial",
+    "name": "Front cover",
+    "folder": "part_10",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/4a119_10",
+      "bip": "https://oom.lt/bip/horror_digital_ginger_10",
+      "md5": "https://oom.lt/md5/6da7bd_10",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_10"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth",
+    "index": 11,
+    "role": "latch",
+    "name": "Yellow kick",
+    "folder": "part_11",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/4a119_11",
+      "bip": "https://oom.lt/bip/horror_digital_ginger_11",
+      "md5": "https://oom.lt/md5/6da7bd_11",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_11"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth",
+    "index": 12,
+    "role": "wheel",
+    "name": "Black thumbwheel",
+    "folder": "part_12",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/4a119_12",
+      "bip": "https://oom.lt/bip/horror_digital_ginger_12",
+      "md5": "https://oom.lt/md5/6da7bd_12",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_12"
+    }
+  }
+]

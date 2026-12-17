@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth
+index: 7
+role: plain_outer
+name: Free outer hub
+folder: part_7
+plate: 2
+links:
+  a: https://oom.lt/a/9wk9h_7
+  bip: https://oom.lt/bip/worry_royal_juice_7
+  md5: https://oom.lt/md5/fdd795_7
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_7

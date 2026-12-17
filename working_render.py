@@ -11,7 +11,7 @@ from working_mechanism import ROOT, export_stl, records, write
 def render(folder, data, **kwargs):
     blender = kwargs.get("blender") or os.getenv("BLENDER_EXE") or shutil.which("blender")
     selected = kwargs.get("render_views")
-    studio = ROOT / "build" / ("single" if data.get("single") else data["oobb_type"])
+    studio = ROOT / "build" / folder.name
     studio.mkdir(parents=True, exist_ok=True)
     jobs = {}
     views = {"assembled":"assembly", "exploded":"exploded"}

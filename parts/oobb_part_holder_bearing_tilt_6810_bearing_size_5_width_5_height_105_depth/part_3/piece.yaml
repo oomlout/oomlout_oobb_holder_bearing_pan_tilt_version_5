@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth
+index: 3
+role: back
+name: Indexed rear housing
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/6pqo7_3
+  bip: https://oom.lt/bip/project_sketch_wrist_3
+  md5: https://oom.lt/md5/ac1947_3
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth_3

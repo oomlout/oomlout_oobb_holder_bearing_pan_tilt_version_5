@@ -11,8 +11,8 @@ clearance_radius: 6.4
 clip_web: 3.0
 depth: 105
 detent_radius: 34.4
-development_note: Keep the full exterior M6 grid by centring the M3 frame screws half
-  a pitch above the new flat joint.
+development_note: Use the standard 6810 smooth half and alternating diagonal M3 fixings.
+  Keep the tighter seat on the dotted half.
 document_oobb_development: true
 drive_angle: 45
 drive_length: 25
@@ -45,8 +45,8 @@ oobb_details:
   clip_web: 3.0
   depth: 105
   detent_radius: 34.4
-  development_note: Keep the full exterior M6 grid by centring the M3 frame screws
-    half a pitch above the new flat joint.
+  development_note: Use the standard 6810 smooth half and alternating diagonal M3
+    fixings. Keep the tighter seat on the dotted half.
   document_oobb_development: true
   drive_angle: 45
   drive_length: 25
@@ -72,54 +72,63 @@ oobb_details:
   pieces: &id001
   - plate: 1
     role: back
+    rotation: 0
     side: ''
     slot: 2
     x: -56
     y: 45
   - plate: 1
     role: front
+    rotation: 0
     side: ''
     slot: 2
     x: 56
     y: 45
   - plate: 1
     role: nut_foot
+    rotation: 0
     side: ''
     slot: 2
     x: -52
     y: -42
   - plate: 1
     role: bolt_foot
+    rotation: 0
     side: ''
     slot: 2
     x: -52
     y: -42
   - plate: 1
     role: insert
+    rotation: 0
     side: ''
     slot: 1
     x: 19
     y: -34
   - plate: 1
     role: dial
+    rotation: 0
     side: ''
     slot: 1
     x: 80
     y: -34
   - plate: 1
     role: retainer
+    rotation: 0
     side: ''
     slot: 1
     x: 16
     y: -98
   - plate: 1
     role: latch
+    rotation: 0
     side: ''
     slot: 3
     x: 59
     y: -83
   - plate: 1
     role: wheel
+    rotation: 0
     side: ''
     slot: 1
     x: 96
@@ -130,6 +139,61 @@ oobb_details:
   pocket_floor: 1.0
   recess_depth: 5.6
   retainer_depth: 4.4
+  printed_pieces:
+  - index: 1
+    name: Indexed rear housing
+    plate: 1
+    role: back
+    slot: 2
+    step: 1
+  - index: 2
+    name: Smooth outer half
+    plate: 1
+    role: front
+    slot: 2
+    step: 3
+  - index: 3
+    name: Nut-side foot
+    plate: 1
+    role: nut_foot
+    slot: 2
+    step: 9
+  - index: 4
+    name: Wheel-side foot
+    plate: 1
+    role: bolt_foot
+    slot: 2
+    step: 9
+  - index: 5
+    name: Bearing insert
+    plate: 1
+    role: insert
+    slot: 1
+    step: 5
+  - index: 6
+    name: Front cover
+    plate: 1
+    role: dial
+    slot: 1
+    step: 6
+  - index: 7
+    name: Black spacer
+    plate: 1
+    role: retainer
+    slot: 1
+    step: 4
+  - index: 8
+    name: Yellow kick
+    plate: 1
+    role: latch
+    slot: 3
+    step: 7
+  - index: 9
+    name: Black thumbwheel
+    plate: 1
+    role: wheel
+    slot: 1
+    step: 8
   run_scad: true
   run_solidcraft: false
   shoe_clearance: 0.8
@@ -143,8 +207,9 @@ oobb_details:
   - Place the dimpled rear housing half with the sockets down and the bearing seat
     up.
   - Seat the 50 × 65 × 7 mm 6810 bearing.
-  - Fit the smooth front housing half. Fit four M3 × 12 countersunk screws and nuts
-    per bearing.
+  - Fit the smooth 6810 half with the bearing recess inward. Use four M3 × 12 countersunk
+    screws. Insert one diagonal pair from the smooth face and the other from the dotted
+    face. Seat the nuts in the opposite hex pockets.
   - Press three M3 nuts down to the shoulders in the hex pockets on the raised face
     of the black spacer.
   - Feed the insert through the bearing from the indexed side and align the spacer
@@ -160,10 +225,10 @@ oobb_details:
   - Seat the second M6 nut in the outer hex pocket of the black wheel. Hold the clip
     down and turn the wheel clockwise until the shoulder seats against the cover and
     the domes engage.
-  - Stand one 7 × 5 pan unit on its flat short end between the two feet. Place the
+  - Stand the locking frame on its flat short end between the two feet. Place the
     foot with nut windows on the yellow side and the bolt foot on the wheel side.
     Align the bottom faces. Hold the M6 nuts in the open through-slots and insert
-    two M6 × 55 socket screws horizontally from the wheel side.
+    two M6 × 55 hex bolts horizontally from the wheel side.
   tab_seat: 6
   taxonomy_1: oobb
   taxonomy_2: part

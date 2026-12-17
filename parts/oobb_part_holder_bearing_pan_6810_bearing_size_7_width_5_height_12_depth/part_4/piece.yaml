@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
+index: 4
+role: dial
+name: Front cover
+folder: part_4
+plate: 1
+links:
+  a: https://oom.lt/a/8u5qt_4
+  bip: https://oom.lt/bip/tip_again_enable_4
+  md5: https://oom.lt/md5/e28095_4
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth_4

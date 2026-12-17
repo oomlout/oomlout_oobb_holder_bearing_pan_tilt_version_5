@@ -5,6 +5,32 @@ from oomp_populate_helper import build_oomp_id, write_extras
 import yaml
 
 
+REPO = "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5"
+PAGES = "https://oomlout.github.io/oomlout_oobb_holder_bearing_pan_tilt_version_5"
+DESCRIPTION = ("These 6810 bearing mounts let you pan and tilt an OOBB payload in 10° steps. "
+               "Choose a single upright or fit a payload between two uprights with 75, 105 or 165 mm of clear space. "
+               "Each design includes OpenSCAD sources, printable STLs, a Bambu Studio project and illustrated assembly instructions.")
+CREDITS = ("The frame and thumbwheel build on [Oom Lout](https://github.com/oomlout)'s "
+           "[7 × 5 bearing holder](https://github.com/oomlout/oomlout_oobb_part_holder_bearing_version_5/tree/main/parts/oobb_part_holder_bearing_6810_bearing_size_7_width_5_height_12_depth) "
+           "and [OOBB clamp](https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5).")
+
+
+def catalogue_entry(data, **kwargs):
+    length = data["plate_width"]
+    if data["oobb_type"] == "pan":
+        title = f"Pan · {length} × 5"
+        detail = f"{length*data['pitch']} × 75 mm plate with a centred bearing"
+    else:
+        if data.get("single"):
+            title = f"Single tilt · 5 × 5 × {length}"
+            detail = "Two feet, one locking upright"
+        else:
+            title = f"Twin tilt · {data['width']} × 5 × {length}"
+            detail = f"{data['clear_width_mm']} mm opening"
+        detail += f" · {data['axis_z']} mm pivot height"
+    return title, detail
+
+
 def manual_part(option, index):
     from webserver.config_app import TAXONOMY_FIELD_COUNT, taxonomy_key
     from webserver.services.taxonomy_builder import slugify
@@ -35,9 +61,11 @@ def mechanisms(**kwargs):
     width = kwargs.get("width", 7)
     height = kwargs.get("pan_height", 5)
     side_width = height
-    across = kwargs.get("tilt_across", 7)
+    openings = kwargs.get("tilt_openings", (5, 7, 11))
     narrow = kwargs.get("single_across", 5)
-    tall = width
+    lengths = kwargs.get("lengths", (width, width+2))
+    follower_depth = kwargs.get("follower_depth", 15)
+    follower_lip = (follower_depth-12)/2
     step = kwargs.get("index_degrees", 10)
     ball_r = kwargs.get("ball_r", 2.10)
     socket_r = kwargs.get("socket_r", 2.50)
@@ -77,7 +105,7 @@ def mechanisms(**kwargs):
         head_radius=kwargs.get("head_radius", 5.85), pad_top=kwargs.get("pad_top", round(12 + spacer_height, 3)),
         fit=kwargs.get("fit", 0.0), axial_play=kwargs.get("axial_play", 0.0),
         document_oobb_development=kwargs.get("document_oobb_development", True),
-        development_note=kwargs.get("development_note", "Keep the full exterior M6 grid by centring the M3 frame screws half a pitch above the new flat joint."),
+        development_note=kwargs.get("development_note", "Use the standard 6810 smooth half and alternating diagonal M3 fixings. Keep the tighter seat on the dotted half."),
         run_scad=True, run_solidcraft=False, taxonomy_1="oobb", taxonomy_2="part",
         taxonomy_3="holder", taxonomy_4="bearing",
         taxonomy_6="6810_bearing_size",
@@ -121,42 +149,159 @@ def mechanisms(**kwargs):
     steps = []
     steps.append("Place the dimpled rear housing half with the sockets down and the bearing seat up.")
     steps.append("Seat the 50 × 65 × 7 mm 6810 bearing.")
-    steps.append("Fit the smooth front housing half. Fit four M3 × 12 countersunk screws and nuts per bearing.")
+    steps.append("Fit the smooth 6810 half with the bearing recess inward. Use four M3 × 12 countersunk screws. Insert one diagonal pair from the smooth face and the other from the dotted face. Seat the nuts in the opposite hex pockets.")
     steps.append("Press three M3 nuts down to the shoulders in the hex pockets on the raised face of the black spacer.")
     steps.append("Feed the insert through the bearing from the indexed side and align the spacer holes.")
     steps.append("Place the black cover over the insert. Fit three M3 × 16 countersunk screws through to the black spacer. Keep the nuts seated against the flats while tightening.")
     steps.append("Seat the fully threaded M6 × 25 hex bolt flush in the yellow clip. Thread an M6 nut against the 3 mm web. Back off only enough to align its flats with the black hex guide (less than one sixth of a turn). Slide the nut into the guide and the clip into the outline recess, domes towards the sockets.")
     steps.append("Seat the second M6 nut in the outer hex pocket of the black wheel. Hold the clip down and turn the wheel clockwise until the shoulder seats against the cover and the domes engage.")
     pan_steps = steps.copy()
-    pan_steps[5] += " Before fitting the wheel, fasten the tilt base through the black spacer. Use M6 × 25 socket screws. Hold the loose nuts by their flats while tightening."
+    pan_steps[5] += " Before fitting the wheel, fasten the tilt base through the black spacer. Use M6 × 25 hex bolts. Hold the loose nuts by their flats while tightening."
     steps[5] += " Use the same pan insert. Seat payload nuts in the crossed channels before fitting the wheel, or use M6 hex heads from this side."
     tilt_steps = steps.copy()
     tilt_steps[1] = "Seat one 50 × 65 × 7 mm 6810 bearing in each frame."
     tilt_steps[0] = "Place the plain left and indexed right inner frames with their bearing seats up. Only the right side has indexing sockets."
-    tilt_steps[2] = "Fit the matching outer frames. Use four M3 × 12 countersunk screws and nuts per frame. Alternate the head faces on the plain holder."
+    tilt_steps[2] = "Fit two copies of the same smooth outer half, bearing recesses inward. Use four M3 × 12 countersunk screws per frame. Insert one diagonal pair from each face. Fit the nuts in the opposite hex pockets before bolting the frames to the base."
     tilt_steps[3] += " This spacer belongs only on the right."
-    tilt_steps[4] += " On the left, seat the inner half of the standard hub in the bearing."
-    tilt_steps[5] += " On the left, fit the other standard hub half with two M3 × 12 countersunk screws and nuts from opposite faces."
-    tilt_steps.append("Stand the free 6810 holder on the left and the locking pan unit on the right with its wheel outside. Align the flat bottom edges with the underside of the base. Use the two outer holes in the lowest row on each plate. Fit four M6 × 25 socket screws from the outside into the nuts in the base windows.")
+    tilt_steps[4] += " On the left, seat the inner half of the 15 mm hub in the 12 mm housing bearing seat."
+    tilt_steps[5] += " On the left, fit the other 15 mm hub half with two M3 × 12 countersunk screws and nuts from opposite faces."
+    tilt_steps.append("Stand the free 6810 holder on the left and the locking frame on the right with its wheel outside. Align the flat bottom edges with the underside of the base. Use the two outer holes in the lowest row on each plate. Fit four M6 × 25 hex bolts from the outside into the nuts in the base windows.")
     single_steps = steps.copy()
-    single_steps.append("Stand one 7 × 5 pan unit on its flat short end between the two feet. Place the foot with nut windows on the yellow side and the bolt foot on the wheel side. Align the bottom faces. Hold the M6 nuts in the open through-slots and insert two M6 × 55 socket screws horizontally from the wheel side.")
+    single_steps.append("Stand the locking frame on its flat short end between the two feet. Place the foot with nut windows on the yellow side and the bolt foot on the wheel side. Align the bottom faces. Hold the M6 nuts in the open through-slots and insert two M6 × 55 hex bolts horizontally from the wheel side.")
     pan_steps[4] += " Place one M6 nut on each required flat seat in the black crossed channels. Use all five for the twin base or only the two on the horizontal axis for the single base. Keep the nuts seated until the base screws are threaded."
     pan_steps[7] += " Turn the pan over with the raised black face on top."
+    # Frame coordinates are relative to the bearing. On the tall uprights
+    # the print centre is one pitch below the bearing centre.
+    long_pan = []
+    long_pan.append(piece("back", 1, -43, 75))
+    long_pan.append(piece("front", 1, -43, -6))
+    long_pan.append(piece("insert", 1, 68, -6))
+    long_pan.append(piece("dial", 1, -80, -83))
+    long_pan.append(piece("retainer", 1, -18, -83))
+    long_pan.append(piece("wheel", 1, 35, -83))
+    long_pan.append(piece("latch", 1, 84, -56))
+
+    long_single = []
+    for part in long_pan:
+        shift = pitch if part["role"] in ("back", "front") else 0
+        long_single.append(dict(part, x=part["x"]+shift))
+    long_single.append(piece("nut_foot", 1, 68, 75))
+    long_single.append(piece("bolt_foot", 1, 68, 75))
+
+    long_twin = []
+    long_twin.append(piece("plain_back", 1, -40+pitch, 70.5, "left"))
+    long_twin.append(piece("plain_front", 1, 40+pitch, -70.5, "left"))
+    long_twin.append(piece("back", 1, -70.5, -40+pitch, "right", 90))
+    long_twin.append(piece("front", 1, 70.5, 40+pitch, "right", 90))
+    long_twin.append(piece("base", 2, 0, 78))
+    long_twin.append(piece("plain_inner", 2, -78, 3, "left"))
+    long_twin.append(piece("plain_outer", 2, -14, 3, "left"))
+    long_twin.append(piece("retainer", 2, 50, 3, "right"))
+    long_twin.append(piece("insert", 2, -78, -60, "right"))
+    long_twin.append(piece("dial", 2, -14, -60, "right"))
+    # Leave the front right of bed 2 clear for the slicer's wipe tower.
+    long_twin.append(piece("latch", 2, 76, -46, "right"))
+    long_twin.append(piece("wheel", 2, 32, -48, "right"))
+
     ddict_parts = []
-    ddict_parts.append(dict(defaults, oobb_type="pan", width=width, height=height, depth=12, pieces=pan, steps=pan_steps,
-                            taxonomy_5="pan", taxonomy_7=f"{width}_width", taxonomy_8=f"{height}_height", taxonomy_9="12_depth"))
-    ddict_parts.append(dict(defaults, oobb_type="tilt", width=side_width, height=across, depth=tall*pitch, pieces=tilt, steps=tilt_steps,
-                            taxonomy_5="tilt", taxonomy_7=f"{side_width}_width", taxonomy_8=f"{across}_height", taxonomy_9=f"{tall*pitch}_depth"))
-    ddict_parts.append(dict(defaults, oobb_type="tilt", single=True, anchor_length=kwargs.get("single_anchor_length", 55), tab_seat=kwargs.get("single_tab_seat", 6),
-                            width=side_width, height=narrow, depth=tall*pitch,
-                            pieces=single, steps=single_steps, taxonomy_5="tilt_single",
-                            taxonomy_7=f"{side_width}_width", taxonomy_8=f"{narrow}_height", taxonomy_9=f"{tall*pitch}_depth"))
+    for length in lengths:
+        if length % 2 != 1 or length not in (width, width+2):
+            raise ValueError("Print layouts require the original odd length or two more rows")
+        extended = length > width
+        ddict_parts.append(dict(defaults, oobb_type="pan", width=length, height=height, depth=12,
+                                plate_width=length, axis_z=length*pitch/2, pieces=long_pan if extended else pan,
+                                steps=pan_steps, taxonomy_5="pan", taxonomy_7=f"{length}_width",
+                                taxonomy_8=f"{height}_height", taxonomy_9="12_depth"))
+        upright = dict(defaults, plate_width=length, axis_z=(length-width/2)*pitch,
+                       oobb_type="tilt", depth=length*pitch, taxonomy_9=f"{length*pitch}_depth")
+        for opening in openings:
+            gap = opening*pitch
+            base_length = round(gap + defaults["pad_top"] - 12 + follower_lip, 3)
+            ddict_parts.append(dict(upright, width=opening, height=side_width, clear_width_mm=gap,
+                                    follower_depth=follower_depth, follower_lip=follower_lip,
+                                    base_length_mm=base_length, outside_width_mm=round(base_length+24,3),
+                                    pieces=long_twin if extended else tilt, steps=tilt_steps,
+                                    taxonomy_5="tilt", taxonomy_7=f"{opening}_width",
+                                    taxonomy_8=f"{side_width}_height"))
+        ddict_parts.append(dict(upright, single=True, anchor_length=kwargs.get("single_anchor_length", 55),
+                                tab_seat=kwargs.get("single_tab_seat", 6), width=side_width, height=narrow,
+                                pieces=long_single if extended else single, steps=single_steps, taxonomy_5="tilt_single",
+                                taxonomy_7=f"{side_width}_width", taxonomy_8=f"{narrow}_height"))
     return ddict_parts
 
 
-def piece(role, plate, x, y, side=""):
+# Published indexes are independent of print order and assembly order.
+def printed_pieces(data):
+    extended = data["plate_width"] == 9
+    if data["oobb_type"] == "pan":
+        order = ("back front insert dial retainer wheel latch" if extended else
+                 "back front insert dial latch wheel retainer")
+    elif data.get("single"):
+        order = ("back front insert dial retainer wheel latch nut_foot bolt_foot" if extended else
+                 "back front nut_foot bolt_foot insert dial retainer latch wheel")
+    else:
+        order = "plain_back plain_front back front base plain_inner plain_outer retainer insert dial latch wheel"
+    labels = {
+        "back": (1, "Indexed rear housing"), "plain_back": (1, "Free inner frame"),
+        "front": (3, "Smooth outer half"), "plain_front": (3, "Follower outer half"),
+        "retainer": (4, "Black spacer"), "insert": (5, "Bearing insert"),
+        "plain_inner": (5, "Free inner hub"), "dial": (6, "Front cover"),
+        "plain_outer": (6, "Free outer hub"), "latch": (7, "Yellow kick"),
+        "wheel": (8, "Black thumbwheel"), "nut_foot": (9, "Nut-side foot"),
+        "bolt_foot": (9, "Wheel-side foot"), "base": (9, "Crossed base"),
+    }
+    lookup = {p["role"]: p for p in data["pieces"]}
+    if set(order.split()) != lookup.keys() or len(lookup) != len(data["pieces"]):
+        raise ValueError("Review printed indexes against the physical BOM")
+    entries = []
+    for index, role in enumerate(order.split(), 1):
+        step, name = labels[role]
+        item = lookup[role]
+        entries.append(dict(index=index, role=role, name=name, step=step,
+                            slot=item["slot"], plate=item["plate"]))
+    return entries
+
+
+# OOMP identities checked against the origin/main records in the hardware repos.
+HARDWARE = {
+    "bearing": ("6810 bearing", "bearing", "hardware_bearing_6800_series_6810_size_50_mm_id_65_mm_od_7_mm_depth", "7xku1"),
+    "nut3": ("M3 nut", "hardware_bolt", "hardware_nut_m3", "3vb5b"),
+    "nut6": ("M6 nut", "hardware_bolt", "hardware_nut_m6", "hcps"),
+    "bolt25": ("M6 x 25 hex bolt", "hardware_bolt", "hardware_set_screw_m6_25_mm_length", "9dg7e"),
+    "bolt55": ("M6 x 55 hex bolt", "hardware_bolt", "hardware_set_screw_m6_55_mm_length", "6qflv"),
+    "screw12": ("M3 x 12 CSK hex", "hardware_screw", "hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length", "1qf1u"),
+    "screw16": ("M3 x 16 CSK hex", "hardware_screw", "hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length", "5j422"),
+}
+
+
+def assembly_steps(data):
+    tilt = data["oobb_type"] == "tilt"
+    twin = tilt and not data.get("single")
+    count = 2 if twin else 1
+    hardware = {
+        2: dict(bearing=count), 3: dict(screw12=4*count, nut3=4*count),
+        4: dict(nut3=3), 6: dict(screw16=3), 7: dict(bolt25=1, nut6=1), 8: dict(nut6=1),
+    }
+    if not tilt:
+        hardware[5] = dict(nut6=5)
+    elif twin:
+        hardware[6].update(screw12=2, nut3=2)
+        hardware[9] = dict(bolt25=4, nut6=4)
+    else:
+        hardware[9] = dict(bolt55=2, nut6=2)
+    titles = ("Rear housings", "Bearings", "Outer halves", "Spacer", "Insert",
+              "Covers", "Kick", "Thumbwheel", "Base")
+    steps = []
+    for i, action in enumerate(data["steps"], 1):
+        items = {p["role"]: 1 for p in printed_pieces(data) if p["step"] == i}
+        items.update(hardware.get(i, {}))
+        steps.append(dict(key=f"step_{i:02}", title=titles[i-1], action=action, loose_parts=items))
+    return steps
+
+
+def piece(role, plate, x, y, side="", rotation=0):
     slot = 3 if role == "latch" else 2 if role in ("base", "nut_foot", "bolt_foot", "front", "back", "plain_front", "plain_back") else 1
-    return dict(role=role, plate=plate, x=x, y=y, side=side, slot=slot)
+    return dict(role=role, plate=plate, x=x, y=y, side=side, slot=slot, rotation=rotation)
 
 
 def main(**kwargs):
@@ -174,6 +319,8 @@ def main(**kwargs):
             details = {"run_scad": True, "run_solidcraft": False}
             details.update({key: value for key, value in part.items() if key != "oobb_details"})
             details.update(part.get("oobb_details", {}))
+            if "pieces" in details:
+                details["printed_pieces"] = printed_pieces(details)
             part["oobb_details"] = details
 
     import working_oomp_populate_extra_detail

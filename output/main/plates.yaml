@@ -1,19 +1,19 @@
 project: OOBB 6810 pan and tilt
 source_paths_relative_to: repository root
 max_plates_per_file: 9
-total_plates: 4
+total_plates: 16
 files:
 - file: working.3mf
-  sha256: 41dadccedc3cc55ebf09e7cd7e3c8e6263cbd9d6981a481c5a3f27231ccd0048
+  sha256: d02fc5b32dbd8e6b24c6ed7f3da4931212a4331ed4dc0346d773b495b6862144
   plates:
   - plate: 1
     catalogue_plate: 1
     part_id: oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth
-    name: OOBB 6810 Pan - 1
+    name: OOBB 6810 Pan - 7x5 - 1
     source_stls:
     - parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/3dpr.stl
     source_sha256:
-    - bd933190ef3504ec4a7864e410d7d489b9d2f2fbbf6613762e5ace8ff9b76359
+    - c2ed3b31d85599f82bb87ac62e1bd32ff75d5717d5f8852759a167c95eef5c0a
     objects:
     - name: Back
       filament: 2
@@ -30,15 +30,15 @@ files:
     - name: Retainer
       filament: 1
     printed_pieces: 7
-    notes: Common pan. Choose either tilt option.
+    notes: Choose a matching tilt or use the pan alone.
   - plate: 2
     catalogue_plate: 2
-    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth
-    name: OOBB 6810 Tilt - 1
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth
+    name: OOBB 6810 Twin tilt 5 units - 7x5 - 1
     source_stls:
-    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth/3dpr_plate_1.stl
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth/3dpr_plate_1.stl
     source_sha256:
-    - f5d44788e76b52325faeb2762dce325179fa205cea79e9b15635758750e8e73b
+    - cfc9dd3b3c0b225f52055a61f0923edd2cc457d8dce2e09f37b3df1555bae63a
     objects:
     - name: Left Plain_Back
       filament: 2
@@ -51,15 +51,15 @@ files:
     - name: Base
       filament: 2
     printed_pieces: 5
-    notes: Twin upright option. Print both twin plates.
+    notes: 75 mm opening. Print both plates of this width.
   - plate: 3
     catalogue_plate: 3
-    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth
-    name: OOBB 6810 Tilt - 2
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth
+    name: OOBB 6810 Twin tilt 5 units - 7x5 - 2
     source_stls:
-    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_7_height_105_depth/3dpr_plate_2.stl
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth/3dpr_plate_2.stl
     source_sha256:
-    - fafff3307a4d069c3f1aa9f5265d4e19e88bc74dc371d856fce81db5a5dad81c
+    - 4ade29b4461481825ecc31ab9ac1478447ce7f0b6a410bc02225fa78a35b26ba
     objects:
     - name: Left Plain_Inner
       filament: 1
@@ -76,15 +76,107 @@ files:
     - name: Right Wheel
       filament: 1
     printed_pieces: 7
-    notes: Twin upright option. Print both twin plates.
+    notes: 75 mm opening. Print both plates of this width.
   - plate: 4
     catalogue_plate: 4
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth
+    name: OOBB 6810 Twin tilt 7 units - 7x5 - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth/3dpr_plate_1.stl
+    source_sha256:
+    - fb4e26c0c474b3e256cd2ca01cfbe033f226c898c6e8671795a27cf88cce5089
+    objects:
+    - name: Left Plain_Back
+      filament: 2
+    - name: Left Plain_Front
+      filament: 2
+    - name: Right Back
+      filament: 2
+    - name: Right Front
+      filament: 2
+    - name: Base
+      filament: 2
+    printed_pieces: 5
+    notes: 105 mm opening. Print both plates of this width.
+  - plate: 5
+    catalogue_plate: 5
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth
+    name: OOBB 6810 Twin tilt 7 units - 7x5 - 2
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth/3dpr_plate_2.stl
+    source_sha256:
+    - 4ade29b4461481825ecc31ab9ac1478447ce7f0b6a410bc02225fa78a35b26ba
+    objects:
+    - name: Left Plain_Inner
+      filament: 1
+    - name: Left Plain_Outer
+      filament: 1
+    - name: Right Retainer
+      filament: 1
+    - name: Right Insert
+      filament: 1
+    - name: Right Dial
+      filament: 1
+    - name: Right Latch
+      filament: 3
+    - name: Right Wheel
+      filament: 1
+    printed_pieces: 7
+    notes: 105 mm opening. Print both plates of this width.
+  - plate: 6
+    catalogue_plate: 6
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth
+    name: OOBB 6810 Twin tilt 11 units - 7x5 - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth/3dpr_plate_1.stl
+    source_sha256:
+    - 0110d17b69ee7290de0e0ee11a062a4ff4f43c2a3945794b7ae0671d1267568b
+    objects:
+    - name: Left Plain_Back
+      filament: 2
+    - name: Left Plain_Front
+      filament: 2
+    - name: Right Back
+      filament: 2
+    - name: Right Front
+      filament: 2
+    - name: Base
+      filament: 2
+    printed_pieces: 5
+    notes: 165 mm opening. Print both plates of this width.
+  - plate: 7
+    catalogue_plate: 7
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth
+    name: OOBB 6810 Twin tilt 11 units - 7x5 - 2
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth/3dpr_plate_2.stl
+    source_sha256:
+    - 4ade29b4461481825ecc31ab9ac1478447ce7f0b6a410bc02225fa78a35b26ba
+    objects:
+    - name: Left Plain_Inner
+      filament: 1
+    - name: Left Plain_Outer
+      filament: 1
+    - name: Right Retainer
+      filament: 1
+    - name: Right Insert
+      filament: 1
+    - name: Right Dial
+      filament: 1
+    - name: Right Latch
+      filament: 3
+    - name: Right Wheel
+      filament: 1
+    printed_pieces: 7
+    notes: 165 mm opening. Print both plates of this width.
+  - plate: 8
+    catalogue_plate: 8
     part_id: oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth
-    name: OOBB 6810 Single tilt - 1
+    name: OOBB 6810 Single tilt - 7x5 - 1
     source_stls:
     - parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth/3dpr.stl
     source_sha256:
-    - 8a09a0bde9a476a6d6241d49d0ab3f8224e10932d3a3bd26ac02d59231a3853e
+    - 394e485e2107de09ef109378edd8c852050422f416533a729eb7e393f0f26cee
     objects:
     - name: Back
       filament: 2
@@ -104,6 +196,201 @@ files:
       filament: 3
     - name: Wheel
       filament: 1
+    printed_pieces: 9
+    notes: Single upright option. Use instead of the two twin plates.
+  - plate: 9
+    catalogue_plate: 9
+    part_id: oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth
+    name: OOBB 6810 Pan - 9x5 - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/3dpr.stl
+    source_sha256:
+    - f749c4bbf3343037c92132da02effaf25b55aa950edea87b61a89e205b4a1c16
+    objects:
+    - name: Back
+      filament: 2
+    - name: Front
+      filament: 2
+    - name: Insert
+      filament: 1
+    - name: Dial
+      filament: 1
+    - name: Retainer
+      filament: 1
+    - name: Wheel
+      filament: 1
+    - name: Latch
+      filament: 3
+    printed_pieces: 7
+    notes: Choose a matching tilt or use the pan alone.
+- file: working_2.3mf
+  sha256: 855fc144e404bd45df06f469dd41888228a5fab606301d7346025984d6941ae0
+  plates:
+  - plate: 1
+    catalogue_plate: 10
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth
+    name: OOBB 6810 Twin tilt 5 units - 9x5 - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth/3dpr_plate_1.stl
+    source_sha256:
+    - 1a1e48a4ba8196480345ebdeca685dd4b402f37dffb583fdb59f8c78c709e34c
+    objects:
+    - name: Left Plain_Back
+      filament: 2
+    - name: Left Plain_Front
+      filament: 2
+    - name: Right Back
+      filament: 2
+    - name: Right Front
+      filament: 2
+    printed_pieces: 4
+    notes: 75 mm opening. Print both plates of this width.
+  - plate: 2
+    catalogue_plate: 11
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth
+    name: OOBB 6810 Twin tilt 5 units - 9x5 - 2
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth/3dpr_plate_2.stl
+    source_sha256:
+    - 40e4312dbaa776ac22a738e54d5a7b842ab9dad2ed4ccb09008d4738c617dacd
+    objects:
+    - name: Base
+      filament: 2
+    - name: Left Plain_Inner
+      filament: 1
+    - name: Left Plain_Outer
+      filament: 1
+    - name: Right Retainer
+      filament: 1
+    - name: Right Insert
+      filament: 1
+    - name: Right Dial
+      filament: 1
+    - name: Right Latch
+      filament: 3
+    - name: Right Wheel
+      filament: 1
+    printed_pieces: 8
+    notes: 75 mm opening. Print both plates of this width.
+  - plate: 3
+    catalogue_plate: 12
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth
+    name: OOBB 6810 Twin tilt 7 units - 9x5 - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth/3dpr_plate_1.stl
+    source_sha256:
+    - 1a1e48a4ba8196480345ebdeca685dd4b402f37dffb583fdb59f8c78c709e34c
+    objects:
+    - name: Left Plain_Back
+      filament: 2
+    - name: Left Plain_Front
+      filament: 2
+    - name: Right Back
+      filament: 2
+    - name: Right Front
+      filament: 2
+    printed_pieces: 4
+    notes: 105 mm opening. Print both plates of this width.
+  - plate: 4
+    catalogue_plate: 13
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth
+    name: OOBB 6810 Twin tilt 7 units - 9x5 - 2
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth/3dpr_plate_2.stl
+    source_sha256:
+    - c3f82fa67d0955ada8fd401fed1660c0bca9b0644a937e9e3e368e3147fb1a65
+    objects:
+    - name: Base
+      filament: 2
+    - name: Left Plain_Inner
+      filament: 1
+    - name: Left Plain_Outer
+      filament: 1
+    - name: Right Retainer
+      filament: 1
+    - name: Right Insert
+      filament: 1
+    - name: Right Dial
+      filament: 1
+    - name: Right Latch
+      filament: 3
+    - name: Right Wheel
+      filament: 1
+    printed_pieces: 8
+    notes: 105 mm opening. Print both plates of this width.
+  - plate: 5
+    catalogue_plate: 14
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth
+    name: OOBB 6810 Twin tilt 11 units - 9x5 - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/3dpr_plate_1.stl
+    source_sha256:
+    - 1a1e48a4ba8196480345ebdeca685dd4b402f37dffb583fdb59f8c78c709e34c
+    objects:
+    - name: Left Plain_Back
+      filament: 2
+    - name: Left Plain_Front
+      filament: 2
+    - name: Right Back
+      filament: 2
+    - name: Right Front
+      filament: 2
+    printed_pieces: 4
+    notes: 165 mm opening. Print both plates of this width.
+  - plate: 6
+    catalogue_plate: 15
+    part_id: oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth
+    name: OOBB 6810 Twin tilt 11 units - 9x5 - 2
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/3dpr_plate_2.stl
+    source_sha256:
+    - bf685ed9aa3b67200f528b5b1a791aeccf034a05da27179f5adfb905ccb81f28
+    objects:
+    - name: Base
+      filament: 2
+    - name: Left Plain_Inner
+      filament: 1
+    - name: Left Plain_Outer
+      filament: 1
+    - name: Right Retainer
+      filament: 1
+    - name: Right Insert
+      filament: 1
+    - name: Right Dial
+      filament: 1
+    - name: Right Latch
+      filament: 3
+    - name: Right Wheel
+      filament: 1
+    printed_pieces: 8
+    notes: 165 mm opening. Print both plates of this width.
+  - plate: 7
+    catalogue_plate: 16
+    part_id: oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth
+    name: OOBB 6810 Single tilt - 9x5 - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth/3dpr.stl
+    source_sha256:
+    - 799d65a4e00beb1e76cb0221d25eb826bb9ef29a1af54548a6d9f6a17905b6c6
+    objects:
+    - name: Back
+      filament: 2
+    - name: Front
+      filament: 2
+    - name: Insert
+      filament: 1
+    - name: Dial
+      filament: 1
+    - name: Retainer
+      filament: 1
+    - name: Wheel
+      filament: 1
+    - name: Latch
+      filament: 3
+    - name: Nut_Foot
+      filament: 2
+    - name: Bolt_Foot
+      filament: 2
     printed_pieces: 9
     notes: Single upright option. Use instead of the two twin plates.
 makerworld:
@@ -135,16 +422,20 @@ makerworld:
   material: PLA
   print_profiles:
   - file: working.3mf
-    name: OOBB 6810 pan and tilt · 1–4
-    description: Catalogue plates 1–4. PLA, 0.2 mm layers, 4 walls and 30% tri-hexagon
+    name: OOBB 6810 pan and tilt · 1–9
+    description: Catalogue plates 1–9. PLA, 0.2 mm layers, 4 walls and 30% tri-hexagon
+      infill.
+  - file: working_2.3mf
+    name: OOBB 6810 pan and tilt · 10–16
+    description: Catalogue plates 10–16. PLA, 0.2 mm layers, 4 walls and 30% tri-hexagon
       infill.
 format: oobb-print-projects-v1
 scope: catalogue
 template: source_file/print_profiles/pan_tilt.3mf
-template_sha256: 71d9f45e8b34df04a6b2f77285a107002fd833b9a8b6442b68de5fc759dfb1be
+template_sha256: 548514ba2337773e8fef390b4fa905e09d07caa7a2cd117b4395ba007720ca0f
 slice_validation:
 - file: working.3mf
-  sha256: 41dadccedc3cc55ebf09e7cd7e3c8e6263cbd9d6981a481c5a3f27231ccd0048
+  sha256: d02fc5b32dbd8e6b24c6ed7f3da4931212a4331ed4dc0346d773b495b6862144
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -154,7 +445,7 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 16091395
+    gcode_bytes: 14680300
     warnings: ''
     pause_after_mm: []
   - plate: 2
@@ -162,7 +453,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 30596703
+    gcode_bytes: 28155299
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -171,16 +462,128 @@ slice_validation:
     filament_slots:
     - 1
     - 3
-    gcode_bytes: 12428610
+    gcode_bytes: 13819785
     warnings: ''
     pause_after_mm: []
   - plate: 4
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 36363327
+    warnings: ''
+    pause_after_mm: []
+  - plate: 5
+    objects: 7
+    filament_changes: 46
+    filament_slots:
+    - 1
+    - 3
+    gcode_bytes: 13819547
+    warnings: ''
+    pause_after_mm: []
+  - plate: 6
+    objects: 5
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 52617600
+    warnings: ''
+    pause_after_mm: []
+  - plate: 7
+    objects: 7
+    filament_changes: 46
+    filament_slots:
+    - 1
+    - 3
+    gcode_bytes: 13819569
+    warnings: ''
+    pause_after_mm: []
+  - plate: 8
     objects: 9
     filament_changes: 94
     filament_slots:
     - 1
     - 2
     - 3
-    gcode_bytes: 25382032
+    gcode_bytes: 23959290
+    warnings: ''
+    pause_after_mm: []
+  - plate: 9
+    objects: 7
+    filament_changes: 76
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 20229082
+    warnings: ''
+    pause_after_mm: []
+- file: working_2.3mf
+  sha256: 855fc144e404bd45df06f469dd41888228a5fab606301d7346025984d6941ae0
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 4
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 26970961
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 8
+    filament_changes: 94
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 26908423
+    warnings: ''
+    pause_after_mm: []
+  - plate: 3
+    objects: 4
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 26970932
+    warnings: ''
+    pause_after_mm: []
+  - plate: 4
+    objects: 8
+    filament_changes: 94
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 35353420
+    warnings: ''
+    pause_after_mm: []
+  - plate: 5
+    objects: 4
+    filament_changes: 0
+    filament_slots:
+    - 2
+    gcode_bytes: 26971604
+    warnings: ''
+    pause_after_mm: []
+  - plate: 6
+    objects: 8
+    filament_changes: 94
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 52043108
+    warnings: ''
+    pause_after_mm: []
+  - plate: 7
+    objects: 9
+    filament_changes: 94
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 29753017
     warnings: ''
     pause_after_mm: []
