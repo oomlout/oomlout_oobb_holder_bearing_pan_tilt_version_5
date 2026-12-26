@@ -48,12 +48,19 @@ def publish(**kwargs):
             slides.append(dict(id=key, label=label, notes=notes, image=key, number=index, kind=kind, steps=numbers, links=links))
     assert len(slides) == len(data['book_pages'])
     payload = dict(slides=slides, images=images, start=book['viewer_start'], layout=book['viewer_layout'], paper_mm=[297,210], step_count=len(data['steps']))
+    downloads = []
+    for label, name in (("PDF", "assembly_instructions.pdf"), ("Parts CSV", "parts.csv")):
+        content = (output / name).read_bytes()
+        if not content:
+            raise ValueError(f"Empty attachment {name}")
+        downloads.append(dict(label=label, name=name, base64=base64.b64encode(content).decode("ascii")))
+    payload["downloads"] = downloads
     template = Path(__file__).with_name('assembly_viewer.html').read_text(encoding='utf-8')
     result = template.replace('__TITLE__', html.escape(book['cover_title']+' | Assembly instructions'))
     result = result.replace('__PROJECT_URL__', html.escape(book['project_url'], quote=True))
     result = result.replace('__DATA__', json.dumps(payload, separators=(',', ':')).replace('<', '\\u003c'))
     target = output/'assembly_instructions.html'
-    target.write_text(result, encoding='utf-8')
+    target.write_text(result, encoding='utf-8', newline='\n')
     report_path = output/'validation.json'
     report = json.loads(report_path.read_text())
     report.update(html_sha256=hashlib.sha256(target.read_bytes()).hexdigest(), html_slides=len(slides), html_steps=len(data['steps']), html_self_contained=True, html_layout=book['viewer_layout'], html_instruction_page_steps=[s['steps'] for s in slides if s['kind']=='instructions'])

@@ -1,0 +1,70 @@
+id: oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth
+order: 6
+mechanism: pan
+length: 9
+width: 9
+height: 5
+parameters:
+  index_degrees: 10
+  squeeze: 0.2
+  fit: 0.0
+  axial_play: 0.0
+  development_note: Relieve the rear housing and inner hub joints by one print layer
+    so the fasteners clamp both bearing rings.
+pieces:
+- index: 1
+  role: back
+  plate: 1
+  x: -43
+  y: 75
+  side: ''
+  slot: 2
+  rotation: 0
+- index: 2
+  role: front
+  plate: 1
+  x: -43
+  y: -6
+  side: ''
+  slot: 2
+  rotation: 0
+- index: 3
+  role: insert
+  plate: 1
+  x: 68
+  y: -6
+  side: ''
+  slot: 1
+  rotation: 0
+- index: 4
+  role: dial
+  plate: 1
+  x: -80
+  y: -83
+  side: ''
+  slot: 1
+  rotation: 0
+- index: 5
+  role: retainer
+  plate: 1
+  x: -18
+  y: -83
+  side: ''
+  slot: 1
+  rotation: 0
+- index: 6
+  role: wheel
+  plate: 1
+  x: 35
+  y: -83
+  side: ''
+  slot: 1
+  rotation: 0
+- index: 7
+  role: latch
+  plate: 1
+  x: 84
+  y: -56
+  side: ''
+  slot: 3
+  rotation: 0

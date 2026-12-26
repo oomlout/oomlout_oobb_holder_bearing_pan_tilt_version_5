@@ -65,16 +65,38 @@ def manual_part(option, index):
 
 
 def mechanisms(**kwargs):
+    from working_populate import definitions
+    include_bend = kwargs.get("include_bend", True)
+    selected = kwargs.get("filter", "")
+    ddict_parts = []
+    for design in definitions(**kwargs):
+        if selected and selected not in design["id"]:
+            continue
+        if not include_bend and design["mechanism"] == "bend_t_90_degree":
+            continue
+        options = dict(design["parameters"])
+        options.update(kwargs)
+        current = mechanism(design=design, **options)
+        if build_oomp_id(dict(current)) != design["id"]:
+            raise ValueError(f"Check the taxonomy for {design['id']}")
+        published = {entry["role"]: entry["index"] for entry in printed_pieces(current)}
+        if published != {p["role"]: p["index"] for p in design["pieces"]}:
+            raise ValueError(f"Review permanent printed indexes for {design['id']}")
+        ddict_parts.append(current)
+    return ddict_parts
+
+
+def mechanism(**kwargs):
+    design = kwargs["design"]
+    kind = design["mechanism"]
+    length = design["length"]
+    across = design["width"]
+    high = design["height"]
     pitch = kwargs.get("pitch", 15)
     bend_offset = kwargs.get("bend_offset", 2*pitch)
     offset_rise = kwargs.get("offset_rise", 55.5)
     width = kwargs.get("width", 7)
     height = kwargs.get("pan_height", 5)
-    side_width = height
-    openings = kwargs.get("tilt_openings", (5, 7, 11))
-    narrow = kwargs.get("single_across", 5)
-    compact_pans = kwargs.get("compact_pans", (5, 6))
-    lengths = kwargs.get("lengths", (width, width+2))
     follower_depth = kwargs.get("follower_depth", 15)
     follower_lip = (follower_depth-12)/2
     step = kwargs.get("index_degrees", 10)
@@ -92,6 +114,9 @@ def mechanisms(**kwargs):
     clip_web = kwargs.get("clip_web", 3.0)
     kick_depth = head_height + clip_web
     spacer_height = kwargs.get("spacer_height", round(pocket_floor + kick_depth + travel + 0.1, 3))
+    pieces = []
+    for piece_spec in design["pieces"]:
+        pieces.append({key: value for key, value in piece_spec.items() if key != "index"})
     defaults = dict(
         bearing_size="6810", pitch=pitch, index_degrees=step,
         plate_width=width, plate_height=height, axis_z=width*pitch/2,
@@ -124,42 +149,6 @@ def mechanisms(**kwargs):
         taxonomy_3="holder", taxonomy_4="bearing",
         taxonomy_6="6810_bearing_size",
     )
-    pan = []
-    pan.append(piece("back", 1, -56, 36))
-    pan.append(piece("front", 1, 56, 36))
-    pan.append(piece("insert", 1, -79, -40))
-    pan.append(piece("dial", 1, -14, -40))
-
-    pan.append(piece("latch", 1, 43, -40))
-    pan.append(piece("wheel", 1, 91, -40))
-
-    pan.append(piece("retainer", 1, 0, -106))
-
-    tilt = []
-    tilt.append(piece("plain_back", 1, -56, 42, "left"))
-    tilt.append(piece("plain_front", 1, -56, -42, "left"))
-    tilt.append(piece("back", 1, 56, 42, "right"))
-    tilt.append(piece("front", 1, 56, -42, "right"))
-    tilt.append(piece("base", 1, 0, -120))
-    tilt.append(piece("plain_inner", 2, -68, 35, "left"))
-    tilt.append(piece("plain_outer", 2, -68, -35, "left"))
-    tilt.append(piece("retainer", 2, 0, 35, "right"))
-    tilt.append(piece("insert", 2, 0, -35, "right"))
-    tilt.append(piece("dial", 2, 67, 35, "right"))
-    tilt.append(piece("latch", 2, 65, -23, "right"))
-    tilt.append(piece("wheel", 2, 65, -70, "right"))
-
-    single = []
-    single.append(piece("back", 1, -56, 45))
-    single.append(piece("front", 1, 56, 45))
-    single.append(piece("nut_foot", 1, -52, -42))
-    single.append(piece("bolt_foot", 1, -52, -42))
-    single.append(piece("insert", 1, 19, -34))
-    single.append(piece("dial", 1, 80, -34))
-    single.append(piece("retainer", 1, 6, -98))
-    single.append(piece("latch", 1, 65, -86))
-    single.append(piece("wheel", 1, 106, -78))
-
     steps = []
     steps.append("Place the dimpled rear housing half with the sockets down and the bearing seat up.")
     steps.append("Seat the 50 × 65 × 7 mm 6810 bearing. Leave the small split gap open as you snug the screws evenly.")
@@ -184,89 +173,36 @@ def mechanisms(**kwargs):
     single_steps.append("Stand the locking frame on its flat short end between the two feet. Place the foot with nut windows on the yellow side and the bolt foot on the wheel side. Align the bottom faces. Hold the M6 nuts in the open through-slots and insert two M6 × 55 hex bolts horizontally from the wheel side.")
     pan_steps[4] += " Place one M6 nut on each required flat seat in the black crossed channels. Use all five for the twin base or only the two on the horizontal axis for the single base. Keep the nuts seated until the base screws are threaded."
     pan_steps[7] += " Turn the pan over with the raised black face on top."
-    # Frame coordinates are relative to the bearing. On the tall uprights
-    # the print centre is one pitch below the bearing centre.
-    long_pan = []
-    long_pan.append(piece("back", 1, -43, 75))
-    long_pan.append(piece("front", 1, -43, -6))
-    long_pan.append(piece("insert", 1, 68, -6))
-    long_pan.append(piece("dial", 1, -80, -83))
-    long_pan.append(piece("retainer", 1, -18, -83))
-    long_pan.append(piece("wheel", 1, 35, -83))
-    long_pan.append(piece("latch", 1, 84, -56))
 
-    long_single = []
-    for part in long_pan:
-        shift = pitch if part["role"] in ("back", "front") else 0
-        long_single.append(dict(part, x=part["x"]+shift))
-    long_single.append(piece("nut_foot", 1, 68, 75))
-    long_single.append(piece("bolt_foot", 1, 68, 75))
-
-    long_twin = []
-    long_twin.append(piece("plain_back", 1, -40+pitch, 70.5, "left"))
-    long_twin.append(piece("plain_front", 1, 40+pitch, -70.5, "left"))
-    long_twin.append(piece("back", 1, -70.5, -40+pitch, "right", 90))
-    long_twin.append(piece("front", 1, 70.5, 40+pitch, "right", 90))
-    long_twin.append(piece("base", 2, 0, 78))
-    long_twin.append(piece("plain_inner", 2, -78, 3, "left"))
-    long_twin.append(piece("plain_outer", 2, -14, 3, "left"))
-    long_twin.append(piece("retainer", 2, 50, 3, "right"))
-    long_twin.append(piece("insert", 2, -78, -60, "right"))
-    long_twin.append(piece("dial", 2, -14, -60, "right"))
-    # Leave the front right of bed 2 clear for the slicer's wipe tower.
-    long_twin.append(piece("latch", 2, 78, -46, "right"))
-    long_twin.append(piece("wheel", 2, 32, -48, "right"))
-
-    ddict_parts = []
-    for length in lengths:
-        if length % 2 != 1 or length not in (width, width+2):
-            raise ValueError("Print layouts require the original odd length or two more rows")
-        extended = length > width
-        ddict_parts.append(dict(defaults, oobb_type="pan", width=length, height=height, depth=12,
-                                plate_width=length, axis_z=length*pitch/2, pieces=long_pan if extended else pan,
-                                steps=pan_steps, taxonomy_5="pan", taxonomy_7=f"{length}_width",
-                                taxonomy_8=f"{height}_height", taxonomy_9="12_depth"))
-        upright = dict(defaults, plate_width=length, axis_z=(length-width/2)*pitch,
-                       oobb_type="tilt", depth=length*pitch, taxonomy_9=f"{length*pitch}_depth")
-        for opening in openings:
-            gap = opening*pitch
-            base_length = round(gap + defaults["pad_top"] - 12 + follower_lip, 3)
-            ddict_parts.append(dict(upright, width=opening, height=side_width, clear_width_mm=gap,
-                                    follower_depth=follower_depth, follower_lip=follower_lip,
-                                    base_length_mm=base_length, outside_width_mm=round(base_length+24,3),
-                                    pieces=long_twin if extended else tilt, steps=tilt_steps,
-                                    taxonomy_5="tilt", taxonomy_7=f"{opening}_width",
-                                    taxonomy_8=f"{side_width}_height"))
-        ddict_parts.append(dict(upright, single=True, anchor_length=kwargs.get("single_anchor_length", 55),
-                                tab_seat=kwargs.get("single_tab_seat", 6), width=side_width, height=narrow,
-                                pieces=long_single if extended else single, steps=single_steps, taxonomy_5="tilt_single",
-                                taxonomy_7=f"{side_width}_width", taxonomy_8=f"{narrow}_height"))
-    for length in compact_pans:
-        if length not in (5,6):
-            raise ValueError("Compact pan height must be 5 or 6")
-        layout = []
-        for part in pan:
-            shift = (length-5)*pitch/2 if part["role"] in ("back","front") else 0
-            layout.append(dict(part, y=part["y"]+shift*(-1 if part["role"]=="front" else 1)))
-        ddict_parts.append(dict(defaults, oobb_type="pan", width=5, height=length, depth=12,
-                                plate_width=length, axis_z=(length-2.5)*pitch, pieces=layout,
-                                steps=pan_steps, taxonomy_5="pan", taxonomy_7="5_width",
-                                taxonomy_8=f"{length}_height", taxonomy_9="12_depth"))
-        if length==6:
+    params = dict(defaults, taxonomy_5=kind, taxonomy_7=f"{across}_width",
+                  taxonomy_8=f"{high}_height", taxonomy_9="12_depth",
+                  width=across, height=high, depth=12, plate_width=length, pieces=pieces)
+    if kind == "pan":
+        if length not in (5, 6, width, width+2):
+            raise ValueError("Unsupported pan plate length")
+        axis = (length - 2.5)*pitch if length in (5, 6) else length*pitch/2
+        params.update(oobb_type="pan", steps=pan_steps, axis_z=axis)
+        if "rail_row" in design["parameters"]:
             rail_row = kwargs.get("rail_row", 48.0)
             rail_steps=pan_steps.copy()
             rail_steps[0] += f" The end row sits {rail_row:g} mm from the axis. Match the two rail ends."
             rail_steps[7] += " To mount on 2020 extrusion, centre the slot on the end row. Fit bolts from the wheel side into suitable slot nuts. Check the whole turn with the lock released."
-            ddict_parts.append(dict(ddict_parts[-1], rail_row=rail_row, steps=rail_steps,
-                                    taxonomy_10="2020_extrusion",
-                                    development_note="Move the end row clear of a 20 mm extrusion across the full lock sweep."))
-    if kwargs.get("include_bend",True):
-        # Each bed holds a complete standard pan plus one connector.
-        bend_parts=[]
-        for number,prefix in ((1,""),(2,"upper_")):
-            for part in pan:
-                bend_parts.append(dict(part,role=prefix+part["role"],plate=number))
-            bend_parts.append(piece(prefix+"saddle",number,69,-92,rotation=90))
+            params.update(rail_row=rail_row, steps=rail_steps, taxonomy_10="2020_extrusion")
+    elif kind in ("tilt", "tilt_single"):
+        if length not in (width, width+2):
+            raise ValueError("Unsupported upright length")
+        params.update(oobb_type="tilt", depth=length*pitch, axis_z=(length-width/2)*pitch,
+                      taxonomy_9=f"{length*pitch}_depth")
+        if kind == "tilt_single":
+            params.update(single=True, steps=single_steps, anchor_length=kwargs.get("single_anchor_length", 55),
+                          tab_seat=kwargs.get("single_tab_seat", 6))
+        else:
+            gap = across*pitch
+            base_length = round(gap + defaults["pad_top"] - 12 + follower_lip, 3)
+            params.update(steps=tilt_steps, clear_width_mm=gap, follower_depth=follower_depth,
+                          follower_lip=follower_lip, base_length_mm=base_length,
+                          outside_width_mm=round(base_length+24, 3))
+    elif kind == "bend_t_90_degree":
         bend_steps=[]
         bend_steps.append("Place both standard 5 × 5 indexed plates with the bearing seats facing out. The final upright sits on the centreline of the lower plate.")
         bend_steps.append("Fit one 6810 bearing into each seat. The small split gaps let the screws clamp the bearing rings.")
@@ -277,19 +213,6 @@ def mechanisms(**kwargs):
         bend_steps.append("On each yellow lock, fit a flush M6 × 25 bolt and one M6 nut against the web. Align the flats and slide onto the two posts. Leave both guide posts clear.")
         bend_steps.append("Fit M3 nuts on the posts and snug two M3 × 20 screws per lock from the cover side. Fit one M6 nut in each wheel. Screw each wheel onto its own lock bolt. Test both releases separately.")
         bend_steps.append("With the lower wheel underneath, bolt both saddles to the lower corners using four M6 × 30 bolts from above. Centre the upright between the cheeks and fit two M6 × 40 bolts through its bottom corners. Fit six M6 nuts.")
-        ddict_parts.append(dict(defaults,oobb_type="bend",bend=True,width=5,height=5,depth=12,
-                                plate_width=5,axis_z=2.5*pitch,bend_rise=kwargs.get("bend_rise",52.5),
-                                pieces=bend_parts,steps=bend_steps,taxonomy_5="bend_t_90_degree",
-                                taxonomy_7="5_width",taxonomy_8="5_height",taxonomy_9="12_depth",
-                                development_note="Join two complete 5 × 5 locks on centred T saddles with independent bearings."))
-        offset_parts=[]
-        for part in bend_parts:
-            if part["role"]=="upper_saddle":
-                offset_parts.append(dict(part,mirror_y=True,side="left"))
-            elif part["role"]=="saddle":
-                offset_parts.append(dict(part,side="right"))
-            else:
-                offset_parts.append(dict(part))
         offset_steps=[]
         offset_steps.append("Build two identical hubs. Lay the indexed halves with their bearing recesses up. Each housing has 36 dimples on its outer face.")
         offset_steps.append("Seat a 6810 bearing squarely in each recess. Press against the outer ring. Check that both bearings sit level.")
@@ -303,10 +226,14 @@ def mechanisms(**kwargs):
         offset_steps.append("Bolt both saddles to the base with four M6 × 30 bolts from above. Tighten the nuts underneath before the upright covers the front bolts.")
         offset_steps.append("Lower the second module into both slots with its yellow clip facing forward. Push two M6 × 30 bolts through from the front. Seat the heads in the hex pockets.")
         offset_steps.append("Fit two M6 nuts behind the upright. Tighten evenly. Release each wheel in turn and rotate the hub through all 36 positions before attaching a load.")
-        ddict_parts.append(dict(ddict_parts[-1],bend_offset=bend_offset,bend_rise=offset_rise,
-                                taxonomy_10=f"offset_{bend_offset:g}_mm",steps=offset_steps,pieces=offset_parts,
-                                development_note="Seat the bearing inserts before fitting the spacers. Show the four stages of the offset joint."))
-    return ddict_parts
+        params.update(oobb_type="bend", bend=True, axis_z=2.5*pitch, steps=bend_steps,
+                      bend_rise=kwargs.get("bend_rise", 52.5))
+        if "bend_offset" in design["parameters"]:
+            params.update(bend_offset=bend_offset, bend_rise=offset_rise, steps=offset_steps,
+                          taxonomy_10=f"offset_{bend_offset:g}_mm")
+    else:
+        raise ValueError(f"Unknown 6810 mechanism {kind}")
+    return params
 
 
 # Published indexes are independent of print order and assembly order.

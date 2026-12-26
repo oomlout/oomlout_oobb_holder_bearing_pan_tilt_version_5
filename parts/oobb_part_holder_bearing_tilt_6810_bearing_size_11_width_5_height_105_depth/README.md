@@ -157,7 +157,7 @@ The case and the two 1 × 7 right-angle plates are separate from this tilt print
 1. Bolt the two adapters to the front of the case, one down each short edge. Use M6 × 35 hex bolts and 1.6 mm washers at the four corners with the nuts behind the case.
 2. Set the pivot one row below the centre of the phone. Use the transverse adapter holes at 0 and −30 mm relative to the case centre. They line up with the two hub holes 15 mm either side of the pivot. Put a 0.5 mm shim at each joint. This leaves 2 mm between the case and the follower housing.
 3. Fit the upright bolts from outside before attaching the thumbwheel. Use two M6 × 35 hex bolts on the free side and two M6 × 40 hex bolts on the locking side. Seat the nuts against the inner faces of the adapters.
-4. Set the illustrated 30° angle from horizontal. The nearest corner bolt clears the frame by 1.231 mm at this angle. This shorter version cannot clear the base across the full rotation. Use the tall version for more travel. Check the printed assembly and cable clearance before moving to another stop.
+4. Set the illustrated 30° angle from horizontal. The nearest corner bolt clears the frame by 1.231 mm at this angle. This shorter version cannot clear the base across the full rotation. At 290° a corner bolt reaches 29.515 mm below the base plane. Use the [tall version](../oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/) for more travel. Check the printed assembly and cable clearance before moving to another stop.
 
 
 ## Check the sliding lock

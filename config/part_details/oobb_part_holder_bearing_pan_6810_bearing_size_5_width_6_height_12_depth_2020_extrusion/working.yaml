@@ -1,0 +1,71 @@
+id: oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion
+order: 13
+mechanism: pan
+length: 6
+width: 5
+height: 6
+parameters:
+  index_degrees: 10
+  squeeze: 0.2
+  fit: 0.0
+  axial_play: 0.0
+  development_note: Move the end row clear of a 20 mm extrusion across the full lock
+    sweep.
+  rail_row: 48.0
+pieces:
+- index: 1
+  role: back
+  plate: 1
+  x: -56
+  y: 43.5
+  side: ''
+  slot: 2
+  rotation: 0
+- index: 2
+  role: front
+  plate: 1
+  x: 56
+  y: 28.5
+  side: ''
+  slot: 2
+  rotation: 0
+- index: 3
+  role: insert
+  plate: 1
+  x: -79
+  y: -40
+  side: ''
+  slot: 1
+  rotation: 0
+- index: 4
+  role: dial
+  plate: 1
+  x: -14
+  y: -40
+  side: ''
+  slot: 1
+  rotation: 0
+- index: 5
+  role: latch
+  plate: 1
+  x: 43
+  y: -40
+  side: ''
+  slot: 3
+  rotation: 0
+- index: 6
+  role: wheel
+  plate: 1
+  x: 91
+  y: -40
+  side: ''
+  slot: 1
+  rotation: 0
+- index: 7
+  role: retainer
+  plate: 1
+  x: 0
+  y: -106
+  side: ''
+  slot: 1
+  rotation: 0

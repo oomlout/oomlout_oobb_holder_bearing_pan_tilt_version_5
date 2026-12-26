@@ -2,3 +2,5 @@
 * text=auto
 # Preserve byte-level checksums in the assembly validation reports.
 parts/*/assembly/assembly_instructions.html -text
+parts/*/assembly/parts.csv text eol=lf
+*.pdf binary

@@ -159,7 +159,9 @@ def guide(folder, data):
     if data.get("clear_width_mm")==165:
         phone = json.loads((folder/"iphone11_checks.json").read_bytes())
         sweep = (f"The minimum modelled clearance above the base plane is {phone['swept_base_clearance_mm']} mm. The closest 10° stop is {phone['closest_stop_degrees']}°."
-                 if length==9 else "This shorter version cannot clear the base across the full rotation. Use the tall version for more travel.")
+                 if phone["swept_base_clearance_mm"] > 0 else
+                 f'This shorter version cannot clear the base across the full rotation. At {phone["closest_stop_degrees"]}° a corner bolt reaches '
+                 f'{-phone["swept_base_clearance_mm"]:g} mm below the base plane. Use the [tall version](../oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/) for more travel.')
         drive += f"""
 
 ## iPhone 11 mounting example
@@ -259,11 +261,62 @@ The 50 mm insert fits the 6810 bearing. The 7 mm deep bearing seat measures 65.4
 The [mesh checks](checks.json) test aligned and halfway positions. Verify bearing play, tool access and tooth engagement on a print before applying a load. Hardware in the CAD is simplified. Payload and external mounting hardware are application-specific.
 """
     (folder/"README.md").write_text(text,encoding="utf-8")
+    write_notes(folder=folder, data=data)
+
+
+def write_notes(**kwargs):
+    folder = kwargs["folder"]
+    data = kwargs["data"]
+    title, detail = catalogue_entry(data)
+    specs = printed_pieces(data)
+    count = len({p["plate"] for p in specs})
+    rows = []
+    for p in specs:
+        rows.append(f'| [P{p["index"]}](part_{p["index"]}/) | {p["name"]} | {p["plate"]} | {p["step"]} |')
+    if data.get("bend_offset"):
+        note = (f'The second axis is {data["bend_offset"]:g} mm forward. Keep the right saddle on plate 1 and the mirrored left saddle on plate 2. '
+                'The inserts enter before the spacers. Keep the payload outside the hardware count and check both wheels independently.')
+    elif data.get("bend"):
+        note = "Print both centres with identical saddles. Keep the two 6810 hubs independently adjustable."
+    elif data.get("rail_row"):
+        note = f'The 2020 slot centre is {data["rail_row"]:g} mm from the bearing axis. Check clearance through a full turn.'
+    elif data.get("single"):
+        note = "Keep the nut foot and bolt foot separate. Fit the nuts on the yellow side before inserting the two M6 × 55 bolts."
+    elif data["oobb_type"] == "tilt":
+        note = (f'The left hub is free and the right hub locks. Keep {data["clear_width_mm"]:g} mm between rotating faces. '
+                f'The {data["follower_depth"]:g} mm follower gives the base a length of {data["base_length_mm"]:g} mm.')
+        if (folder / "iphone11_checks.json").exists():
+            phone = json.loads((folder / "iphone11_checks.json").read_bytes())
+            gap = phone["swept_base_clearance_mm"]
+            side = "above" if gap > 0 else "below"
+            note += (f' The [phone sweep](iphone11_checks.json) puts a corner bolt {abs(gap):g} mm {side} '
+                     f'the base plane at {phone["closest_stop_degrees"]}°. Recheck after changing the mounting geometry.')
+    else:
+        note = "Keep the bearing seat and the indexed rear housing aligned. Fit the optional tilt through the spacer before installing the wheel."
+    plate_word = "plate" if count == 1 else "plates"
+    text = f"""# {title}
+
+{detail}
+
+[Editable definition](../../config/part_details/{folder.name}/working.yaml) · [Resolved geometry](working.yaml) · [Clearance checks](checks.json) · [Build instructions](../../README_AI.md)
+
+{note}
+
+The {data["index_degrees"]:g}° index uses a {data["travel"]:g} mm release travel. The nominal split is {data["squeeze"]:g} mm. Confirm the bearing fit on a print.
+
+The [plate index](plates.yaml) covers {count} {plate_word} and {len(specs)} printed pieces. Keep these piece numbers independent of plate order. The [guide](assembly/assembly_manifest.json) has {len(data["steps"])} steps. See the [hardware inventory](assembly/parts.csv).
+
+| Piece | Function | Plate | First step |
+| --- | --- | ---: | ---: |
+{chr(10).join(rows)}
+"""
+    (folder / "README_AI.md").write_text(text, encoding="utf-8")
 
 
 def main(**kwargs):
     paths = {}
     rows = []
+    notes = []
     counts = {}
     for folder,data in records(**kwargs):
         guide(folder,data)
@@ -277,9 +330,10 @@ def main(**kwargs):
         paths[length,key] = path
         counts[key] = json.loads((folder/"checks.json").read_bytes())
         title, detail = catalogue_entry(data)
+        notes.append(f'- [{title}]({path}/README_AI.md) · {detail}')
         rows.append(f'| [<img src="{path}/assembly/thumbnail.png" width="130" alt="{title}">]({path}/) '
                     f'| [{title}]({path}/)<br>{detail} | [Parts and build notes]({path}/) '
-                    f'| {book_links(folder, " | ")} |')
+                    f'| {book_links(folder, " | ")} | [Offline HTML]({REPO}/raw/refs/heads/main/{path}/assembly/assembly_instructions.html) |')
     if len(paths) != 15:
         return
     pan,tilt,middle,wide,single = (paths[9,key] for key in ("pan","tilt","middle","wide","single"))
@@ -321,11 +375,23 @@ The offset saddles move the upright forward 30 mm. A flat attachment clears the 
 
 ## Assembly
 
-Choose a design below or browse the [illustrated assembly guides]({PAGES}/).
+Choose a design below or browse the [illustrated assembly guides]({PAGES}/). Each offline HTML file includes a downloadable PDF and parts CSV.
 
-| Preview | Version and dimensions | Design folder | Assembly guide | Printable guide |
-| --- | --- | --- | --- | --- |
+| Preview | Version and dimensions | Design folder | Assembly guide | Printable guide | Saved guide |
+| --- | --- | --- | --- | --- | --- |
 {chr(10).join(rows)}
+""", encoding="utf-8")
+    (ROOT/"README_AI.md").write_text(f"""# 6810 pan and tilt build notes
+
+Edit [one definition per design](config/part_details/). The [populate stage](working_populate.py) reads the catalogue order, mechanism parameters and plate positions. [The shared recipe](working_oomp_populate.py) resolves the geometry and checks the permanent print numbers. [Materialization](working_oomp.py) writes one full OOMP identity per assembly.
+
+From the root run `python action_make_all.py` to rebuild CAD, standalone prints, sliced projects, fit checks, renders, illustrated guides, navigation and READMEs. The [build guide](BUILD_GUIDE.md) lists the required software and dependencies. Preserve the 12-step offset sequence, two handed saddles, two independent locks and the optional phone mounting checks.
+
+For documentation-only changes run `python action_generate_readmes.py` with both the existing PDFs and their page previews present. Use the full build for changed geometry. Run `python -m pytest -q tests` and `python action_check_viewers.py` with Playwright Chromium installed. Repeat the browser check with `--live` after deploying.
+
+## Per-design build notes
+
+{chr(10).join(notes)}
 """, encoding="utf-8")
     (ROOT/"BUILD_GUIDE.md").write_text(f"""# OOBB 6810 pan and tilt build guide
 
@@ -425,7 +491,7 @@ Align the flat bottom faces before tightening the horizontal bolts. The single t
 
 Run `python action_make_all.py` from this folder with the OOBB v5, OOMP v5, Roboclick, SVG and project_base dependencies on the Python path. Use OpenSCAD with Manifold, Blender 5 and Bambu Studio. Python packages include PyYAML, numpy, trimesh, scipy, manifold3d, shapely, filelock, Pillow, ReportLab, svglib and PyMuPDF. Run `python working_assembly.py` to refresh the numbered pieces, books and READMEs from existing CAD. Set `BLENDER_EXE` or `BAMBU_STUDIO_EXE` if needed. The template's SolidCraft route is disabled for all fifteen modules. Run `python working_phone.py` to rebuild the phone example, collision check, Blender scene and main image from the local meshes.
 
-Edit [populate](working_oomp_populate.py) and the [bearing](source_file/bearing.scad) and [assembly](source_file/assembly.scad) modules. Set a short `development_note` before regenerating. Run `python action_make_scad_no_stl.py` to capture a design step. Each change saves self-contained print, assembly and exploded SCAD files under the same revision number. Identical builds keep the current number. The separate history movie launchers are optional. Use `python -c "import action_make_all as a; a.main(make_movie=True)"` to include them with FFmpeg, resvg-py and Blender.
+Edit the [per-design options](config/part_details/), [shared recipe](working_oomp_populate.py) and the [bearing](source_file/bearing.scad) and [assembly](source_file/assembly.scad) modules. Set a short `development_note` before regenerating. Run `python action_make_scad_no_stl.py` to capture a design step. Each change saves self-contained print, assembly and exploded SCAD files under the same revision number. Identical builds keep the current number. The separate history movie launchers are optional. Use `python -c "import action_make_all as a; a.main(make_movie=True)"` to include them with FFmpeg, resvg-py and Blender.
 
 The CAD and instructions are AI-generated. This revision has not been printed or load tested.
 """,encoding="utf-8")

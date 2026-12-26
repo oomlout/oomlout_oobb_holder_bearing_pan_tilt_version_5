@@ -50,7 +50,8 @@ def verify_book(output, manifest):
     path.write_text(json.dumps(report, indent=2), encoding="utf8")
 
 
-def compose(folder, data, rows):
+def compose(folder, data, rows, **kwargs):
+    reuse = kwargs.get('reuse_book', False)
     output = folder/"assembly"
     raw = output/"render/raw"
     steps = assembly_steps(data)
@@ -63,7 +64,8 @@ def compose(folder, data, rows):
         if counts.pop(role) != 1 or role in parts:
             raise ValueError(role)
         parts[role] = book_part(row, REPO)
-        shutil.copyfile(folder/row["folder"]/"3dpr.png", raw/f"part_{role}.png")
+        if not reuse:
+            shutil.copyfile(folder/row["folder"]/"3dpr.png", raw/f"part_{role}.png")
     printed = list(parts)
     for role, quantity in counts.items():
         label, repo, identity = HARDWARE[role]
@@ -108,7 +110,8 @@ def compose(folder, data, rows):
                 summary_title="Printed pieces", hardware_title="Bearings and hardware",
                 summary_step=True, summary_view="book_cover", signature_pages=4,
                 viewer_layout="a4-landscape-four-step", viewer_start="page-01")
-    dependencies = [folder/"3dpr.stl", folder/"pieces.json", ROOT/book["logo_svg"],
+    dependencies = [ROOT/"config/part_details"/folder.name/"working.yaml", ROOT/"working_populate.py",
+                    folder/"working.yaml", folder/"3dpr.stl", folder/"pieces.json", ROOT/book["logo_svg"],
                     ROOT/"working_assembly.py", ROOT/"working_book_render.py",
                     ROOT/"working_oomp_populate.py", ROOT/"working_printed_pieces.py",
                     ROOT/"oomp_labels.py", ROOT/"bip_39_wordlist.txt",
@@ -134,17 +137,38 @@ def compose(folder, data, rows):
                     printed_keys=printed, steps=steps, configuration_title=title, book=book,
                     physical_item_count=sum(p["quantity"] for p in parts.values()),
                     source_hashes=hashes, source_sha256=digest(folder/"3dpr.stl"))
-    assembly_booklet.publish(output=output, data=manifest)
-    assembly_booklet.review_outputs(output=output, data=manifest)
-    assembly_viewer.publish(output=output, data=manifest)
-    verify_book(output, manifest)
+    if reuse:
+        previous = json.loads((output / "assembly_manifest.json").read_bytes())
+        validation = json.loads((output / "validation.json").read_bytes())
+        if validation["pdf_sha256"] != digest(output / "assembly_instructions.pdf"):
+            raise ValueError(f"Changed PDF for {folder.name}")
+        for key, value in manifest.items():
+            if key != "source_hashes" and previous.get(key) != value:
+                raise ValueError(f"Rebuild {folder.name} before changing {key}")
+        for name, sha in previous["source_hashes"].items():
+            if name in ("working_populate.py", "working_assembly.py", "working_oomp_populate.py",
+                        "working_printed_pieces.py", "components/pan_tilt_book/assembly_viewer.py",
+                        "components/pan_tilt_book/assembly_viewer.html"):
+                continue
+            if hashes.get(name) != sha:
+                raise ValueError(f"Rebuild after changing {name}")
+        previous["source_hashes"] = hashes
+        manifest = previous
+        (output / "assembly_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf8")
+    else:
+        assembly_booklet.publish(output=output, data=manifest)
+        assembly_booklet.review_outputs(output=output, data=manifest)
     with (output/"parts.csv").open("w", newline="", encoding="utf8") as stream:
         keys = ("name", "quantity", "id", "md5", "md5_6_alpha", "short_url", "identity_source")
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(keys + ("bip", "md5_link", "oomp"))
         for part in parts.values():
             writer.writerow([part.get(k, "") for k in keys] +
                             [part.get("links", {}).get(k, "") for k in ("bip", "md5", "oomp")])
+    assembly_viewer.publish(output=output, data=manifest)
+    verify_book(output, manifest)
+    if reuse:
+        return
     with Image.open(folder/"assembled.png" if (folder/"assembled.png").exists() else raw/"book_cover.png") as image:
         image.thumbnail((280, 210), Image.Resampling.LANCZOS)
         image.save(output/"thumbnail.png")

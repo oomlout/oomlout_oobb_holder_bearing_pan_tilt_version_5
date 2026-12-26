@@ -27,7 +27,7 @@
   "layout_checks": "Text fits; only black typography; compact URL code/prefix hierarchy; no instruction prose or arrows; Parts precedes step 1 and signature padding is ruled or dotted",
   "physical_validation": "Not physically assembled or load tested",
   "pdf_sha256": "3a0b7bc1ad11c1c99b5a469ab6bc6f5fcfcde4d7de3b36d35814ebd4961c7ab0",
-  "html_sha256": "0fd4bf315f40c962f9fa25f4ed5f0c595f409cc5e3c4cac8d4b7d1cb92e9abcd",
+  "html_sha256": "f20ac23071decb5f4f9dc72770e2438b226804f33fe33fbe6a8337e0bfddabf6",
   "html_slides": 8,
   "html_steps": 8,
   "html_self_contained": true,

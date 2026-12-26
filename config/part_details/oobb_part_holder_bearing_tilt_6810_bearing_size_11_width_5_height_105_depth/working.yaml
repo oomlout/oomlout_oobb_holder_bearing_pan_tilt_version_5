@@ -1,0 +1,111 @@
+id: oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth
+order: 4
+mechanism: tilt
+length: 7
+width: 11
+height: 5
+parameters:
+  index_degrees: 10
+  squeeze: 0.2
+  fit: 0.0
+  axial_play: 0.0
+  development_note: Relieve the rear housing and inner hub joints by one print layer
+    so the fasteners clamp both bearing rings.
+  follower_depth: 15
+pieces:
+- index: 1
+  role: plain_back
+  plate: 1
+  x: -56
+  y: 42
+  side: left
+  slot: 2
+  rotation: 0
+- index: 2
+  role: plain_front
+  plate: 1
+  x: -56
+  y: -42
+  side: left
+  slot: 2
+  rotation: 0
+- index: 3
+  role: back
+  plate: 1
+  x: 56
+  y: 42
+  side: right
+  slot: 2
+  rotation: 0
+- index: 4
+  role: front
+  plate: 1
+  x: 56
+  y: -42
+  side: right
+  slot: 2
+  rotation: 0
+- index: 5
+  role: base
+  plate: 1
+  x: 0
+  y: -120
+  side: ''
+  slot: 2
+  rotation: 0
+- index: 6
+  role: plain_inner
+  plate: 2
+  x: -68
+  y: 35
+  side: left
+  slot: 1
+  rotation: 0
+- index: 7
+  role: plain_outer
+  plate: 2
+  x: -68
+  y: -35
+  side: left
+  slot: 1
+  rotation: 0
+- index: 8
+  role: retainer
+  plate: 2
+  x: 0
+  y: 35
+  side: right
+  slot: 1
+  rotation: 0
+- index: 9
+  role: insert
+  plate: 2
+  x: 0
+  y: -35
+  side: right
+  slot: 1
+  rotation: 0
+- index: 10
+  role: dial
+  plate: 2
+  x: 67
+  y: 35
+  side: right
+  slot: 1
+  rotation: 0
+- index: 11
+  role: latch
+  plate: 2
+  x: 65
+  y: -23
+  side: right
+  slot: 3
+  rotation: 0
+- index: 12
+  role: wheel
+  plate: 2
+  x: 65
+  y: -70
+  side: right
+  slot: 1
+  rotation: 0

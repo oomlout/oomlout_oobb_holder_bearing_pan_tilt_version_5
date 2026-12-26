@@ -11,7 +11,7 @@
 </head>
 <body>
 <main id="viewer" aria-label="Landscape A4 assembly pages"><div id="sheet"><img id="page" alt=""><div id="links"></div></div></main>
-<nav aria-label="Page navigation"><button id="previous" aria-label="Previous page">&#8592;</button><select id="jump" aria-label="Go to page"></select><span id="status" role="status" aria-live="polite"></span><button id="next" aria-label="Next page">&#8594;</button><button id="zoom" aria-pressed="false">Zoom</button><button id="fullscreen">Full screen</button><button id="print">Print</button><a id="save-html" href="assembly_instructions.html" download hidden>Save HTML</a><a id="save-pdf" href="assembly_instructions.pdf" download hidden>PDF</a><a href="__PROJECT_URL__" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+<nav aria-label="Page navigation"><button id="previous" aria-label="Previous page">&#8592;</button><select id="jump" aria-label="Go to page"></select><span id="status" role="status" aria-live="polite"></span><button id="next" aria-label="Next page">&#8594;</button><button id="zoom" aria-pressed="false">Zoom</button><button id="fullscreen">Full screen</button><button id="print">Print</button><a id="save-html" href="assembly_instructions.html" download hidden>Save HTML</a><span id="downloads"></span><a href="__PROJECT_URL__" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
 <div id="notice" role="status" hidden></div><div id="print-pages" aria-hidden="true"></div>
 <noscript>Enable JavaScript to view the assembly pages.</noscript>
 <script id="viewer-data" type="application/json">__DATA__</script>
@@ -19,10 +19,26 @@
 'use strict';
 const data=JSON.parse(document.getElementById('viewer-data').textContent);
 const viewer=document.getElementById('viewer'),page=document.getElementById('page'),links=document.getElementById('links'),jump=document.getElementById('jump'),previous=document.getElementById('previous'),next=document.getElementById('next'),status=document.getElementById('status'),zoom=document.getElementById('zoom'),fullscreen=document.getElementById('fullscreen');
+for(const file of data.downloads || []){
+    const button=document.createElement('button');
+    button.textContent=file.label;
+    button.title=file.name;
+    button.onclick=()=>{
+        const bytes=Uint8Array.from(atob(file.base64),c=>c.charCodeAt(0));
+        const type=file.name.toLowerCase().endsWith('.pdf')?'application/pdf':'application/octet-stream';
+        const link=document.createElement('a');
+        link.href=URL.createObjectURL(new Blob([bytes],{type}));
+        link.download=file.name;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+    };
+    document.getElementById('downloads').append(button);
+}
 let current=0,startX=null,startY=null;
 if(location.protocol==='https:'||location.protocol==='http:'){
   document.getElementById('save-html').hidden=false;
-  document.getElementById('save-pdf').hidden=false;
 }
 function linkElement(item){const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.className='page-link';a.title=item.url;a.setAttribute('aria-label',item.url);['left','top','width','height'].forEach((k,i)=>a.style[k]=item.rect[i]*100+'%');return a;}
 for(const slide of data.slides){const option=document.createElement('option');option.value=slide.id;option.textContent=slide.label;jump.append(option);const sheet=document.createElement('section'),image=document.createElement('img');sheet.className='print-page';image.src=data.images[slide.image];image.alt=slide.label;sheet.append(image);for(const item of slide.links)sheet.append(linkElement(item));document.getElementById('print-pages').append(sheet);}

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 
 def digest(path):
     contents = path.read_bytes()
-    if path.suffix in {".py", ".json", ".html", ".scad", ".svg", ".txt"}:
+    if path.suffix in {".py", ".json", ".html", ".scad", ".svg", ".txt", ".yaml"}:
         # Git may check out the same source with CRLF or LF.
         contents = contents.replace(b"\r\n", b"\n")
     return hashlib.sha256(contents).hexdigest()

@@ -24,7 +24,8 @@ def load(name,path):
 class CadContractTests(unittest.TestCase):
     def test_populate_declares_type_and_output_flags(self):
         writer=Mock()
-        helpers=SimpleNamespace(build_oomp_id=lambda item:'sample',write_extras=writer)
+        from oomp_populate_helper import build_oomp_id
+        helpers=SimpleNamespace(build_oomp_id=build_oomp_id,write_extras=writer)
         with patch.dict(sys.modules,{'oomp_populate_helper':helpers,'working_oomp_populate_extra_detail':SimpleNamespace(main=lambda **kwargs:None)}):
             populate=load('population_contract',PROJECT/'working_oomp_populate.py')
             with TemporaryDirectory() as project, chdir(project):
@@ -43,9 +44,10 @@ class CadContractTests(unittest.TestCase):
                     self.assertEqual(option['oobb_details'][flag],option[flag])
 
     def test_populate_rereads_manual_parts_and_keeps_dimension_variants(self):
+        from oomp_populate_helper import build_oomp_id
         writer = Mock()
         modules = {
-            "oomp_populate_helper": SimpleNamespace(build_oomp_id=Mock(), write_extras=writer),
+            "oomp_populate_helper": SimpleNamespace(build_oomp_id=build_oomp_id, write_extras=writer),
             "working_oomp_populate_extra_detail": SimpleNamespace(main=Mock()),
         }
         with TemporaryDirectory() as project, chdir(project), patch.dict(sys.modules, modules):
