@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth
+index: 6
+role: wheel
+name: Black thumbwheel
+folder: part_6
+plate: 1
+links:
+  a: https://oom.lt/a/1e9q6u_6
+  bip: https://oom.lt/bip/cat_evil_melody_shield_6
+  md5: https://oom.lt/md5/23c9be_6
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_6

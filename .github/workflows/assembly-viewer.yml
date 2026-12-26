@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'parts/*/assembly/assembly_instructions.html'
+      - 'parts/*/assembly/assembly_instructions.pdf'
       - 'parts/*/assembly/thumbnail.png'
       - 'parts/*/README.md'
       - 'components/publish_assembly_site.py'

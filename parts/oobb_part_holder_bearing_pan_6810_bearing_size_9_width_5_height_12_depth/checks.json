@@ -4,7 +4,7 @@
   "extension_m3": 26,
   "steel_head_key": true,
   "solid_clip_sides": true,
-  "shoe_clearance_mm": 0.8,
+  "shoe_clearance_mm": 0.22,
   "flush_head_mm": 0.0,
   "wheel_shoulder_mm": 0.8,
   "clip_thickness_mm": 7.0,
@@ -15,7 +15,16 @@
   "bearing_pocket_diameter_mm": 65.2,
   "insert_diameter_mm": 50.0,
   "bearing_axial_mm": 7.0,
-  "spacer_m3_hex_seats": 3,
+  "split_gap_mm": 0.2,
+  "guide_posts": 2,
+  "guide_screw_mm": 20,
+  "guide_screw_tip_clearance_mm": 0.85,
+  "lock_quadrant_fraction": 0.627,
+  "m6_land_mm": 2.1,
+  "post_clearance_mm": 0.18,
+  "guide_flat_clearance_mm": 0.148,
+  "spacer_screw_mm": 16,
+  "spacer_m3_hex_seats": 1,
   "spacer_m3_bridge_steps_mm": [
     0.2,
     0.2
@@ -70,5 +79,5 @@
   "hub_m3": 7,
   "midpoint_m3": 4,
   "drive_angle": 45,
-  "archive_revisions": 3
+  "archive_revisions": 8
 }

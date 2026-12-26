@@ -16,7 +16,7 @@ def main(**kwargs):
         viewer = Path(entry)
         folder = viewer.parent.parent
         preview = viewer.with_name("thumbnail.png")
-        for source in (viewer, preview):
+        for source in (viewer, viewer.with_suffix(".pdf"), preview):
             if source.is_symlink() or not source.is_file():
                 raise ValueError(source)
             dest = site/source
@@ -30,7 +30,8 @@ def main(**kwargs):
 <a class="book" href="{path}"><img src="{escape(preview.as_posix())}" alt="">
 <h2>{title}</h2><p>{detail}</p><strong>Read online →</strong></a>
 <footer><a href="{repo}/tree/main/{escape(folder.as_posix())}">Print files</a>
-<a href="{repo}/raw/refs/heads/main/{pdf}">Download PDF</a></footer></article>"""
+<a href="{path}" download>Offline HTML</a>
+<a href="{pdf}" download>PDF</a></footer></article>"""
         cards.append((title, card))
     if not cards:
         raise SystemExit("No tracked assembly guides")
@@ -49,7 +50,7 @@ a{{color:#00655f;text-underline-offset:3px}}
 h1{{margin:12px 0 0;line-height:1.15}}h2{{font-size:1.18rem;margin:12px 0 0}}
 p{{margin:6px 0 20px}}.book{{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none;padding:20px}}
 img{{width:100%;object-fit:contain;height:175px}}strong{{margin-top:auto;color:#00655f}}
-.book:hover strong{{text-decoration:underline}}footer{{display:flex;justify-content:space-between;padding:14px 20px;border-top:1px solid #e1e8e7;font-size:.92rem}}
+.book:hover strong{{text-decoration:underline}}footer{{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:14px 20px;border-top:1px solid #e1e8e7;font-size:.92rem}}
 </style></head><body><header><a href="{repo}">OOBB 6810 pan and tilt on GitHub</a>
 <h1>Assembly guides</h1>
 <p>Choose a mount to open its illustrated guide. Twin tilt width is the clear space between the rotating faces.</p></header>

@@ -20,7 +20,8 @@ def guide(folder, data):
     single = data.get("single",False)
     length = data["plate_width"]
     title, detail = catalogue_entry(data)
-    count = 2 if tilt and not single else 1
+    bend = data.get("bend",False)
+    count = 2 if bend or (tilt and not single) else 1
     checks = json.loads((folder/"checks.json").read_bytes())
     rows = []
     pieces = json.loads((folder/"pieces.json").read_bytes())
@@ -51,18 +52,38 @@ def guide(folder, data):
         operations.append("[Mount to pan](step_10.scad) · Centre the feet on the pan with the pan wheel removed. Fit two M6 × 25 hex bolts from above, one on each side of the upright, 15 mm from the centre. Hold the nuts in the pan while tightening, then fit its wheel.")
     elif tilt:
         operations.append("[Mount to pan](step_10.scad) · With the pan wheel removed, align the five holes in the crossed base recess with the black pan spacer. Fit five M6 × 25 hex bolts from above. Hold the nuts in the pan while tightening, then fit its wheel.")
+    if tilt:
+        operations.append("\n[![Pan thumbwheel from below](pan_mount.png)](stacked.scad)")
     hardware = [
         f"- {count} × 6810 bearing, 50 × 65 × 7 mm",
         f"- {4*count+2*(count-1)} × M3 × 12 countersunk screws for the housing halves and any free hub",
-        "- 3 × M3 × 16 countersunk screws for the lock cover and black spacer",
+        "- 1 × M3 × 16 countersunk screw for the black spacer opposite the lock",
+        "- 2 × M3 × 20 countersunk screws for the two black guide posts",
         f"- {7+6*(count-1)} × M3 nuts",
         "- 1 × M6 × 25 hex bolt, fully threaded, 1 mm pitch, head 10 mm across flats and 4 mm high",
         "- 2 × M6 nuts, 10 mm across flats and 5 mm thick, one under the clip and one in the wheel",
     ]
-    if tilt:
+    if bend:
+        hardware=[
+            "- 2 × 6810 bearings, 50 × 65 × 7 mm",
+            "- 8 × M3 × 12, 2 × M3 × 16 and 4 × M3 × 20 countersunk screws with 14 M3 nuts",
+            "- 2 × fully threaded M6 × 25 lock bolts with four nuts",
+            "- 4 × M6 × 30 vertical bolts and 2 × M6 × 40 transverse bolts with six M6 nuts",
+        ]
+        description=(f'Two identical 5 × 5 pans sit at 90°. The saddles join the fixed housings. The upright is centred across the lower plate with its axis {data["bend_rise"]:g} mm above the indexed face. '
+                     'Both bearings can turn independently. Set `lower_angle` and `upper_angle` to multiples of 10° in the assembly SCAD. '
+                     'Set the corresponding lift to 1.1 mm to release either lock. Leave the lower wheel accessible from underneath. The upright leaves 5.8 mm above the lower black mounting face at the centre. Check any attached payload separately.')
+        if data.get("bend_offset"):
+            hardware[-1]="- 6 × M6 × 30 hex bolts and six M6 nuts for the saddles"
+            description=(f'The offset saddles put the upright {data["bend_offset"]:g} mm forward with its axis {data["bend_rise"]:g} mm above the lower indexed face. '
+                         f'The black mounting face sits {checks["payload_to_base_edge_mm"]:g} mm beyond the base edge. '
+                         f'A flat attachment clears the nearest fixed bolt heads by {checks["payload_to_joint_mm"]:g} mm through 360°. '
+                         'Seat both front hex heads fully so their flats face the moving yellow lock. Keep the lower wheel accessible underneath. '
+                         'The two 5 × 5 modules are unchanged. To convert a centred T, print one left and one right offset saddle and replace both transverse M6 × 40 bolts with M6 × 30 bolts.')
+    elif tilt:
         hardware.append(f"- {count*2} × M6 × {data['anchor_length']} hex bolts and {count*2} × M6 nuts for the side joints")
         hardware.append(f"- {2 if single else 5} × M6 × 25 hex bolts for optional pan mounting, with matching nuts from the pan kit")
-        free_side = ("On the left you can reuse the two frame halves from a 12 mm thick 7 × 5 OOBB 6810 holder. Use the hub from the 15 mm version."
+        free_side = ("On the left you can reuse a standard 7 × 5 smooth outer half. Use the supplied rear half and 15 mm hub for the tighter fit."
                      if length==7 else "Use the tall frame halves on both sides. The left side uses the 15 mm OOBB 6810 hub.")
         frame = ("The locking upright shares all seven printed parts with the 7 × 5 pan." if length==7 else
                  "The frame extends two rows below the bearing. Keep the long end down. Only the five moving parts match the pan.")
@@ -75,24 +96,38 @@ def guide(folder, data):
                         "For payload hardware allow 15.6 mm from the floor of the wheel-side recess to the mounting face, plus the thread engagement needed.")
     else:
         hardware.append("- 2 × M6 nuts for the single base or 5 × M6 nuts for the twin base, 10 mm across flats and 5 mm thick")
-        description = (f"The {length*data['pitch']} × 75 × 12 mm housing has {checks['exterior_m6']} full-pitch exterior M6 holes, including the outer pair used to mount the plate upright. Mount the tilt on the flat black spacer 21.2 mm above the underside. "
+        description = (f"The {data['width']*data['pitch']} × {data['height']*data['pitch']} × 12 mm housing has {checks['exterior_m6']} exterior M6 holes. Mount the tilt on the flat black spacer 21.2 mm above the underside. "
                        "The black insert seats the M6 nuts. The wheel needs 9.6 mm below the housing plus room for fingers. "
                        "Attach the base before fitting the pan wheel so you can hold each nut while tightening.")
     if length==9:
         location = "below the bearing" if tilt else "split between the two ends"
         description += (f"\n\nThe two added rows are {location}. Each extended frame has 10 new full-pitch M6 positions "
                         "and 26 M3 positions, including the frame screws.")
-    if length==7:
+    if length<7:
+        reuse = ("Use the [smooth half](3dpr_front.stl) and [indexed half](3dpr_back.stl) together. "
+                 + ("The 5 × 5 has four corner mounting holes. The four M3 screws hold the housing together." if length==5 else
+                    "Keep the extra row on the same end of both halves. The 5 × 6 adds five M6 positions 45 mm from the axis on that end, plus the available half-pitch M3 holes."))
+    elif length==7:
         reuse = ("The [smooth outer half](3dpr_front.stl) matches the second frame in the standard 7 × 5 × 12 mm OOBB 6810 print layout. "
                  "Reuse that half with the [dotted half](3dpr_back.stl).")
     else:
         reuse = ("Use the [smooth outer half](3dpr_front.stl) and [dotted half](3dpr_back.stl) for this outline. "
                  "The taller tilt has an offset bearing and the longer pan has a centred bearing.")
-    if count==2:
+    if data.get("rail_row"):
+        reuse=(f'The end row is {data["rail_row"]:g} mm from the bearing centre. Centre the 2020 slot on this row on the indexed face. '
+               f'The near edge leaves {checks["rail_sweep_clearance_mm"]:g} mm nominal clearance through a full turn. The CAD shows a representative T-slot profile. '
+               'Choose screws and sliding nuts to suit the actual slot and insert them from the wheel side. The five clearance holes accept shanks up to M6.')
+    if data.get("bend_offset"):
+        reuse="Use the right saddle from bed 1 and the left saddle from bed 2. Point the short lips forward and the curved reliefs towards the hub."
+    elif bend:
+        reuse="Both outer covers are copies of the standard 5 × 5 pan cover. The two saddle prints are identical."
+    elif count==2:
         reuse += " The front and plain_front files are identical. Use two copies in total, one on each upright."
+    description += (f'\n\nThe printed housing and hub each leave a {data["squeeze"]:g} mm split when seated against the 7 mm bearing. '
+                    'Tighten evenly until both rings are held. Do not force the gaps shut. Verify free rotation before fitting the locks.')
     description += f"\n\n{reuse} The four M3 screws sit 4 mm from the ends and 45 mm apart across the plate. Fit the heads on alternating diagonals."
     description += ("\n\nThe crossed recess on the wheel face is 5.6 mm deep. Each position has a 12.8 mm diameter counterbore and a round 6.5 mm clearance hole. Each 5 mm thick M6 nut sits 0.6 mm below the face. The nuts can turn, so hold them by the flats during assembly."
-                    "\n\nThe 9.2 mm black spacer has straight M6 holes and three hexagonal M3 nut seats. Each nut seat has two 0.2 mm overhang steps at the screw hole. The yellow clamp stands 8 mm above the housing when locked and 9.1 mm when released. "
+                    "\n\nThe 9.2 mm black spacer holds one M3 nut opposite the clip. That nut seat has two 0.2 mm overhang steps. Two more M3 nuts seat against the black guide posts inside the yellow lock. The yellow clamp stands 8 mm above the housing when locked and 9.1 mm when released. "
                     "The 32.8 mm black grip extends 1.8 mm past the bearing rim and rises 9.6 mm above the black cover. "
                     "Two perpendicular rows of three M6 holes share the centre. Four M3 holes sit at the row midpoints and three at the free corners. "
                     "Use adjacent holes as alternatives where heads would overlap.")
@@ -102,6 +137,21 @@ def guide(folder, data):
              "[![Yellow clamp in the black spacer](hub_rear.png)](hub_rear.scad)\n\n"
              "[![Exploded lock](drive_exploded.png)](drive_exploded.scad)\n\n"
              "[![Section through the clip, sliding key nut and wheel nut](lock_section.png)](lock_section.scad)")
+    if data.get("rail_row"):
+        drive = "[![Full turn beside 2020 extrusion](extrusion.png)](extrusion.scad)\n\n"+drive
+    if bend:
+        saddles=("[Right saddle](3dpr_saddle.stl) · [Left saddle](3dpr_upper_saddle.stl)" if data.get("bend_offset")
+                 else "[One side saddle](3dpr_saddle.stl)")
+        drive = (f"[Independent controls](assembly.scad) · [Section through both lock bolts](lock_section.scad) · [Both locks released](released.scad) · {saddles}\n\n"
+                 "[![Cutaway of the two M6 locks](lock_section.png)](lock_section.scad)")
+    if data.get("bend_offset"):
+        drive = ('### Full-turn example\n\n[![Flat plate overhanging the base](rotation.webp)](payload.scad)\n\n'
+                 'The [still image](payload.png) and [OpenSCAD example](payload.scad) show a 3 × 11 plate, 6 mm thick. Use Animate to see the full turn. '
+                 'For a static position set `upper_angle` in 10° steps. The optional plate and its two M6 × 25 bolts and nuts are separate from the joint kit. '
+                 'Recess the heads 2 mm into the outer face. Use the pair of holes 15 mm either side of the hub centre. Fit the nuts in the rear channel before installing the wheel.\n\n'
+                 f'The released yellow lock sits only {checks["released_lock_to_payload_mm"]:g} mm behind the mounting plane. '
+                 'Check the face for burrs and warping. Give the plate room to swing below the base and keep cables outside its path. '
+                 'The [clearance check](checks.json) assumes a flat back with no fittings projecting towards the joint.\n\n'+drive)
     if tilt:
         drive += "\n\n[![Flat base with open nut windows](base.png)](3dpr_base.scad)"
     if single:
@@ -125,14 +175,20 @@ The case and the two 1 × 7 right-angle plates are separate from this tilt print
 3. Fit the upright bolts from outside before attaching the thumbwheel. Use two M6 × 35 hex bolts on the free side and two M6 × 40 hex bolts on the locking side. Seat the nuts against the inner faces of the adapters.
 4. Set the illustrated {phone['angle_degrees']}° angle from horizontal. The nearest corner bolt clears the frame by {phone['corner_bolt_gap_mm']} mm at this angle. {sweep} Check the printed assembly and cable clearance before moving to another stop.
 """
-    follower = "The right wheel locks the tilt. The left hub turns freely. " if count == 2 else ""
+    follower = "The right wheel locks the tilt. The left hub turns freely. " if tilt and count == 2 else ""
     print_plates = render_part_print_summary(folder, folder, ROOT)
+    reader_notes = ""
+    if data.get("bend_offset"):
+        reader_notes = ("\n\nThe illustrated guide works offline. Open **Read online** and choose **Save HTML**, then open the saved file in a browser. "
+                        "Use the arrows, page menu or swipe to move between pages. The parts pictures link to the online files. "
+                        "For a paper copy, print the PDF on A4 landscape. Page 2 has the build notes, page 3 lists the parts, "
+                        "pages 4–6 show the twelve steps and page 7 shows the rotation check.")
     offline = f"{REPO}/raw/refs/heads/main/parts/{folder.name}/assembly/assembly_instructions.html"
     text = f"""# {title}
 
 {detail}
 
-[All designs](../../) · {book_links(folder)} · [Download offline HTML]({offline})
+[All designs](../../) · {book_links(folder)} · [Download offline HTML]({offline}){reader_notes}
 
 AI-generated CAD images and instructions. Errors possible. Check the bearing fit and the lock travel before mounting a load.
 
@@ -178,17 +234,27 @@ Lay out the pieces as shown below. Check that the M3 nuts sit flat in their pock
 
 {drive}
 
+## Check the sliding lock
+
+The 7 mm thick yellow lock runs to the rim. The black spacer keeps {data["hole_land"]} mm of material around each M6 hole. The two corner M3 holes pass through the yellow wings. Keep screw heads and washers off the sliding faces. Tighten the two M3 × 20 screws against the black posts. Check that each nut sits flat on its post and the yellow piece slides freely. The opposite hub screw is M3 × 16.
+
+The lock has no return spring. Before mounting a load, make sure it lifts and seats at several stops.
+
+The spacer leaves {data["shoe_clearance"]} mm per side around the lock and {data["post_clearance"]} mm at the guide flats. The sliding M6 nut has about {checks["guide_flat_clearance_mm"]} mm clearance at each flat. Remove any strings or first-layer flare before testing.
+
+[Released position in OpenSCAD](released.scad) · [Seated position](assembly.scad)
+
 ## Adjust the angle
 
 Support the load. Turn the black wheel anticlockwise about 1.1 turns, viewed from the wheel. If the clamp stays seated, gently press the recessed bolt tip towards the yellow face. {follower}Align the next 10° stop and tighten clockwise by hand.
 
-The M6 × 25 bolt head sits flush in a 4 mm deep hex recess. The remaining 3 mm of yellow material has a round M6 clearance hole. The black spacer has an 8.4 mm deep recess matching the entire clip outline. At its floor the first M6 nut enters a sliding hex guide that continues into the insert. This nut still engages 3.7 mm of the guide when released.
+The M6 × 25 bolt head sits flush in a 4 mm deep hex recess. The remaining 3 mm of yellow material has a round M6 clearance hole. The matching pocket in the spacer is 8.4 mm deep across both wings. At its floor the first M6 nut enters a sliding hex guide that continues into the insert. This nut still engages 3.7 mm of the guide when released.
 
 The 9.6 mm wheel turns a second nut in its 5.6 mm deep hex recess. The wheel rests on the flat black cover with 0.8 mm clearance beneath the rim. The bolt tip stays 0.6 mm inside the wheel when locked, with 3.9 mm thread engagement after release.
 
 The larger 4.2 mm bumps stand 1.05 mm high. The matching 5 mm sockets are 1.25 mm deep. Their parent sphere radii are 2.625 and 3.125 mm. Allow for light contact on release. The nominal clearances are 0.05 mm over the housing and 0.1 mm under a flat payload.
 
-The 50 mm insert fits the 6810 bearing. The 7 mm deep bearing seat measures 65.4 mm across on the smooth half and 65.2 mm across on the dotted half. The M3 holes closest to the bearing on the smooth half stop at the dotted half to keep the indexing sockets intact. Check the fit of one set before printing multiples.
+The 50 mm insert fits the 6810 bearing. The 7 mm deep bearing seat measures 65.4 mm across on the smooth half and 65.2 mm across on the dotted half. Where the smooth half has extra M3 holes near the bearing, the dotted half stays solid behind the sockets. Check the fit of one set before printing multiples.
 
 The [mesh checks](checks.json) test aligned and halfway positions. Verify bearing play, tool access and tooth engagement on a print before applying a load. Hardware in the CAD is simplified. Payload and external mounting hardware are application-specific.
 """
@@ -202,6 +268,10 @@ def main(**kwargs):
     for folder,data in records(**kwargs):
         guide(folder,data)
         key = "single" if data.get("single") else {75:"tilt",105:"middle",165:"wide"}.get(data.get("clear_width_mm"),data["oobb_type"])
+        if data.get("rail_row"):
+            key="rail"
+        if data.get("bend_offset"):
+            key="offset"
         path = folder.relative_to(ROOT).as_posix()
         length = data["plate_width"]
         paths[length,key] = path
@@ -210,7 +280,7 @@ def main(**kwargs):
         rows.append(f'| [<img src="{path}/assembly/thumbnail.png" width="130" alt="{title}">]({path}/) '
                     f'| [{title}]({path}/)<br>{detail} | [Parts and build notes]({path}/) '
                     f'| {book_links(folder, " | ")} |')
-    if len(paths) != 10:
+    if len(paths) != 15:
         return
     pan,tilt,middle,wide,single = (paths[9,key] for key in ("pan","tilt","middle","wide","single"))
     phone = json.loads((ROOT/wide/"iphone11_checks.json").read_bytes())
@@ -232,7 +302,22 @@ AI-generated CAD images and instructions. Errors possible. The latest revision h
 
 For the pictured mount, print the [9 × 5 pan]({pan}/) and both plates of the [11 × 5 × 9 twin tilt]({wide}/). The iPhone 11 case and two 1 × 7 right-angle adapters are separate. For a replacement piece, open the design folder and choose **Parts**.
 
-The [combined print project](output/main/) covers all ten designs. Use the [plate index](output/main/README.md) to find your design in [plates 1–9](output/main/working.3mf) or [plates 10–16](output/main/working_2.3mf).
+The [combined print project](output/main/) covers all fifteen designs. Use the [plate index](output/main/README.md) to find your design in [plates 1–9](output/main/working.3mf), [plates 10–18](output/main/working_2.3mf) or [plates 19–23](output/main/working_3.3mf).
+
+## New mounting options
+
+| [5 × 6 for 2020 extrusion]({paths[6,"rail"]}/) | [5 × 5 right-angle T]({paths[5,"bend"]}/) |
+| --- | --- |
+| [![Pan on 2020 extrusion]({paths[6,"rail"]}/extrusion.png)]({paths[6,"rail"]}/extrusion.scad) | [![Two independent locks]({paths[5,"bend"]}/assembled.png)]({paths[5,"bend"]}/assembly.scad) |
+| 48 mm to the slot centre, 1.15 mm clearance through 360° | Two standard pan sets and two identical saddles |
+
+### [Offset dual bearing for a full turn]({paths[5,"offset"]}/)
+
+[Open the 12-step illustrated guide]({PAGES}/{paths[5,"offset"]}/assembly/assembly_instructions.html) · [Save the offline HTML]({REPO}/raw/refs/heads/main/{paths[5,"offset"]}/assembly/assembly_instructions.html) · [Print the A4 PDF]({PAGES}/{paths[5,"offset"]}/assembly/assembly_instructions.pdf)
+
+[![The upper plate turns past the edge of the lower housing]({paths[5,"offset"]}/rotation.webp)]({paths[5,"offset"]}/payload.scad)
+
+The offset saddles move the upright forward 30 mm. A flat attachment clears the nearest fixed bolt heads by {counts["offset"]["payload_to_joint_mm"]:g} mm. Allow space below the joint for the plate to swing. [See the joint without the plate]({paths[5,"offset"]}/assembled.png) or [open the print project]({paths[5,"offset"]}/working.3mf).
 
 ## Assembly
 
@@ -254,17 +339,33 @@ The 164 mm case takes a 0.5 mm shim at each attachment point, giving {phone['cas
 
 ## Choose a size
 
-The longer pan adds one 15 mm row at each end. The taller tilt adds both rows at the bottom, raising the bearing axis by 30 mm. Each extended plate adds 10 M6 positions on the 15 mm grid and 26 M3 positions including the frame screws.
+The [5 × 5 pan]({paths[5,"pan"]}/) has four corner mounting holes. The [5 × 6 pan]({paths[6,"pan"]}/) keeps those holes and adds one row at one end. Both use the same hub as the larger pans.
+
+| [5 × 5 pan]({paths[5,"pan"]}/) | [5 × 6 pan]({paths[6,"pan"]}/) |
+| --- | --- |
+| [![Corner mounting holes]({paths[5,"pan"]}/assembled.png)]({paths[5,"pan"]}/) | [![Single extra row]({paths[6,"pan"]}/assembled.png)]({paths[6,"pan"]}/) |
+
+The 9 × 5 pan adds one 15 mm row at each end of the 7 × 5. The taller tilt adds both rows at the bottom, raising the bearing axis by 30 mm. Each extended plate adds 10 M6 positions on the 15 mm grid and 26 M3 positions including the frame screws.
 
 Twin width measures the gap between rotating mounting faces. The 15 mm follower hub sits 1.5 mm proud of its 12 mm housing on each face. The inward lip and 9.2 mm locking spacer add 10.7 mm to the base length, giving {counts["tilt"]["base_length_mm"]} mm for 5 units, {counts["middle"]["base_length_mm"]} mm for 7 units and {counts["wide"]["base_length_mm"]} mm for 11 units. All three bases work at either height.
 
-The twin tilt locks on the right. On the left, the 105 mm version uses the frame from the 12 mm OOBB 6810 holder. The 135 mm version uses the extended frame on both sides. Both use the same 15 mm free hub. When upgrading from the flush 12 mm hub, change the base and the two free hub halves together. The previous 81 mm base is archived in the [compact tilt history]({paths[7,"tilt"]}/history/DEVELOPMENT.md).
+The twin tilt locks on the right. On the left, the 105 mm version uses the outline of the 12 mm OOBB 6810 holder. The 135 mm version uses the extended frame on both sides. Both use the same 15 mm free hub. When upgrading from the flush 12 mm hub, change the base and the two free hub halves together. The previous 81 mm base is archived in the [compact tilt history]({paths[7,"tilt"]}/history/DEVELOPMENT.md).
 
 | [5-unit tilt]({tilt}/stacked.scad) | [7-unit tilt]({middle}/stacked.scad) | [11-unit tilt]({wide}/stacked.scad) | [Single upright]({single}/stacked.scad) |
 | --- | --- | --- | --- |
 | [![Compact tilt]({tilt}/stacked.png)]({tilt}/stacked.scad) | [![7-unit tilt]({middle}/stacked.png)]({middle}/stacked.scad) | [![Wide tilt]({wide}/stacked.png)]({wide}/stacked.scad) | [![Single upright]({single}/stacked.png)]({single}/stacked.scad) |
 
+## Extrusion and T mounts
+
+The [2020 pan]({paths[6,"rail"]}/) keeps the 75 × 90 mm outline. The last row moves 3 mm outward. Centre a 20 mm wide profile on that row with the fasteners entering from the wheel side. The [reference rail]({paths[6,"rail"]}/extrusion.scad) starts 38 mm from the bearing centre and clears the 36.85 mm lock sweep.
+
+The [90° T]({paths[5,"bend"]}/) joins two 5 × 5 housings on the centreline using two interchangeable [saddles]({paths[5,"bend"]}/3dpr_saddle.stl). Both plates carry the standard smooth cover. Each axis has its own lock, wheel and set of 36 stops.
+
+The [offset dual bearing]({paths[5,"offset"]}/) uses the same two modules with a [left saddle]({paths[5,"offset"]}/3dpr_upper_saddle.stl) and a [right saddle]({paths[5,"offset"]}/3dpr_saddle.stl). Use six M6 × 30 bolts. Bolt the saddles to the lower plate first. Face both short lips forward, seat the upright and tighten the rear nuts with the front hex heads seated in their pockets. The [3 × 11 example]({paths[5,"offset"]}/payload.scad) swings below the lower plate, so allow room under the joint.
+
 ## Shared bearing module
+
+The updated rear halves and inserts have 0.2 mm of relief at their mating faces to let the screws grip each ring. The bearing remains 7 mm wide. Tighten evenly and stop when seated. Reuse the smooth cover, lock and wheel. On the free side replace the rear half and inner hub as a pair.
 
 The [smooth half of the 7 × 5 pan]({paths[7,"pan"]}/3dpr_front.stl) and all 105 mm tilt uprights use the second frame half from the standard 12 mm OOBB 6810 holder. Only the [dotted half]({paths[7,"pan"]}/3dpr_back.stl) is specific to the lock. The 9 × 5 pan and tall tilt use the same end pattern on their respective outlines. Each twin tilt uses two identical smooth outer halves.
 
@@ -274,9 +375,17 @@ The smooth half has the standard 65.4 mm bearing seat. The dotted half keeps the
 
 The 36 stops are spaced 10° apart. Each 5 mm socket is 1.25 mm deep, cut from a sphere of radius 3.125 mm. Six 4.2 mm wide bumps on the yellow clip rise 1.05 mm from a sphere of radius 2.625 mm. These shallow caps preserve the wider openings with half the depth.
 
-The yellow clip is 7 mm thick. Seat the M6 × 25 hex bolt flush in the 4 mm recess. A round M6 hole passes through the remaining 3 mm. Thread the first nut against the underside, then back it off just enough to align the flats. The full clip outline fits into the black spacer. The nut slides in the hex guide below the recess. A second nut sits inside the black wheel.
+### Sliding lock
 
-The 9.2 mm black spacer leaves 0.1 mm above the fully released clip. Allow 9.6 mm below the pan plus room to turn the wheel. Loosen it about 1.1 turns to change the angle.
+[![Solid yellow lock around the mounting holes]({pan}/hub_rear.png)]({pan}/hub_rear.scad)
+
+The yellow lock reaches the rim. The black spacer keeps 2.1 mm around the five M6 holes. Two of the seven M3 holes pass through the yellow wings. Keep screw heads and washers off the moving faces. Seat both M3 nuts on the black guide posts and fit M3 × 20 countersunk screws from the wheel side. The screw tips stay 0.85 mm inside the mounting plane. Use an M3 × 16 screw opposite the lock. Allow 0.22 mm per side around the lock and 0.18 mm at the guide flats.
+
+To upgrade the previous spring version, print the [yellow lock]({pan}/3dpr_latch.stl) and [black spacer]({pan}/3dpr_retainer.stl) together. Reuse the screws, nuts and other parts. Check the [released position]({pan}/released.scad) before mounting the load. Fit, wear and backlash still need a print test.
+
+The yellow clip is 7 mm thick. Seat the M6 × 25 hex bolt flush in the 4 mm recess. A round M6 hole passes through the remaining 3 mm. Thread the first nut against the underside, then back it off just enough to align the flats. Both wings slide over fixed posts in the black spacer. The nut slides in the hex guide below the recess. A second nut sits inside the black wheel.
+
+The 9.2 mm black spacer leaves 0.1 mm above the fully released clip. Allow 9.6 mm below the pan plus room to turn the wheel. Loosen it about 1.1 turns and press the recessed bolt tip toward the bearing to release the lock. Turn to the desired angle and tighten the wheel to re-engage. There is no return spring.
 
 [![The wheel side and the clamp side of the same upright]({single}/both_faces.png)]({single}/both_faces.scad)
 
@@ -287,6 +396,8 @@ The 9.2 mm black spacer leaves 0.1 mm above the fully released clip. Allow 9.6 m
 [Black spacer and yellow clip]({pan}/hub_rear.png) · [Hub CAD]({pan}/hub_rear.scad) · [Rounded stop detail]({pan}/track_detail.png) · [Track CAD]({pan}/track_detail.scad) · [Lock cutaway]({pan}/lock_section.png) · [Section CAD]({pan}/lock_section.scad)
 
 [![Wheel-side bolt recesses before fitting the wheel]({pan}/hub_front.png)]({pan}/hub_front.scad)
+
+[![Recessed mount and large thumbwheel viewed from below]({tilt}/pan_mount.png)]({tilt}/stacked.scad)
 
 The five M6 positions form two perpendicular rows of three. Each has a Ø12.8 mm counterbore in the 5.6 mm deep cross. The flat floors have Ø6.5 mm through-holes. Hold the loose nuts by their flats and tighten the M6 × 25 pan mounting hex bolts before fitting the pan wheel.
 
@@ -312,7 +423,7 @@ Align the flat bottom faces before tightening the horizontal bolts. The single t
 
 ## Rebuild
 
-Run `python action_make_all.py` from this folder with the OOBB v5, OOMP v5, Roboclick, SVG and project_base dependencies on the Python path. Use OpenSCAD with Manifold, Blender 5 and Bambu Studio. Python packages include PyYAML, numpy, trimesh, scipy, manifold3d, shapely, filelock, Pillow, ReportLab, svglib and PyMuPDF. Run `python working_assembly.py` to refresh the numbered pieces, books and READMEs from existing CAD. Set `BLENDER_EXE` or `BAMBU_STUDIO_EXE` if needed. The template's SolidCraft route is disabled for all ten modules. Run `python working_phone.py` to rebuild the phone example, collision check, Blender scene and main image from the local meshes.
+Run `python action_make_all.py` from this folder with the OOBB v5, OOMP v5, Roboclick, SVG and project_base dependencies on the Python path. Use OpenSCAD with Manifold, Blender 5 and Bambu Studio. Python packages include PyYAML, numpy, trimesh, scipy, manifold3d, shapely, filelock, Pillow, ReportLab, svglib and PyMuPDF. Run `python working_assembly.py` to refresh the numbered pieces, books and READMEs from existing CAD. Set `BLENDER_EXE` or `BAMBU_STUDIO_EXE` if needed. The template's SolidCraft route is disabled for all fifteen modules. Run `python working_phone.py` to rebuild the phone example, collision check, Blender scene and main image from the local meshes.
 
 Edit [populate](working_oomp_populate.py) and the [bearing](source_file/bearing.scad) and [assembly](source_file/assembly.scad) modules. Set a short `development_note` before regenerating. Run `python action_make_scad_no_stl.py` to capture a design step. Each change saves self-contained print, assembly and exploded SCAD files under the same revision number. Identical builds keep the current number. The separate history movie launchers are optional. Use `python -c "import action_make_all as a; a.main(make_movie=True)"` to include them with FFmpeg, resvg-py and Blender.
 

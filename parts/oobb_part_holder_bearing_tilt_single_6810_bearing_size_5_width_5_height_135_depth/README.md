@@ -34,15 +34,15 @@ Print one of each row. The picture and name open the piece folder. It includes B
 
 | Preview | Piece | Plate | Short link | Files |
 | --- | --- | ---: | --- | --- |
-| [<img src="part_1/3dpr.png" width="72" alt="Indexed rear housing">](part_1/) | [1. Indexed rear housing](part_1/) | 1 | [oom.lt/a/13ibz_1](https://oom.lt/a/13ibz_1) | [SCAD](part_1/3dpr.scad) / [STL](part_1/3dpr.stl) |
-| [<img src="part_2/3dpr.png" width="72" alt="Smooth outer half">](part_2/) | [2. Smooth outer half](part_2/) | 1 | [oom.lt/a/13ibz_2](https://oom.lt/a/13ibz_2) | [SCAD](part_2/3dpr.scad) / [STL](part_2/3dpr.stl) |
-| [<img src="part_3/3dpr.png" width="72" alt="Bearing insert">](part_3/) | [3. Bearing insert](part_3/) | 1 | [oom.lt/a/13ibz_3](https://oom.lt/a/13ibz_3) | [SCAD](part_3/3dpr.scad) / [STL](part_3/3dpr.stl) |
-| [<img src="part_4/3dpr.png" width="72" alt="Front cover">](part_4/) | [4. Front cover](part_4/) | 1 | [oom.lt/a/13ibz_4](https://oom.lt/a/13ibz_4) | [SCAD](part_4/3dpr.scad) / [STL](part_4/3dpr.stl) |
-| [<img src="part_5/3dpr.png" width="72" alt="Black spacer">](part_5/) | [5. Black spacer](part_5/) | 1 | [oom.lt/a/13ibz_5](https://oom.lt/a/13ibz_5) | [SCAD](part_5/3dpr.scad) / [STL](part_5/3dpr.stl) |
-| [<img src="part_6/3dpr.png" width="72" alt="Black thumbwheel">](part_6/) | [6. Black thumbwheel](part_6/) | 1 | [oom.lt/a/13ibz_6](https://oom.lt/a/13ibz_6) | [SCAD](part_6/3dpr.scad) / [STL](part_6/3dpr.stl) |
-| [<img src="part_7/3dpr.png" width="72" alt="Yellow kick">](part_7/) | [7. Yellow kick](part_7/) | 1 | [oom.lt/a/13ibz_7](https://oom.lt/a/13ibz_7) | [SCAD](part_7/3dpr.scad) / [STL](part_7/3dpr.stl) |
-| [<img src="part_8/3dpr.png" width="72" alt="Nut-side foot">](part_8/) | [8. Nut-side foot](part_8/) | 1 | [oom.lt/a/13ibz_8](https://oom.lt/a/13ibz_8) | [SCAD](part_8/3dpr.scad) / [STL](part_8/3dpr.stl) |
-| [<img src="part_9/3dpr.png" width="72" alt="Wheel-side foot">](part_9/) | [9. Wheel-side foot](part_9/) | 1 | [oom.lt/a/13ibz_9](https://oom.lt/a/13ibz_9) | [SCAD](part_9/3dpr.scad) / [STL](part_9/3dpr.stl) |
+| [<img src="part_1/3dpr.png" width="72" alt="Indexed rear housing">](part_1/) | [1. Indexed rear housing](part_1/) | 1 | [oom.lt/a/13ibzz_1](https://oom.lt/a/13ibzz_1) | [SCAD](part_1/3dpr.scad) / [STL](part_1/3dpr.stl) |
+| [<img src="part_2/3dpr.png" width="72" alt="Smooth outer half">](part_2/) | [2. Smooth outer half](part_2/) | 1 | [oom.lt/a/13ibzz_2](https://oom.lt/a/13ibzz_2) | [SCAD](part_2/3dpr.scad) / [STL](part_2/3dpr.stl) |
+| [<img src="part_3/3dpr.png" width="72" alt="Bearing insert">](part_3/) | [3. Bearing insert](part_3/) | 1 | [oom.lt/a/13ibzz_3](https://oom.lt/a/13ibzz_3) | [SCAD](part_3/3dpr.scad) / [STL](part_3/3dpr.stl) |
+| [<img src="part_4/3dpr.png" width="72" alt="Front cover">](part_4/) | [4. Front cover](part_4/) | 1 | [oom.lt/a/13ibzz_4](https://oom.lt/a/13ibzz_4) | [SCAD](part_4/3dpr.scad) / [STL](part_4/3dpr.stl) |
+| [<img src="part_5/3dpr.png" width="72" alt="Black spacer">](part_5/) | [5. Black spacer](part_5/) | 1 | [oom.lt/a/13ibzz_5](https://oom.lt/a/13ibzz_5) | [SCAD](part_5/3dpr.scad) / [STL](part_5/3dpr.stl) |
+| [<img src="part_6/3dpr.png" width="72" alt="Black thumbwheel">](part_6/) | [6. Black thumbwheel](part_6/) | 1 | [oom.lt/a/13ibzz_6](https://oom.lt/a/13ibzz_6) | [SCAD](part_6/3dpr.scad) / [STL](part_6/3dpr.stl) |
+| [<img src="part_7/3dpr.png" width="72" alt="Yellow kick">](part_7/) | [7. Yellow kick](part_7/) | 1 | [oom.lt/a/13ibzz_7](https://oom.lt/a/13ibzz_7) | [SCAD](part_7/3dpr.scad) / [STL](part_7/3dpr.stl) |
+| [<img src="part_8/3dpr.png" width="72" alt="Nut-side foot">](part_8/) | [8. Nut-side foot](part_8/) | 1 | [oom.lt/a/13ibzz_8](https://oom.lt/a/13ibzz_8) | [SCAD](part_8/3dpr.scad) / [STL](part_8/3dpr.stl) |
+| [<img src="part_9/3dpr.png" width="72" alt="Wheel-side foot">](part_9/) | [9. Wheel-side foot](part_9/) | 1 | [oom.lt/a/13ibzz_9](https://oom.lt/a/13ibzz_9) | [SCAD](part_9/3dpr.scad) / [STL](part_9/3dpr.stl) |
 
 ## Hardware
 
@@ -50,7 +50,8 @@ Use external M6 hex heads 10 mm across flats and 4 mm high. Where the head is re
 
 - 1 × 6810 bearing, 50 × 65 × 7 mm
 - 4 × M3 × 12 countersunk screws for the housing halves and any free hub
-- 3 × M3 × 16 countersunk screws for the lock cover and black spacer
+- 1 × M3 × 16 countersunk screw for the black spacer opposite the lock
+- 2 × M3 × 20 countersunk screws for the two black guide posts
 - 7 × M3 nuts
 - 1 × M6 × 25 hex bolt, fully threaded, 1 mm pitch, head 10 mm across flats and 4 mm high
 - 2 × M6 nuts, 10 mm across flats and 5 mm thick, one under the clip and one in the wheel
@@ -67,59 +68,61 @@ Lay out the pieces as shown below. Check that the M3 nuts sit flat in their pock
 
 1. [Step 1](step_01.scad) · Place the dimpled rear housing half with the sockets down and the bearing seat up.
 
-   **Printed pieces** [Indexed rear housing](part_1/) ([oom.lt/a/13ibz_1](https://oom.lt/a/13ibz_1))
+   **Printed pieces** [Indexed rear housing](part_1/) ([oom.lt/a/13ibzz_1](https://oom.lt/a/13ibzz_1))
 
    [![Step 1](assembly/thumbnails/step_01.png)](assembly/cards/step_01.png)
 
-2. [Step 2](step_02.scad) · Seat the 50 × 65 × 7 mm 6810 bearing.
+2. [Step 2](step_02.scad) · Seat the 50 × 65 × 7 mm 6810 bearing. Leave the small split gap open as you snug the screws evenly.
 
    [![Step 2](assembly/thumbnails/step_02.png)](assembly/cards/step_02.png)
 
 3. [Step 3](step_03.scad) · Fit the smooth 6810 half with the bearing recess inward. Use four M3 × 12 countersunk screws. Insert one diagonal pair from the smooth face and the other from the dotted face. Seat the nuts in the opposite hex pockets.
 
-   **Printed pieces** [Smooth outer half](part_2/) ([oom.lt/a/13ibz_2](https://oom.lt/a/13ibz_2))
+   **Printed pieces** [Smooth outer half](part_2/) ([oom.lt/a/13ibzz_2](https://oom.lt/a/13ibzz_2))
 
    [![Step 3](assembly/thumbnails/step_03.png)](assembly/cards/step_03.png)
 
-4. [Step 4](step_04.scad) · Press three M3 nuts down to the shoulders in the hex pockets on the raised face of the black spacer.
+4. [Step 4](step_04.scad) · Seat one M3 nut in the hex pocket opposite the clip recess on the black spacer. Keep both hex guide posts clear.
 
-   **Printed pieces** [Black spacer](part_5/) ([oom.lt/a/13ibz_5](https://oom.lt/a/13ibz_5))
+   **Printed pieces** [Black spacer](part_5/) ([oom.lt/a/13ibzz_5](https://oom.lt/a/13ibzz_5))
 
    [![Step 4](assembly/thumbnails/step_04.png)](assembly/cards/step_04.png)
 
 5. [Step 5](step_05.scad) · Feed the insert through the bearing from the indexed side and align the spacer holes.
 
-   **Printed pieces** [Bearing insert](part_3/) ([oom.lt/a/13ibz_3](https://oom.lt/a/13ibz_3))
+   **Printed pieces** [Bearing insert](part_3/) ([oom.lt/a/13ibzz_3](https://oom.lt/a/13ibzz_3))
 
    [![Step 5](assembly/thumbnails/step_05.png)](assembly/cards/step_05.png)
 
-6. [Step 6](step_06.scad) · Place the black cover over the insert. Fit three M3 × 16 countersunk screws through to the black spacer. Keep the nuts seated against the flats while tightening. Use the same pan insert. Seat payload nuts in the crossed channels before fitting the wheel, or use M6 hex heads from this side.
+6. [Step 6](step_06.scad) · Place the black cover over the insert. Use one M3 × 16 countersunk screw opposite the clip to hold the cover to the spacer. Keep the other two screw holes clear. Use the same pan insert. Seat payload nuts in the crossed channels before fitting the wheel, or use M6 hex heads from this side.
 
-   **Printed pieces** [Front cover](part_4/) ([oom.lt/a/13ibz_4](https://oom.lt/a/13ibz_4))
+   **Printed pieces** [Front cover](part_4/) ([oom.lt/a/13ibzz_4](https://oom.lt/a/13ibzz_4))
 
    [![Step 6](assembly/thumbnails/step_06.png)](assembly/cards/step_06.png)
 
-7. [Step 7](step_07.scad) · Seat the fully threaded M6 × 25 hex bolt flush in the yellow clip. Thread an M6 nut against the 3 mm web. Back off only enough to align its flats with the black hex guide (less than one sixth of a turn). Slide the nut into the guide and the clip into the outline recess, domes towards the sockets.
+7. [Step 7](step_07.scad) · Seat the M6 × 25 hex bolt flush in the yellow lock. Thread a nut against its 3 mm web and back off just enough to align the flats. Slide the lock over both black posts with the bumps facing the sockets. Seat one M3 nut on each post inside the yellow cutout. Fit two M3 × 20 countersunk screws from the cover. Check the lock slides freely.
 
-   **Printed pieces** [Yellow kick](part_7/) ([oom.lt/a/13ibz_7](https://oom.lt/a/13ibz_7))
+   **Printed pieces** [Yellow kick](part_7/) ([oom.lt/a/13ibzz_7](https://oom.lt/a/13ibzz_7))
 
    [![Step 7](assembly/thumbnails/step_07.png)](assembly/cards/step_07.png)
 
-8. [Step 8](step_08.scad) · Seat the second M6 nut in the outer hex pocket of the black wheel. Hold the clip down and turn the wheel clockwise until the shoulder seats against the cover and the domes engage.
+8. [Step 8](step_08.scad) · Seat the second M6 nut in the outer hex pocket of the black wheel. Hold the clip down and turn the wheel clockwise until the shoulder seats against the cover and the domes engage. To release, loosen about 1.1 turns and press the recessed bolt tip inward.
 
-   **Printed pieces** [Black thumbwheel](part_6/) ([oom.lt/a/13ibz_6](https://oom.lt/a/13ibz_6))
+   **Printed pieces** [Black thumbwheel](part_6/) ([oom.lt/a/13ibzz_6](https://oom.lt/a/13ibzz_6))
 
    [![Step 8](assembly/thumbnails/step_08.png)](assembly/cards/step_08.png)
 
 9. [Step 9](step_09.scad) · Stand the locking frame on its flat short end between the two feet. Place the foot with nut windows on the yellow side and the bolt foot on the wheel side. Align the bottom faces. Hold the M6 nuts in the open through-slots and insert two M6 × 55 hex bolts horizontally from the wheel side.
 
-   **Printed pieces** [Nut-side foot](part_8/) ([oom.lt/a/13ibz_8](https://oom.lt/a/13ibz_8)), [Wheel-side foot](part_9/) ([oom.lt/a/13ibz_9](https://oom.lt/a/13ibz_9))
+   **Printed pieces** [Nut-side foot](part_8/) ([oom.lt/a/13ibzz_8](https://oom.lt/a/13ibzz_8)), [Wheel-side foot](part_9/) ([oom.lt/a/13ibzz_9](https://oom.lt/a/13ibzz_9))
 
    [![Step 9](assembly/thumbnails/step_09.png)](assembly/cards/step_09.png)
 
 ### Optional pan mounting
 
 [Mount to pan](step_10.scad) · Centre the feet on the pan with the pan wheel removed. Fit two M6 × 25 hex bolts from above, one on each side of the upright, 15 mm from the centre. Hold the nuts in the pan while tightening, then fit its wheel.
+
+[![Pan thumbwheel from below](pan_mount.png)](stacked.scad)
 
 ## Fit and mounting details
 
@@ -129,11 +132,13 @@ The 12 mm base has 14 M6 and 24 M3 through-holes, including the pan mounts. The 
 
 The two added rows are below the bearing. Each extended frame has 10 new full-pitch M6 positions and 26 M3 positions, including the frame screws.
 
+The printed housing and hub each leave a 0.2 mm split when seated against the 7 mm bearing. Tighten evenly until both rings are held. Do not force the gaps shut. Verify free rotation before fitting the locks.
+
 Use the [smooth outer half](3dpr_front.stl) and [dotted half](3dpr_back.stl) for this outline. The taller tilt has an offset bearing and the longer pan has a centred bearing. The four M3 screws sit 4 mm from the ends and 45 mm apart across the plate. Fit the heads on alternating diagonals.
 
 The crossed recess on the wheel face is 5.6 mm deep. Each position has a 12.8 mm diameter counterbore and a round 6.5 mm clearance hole. Each 5 mm thick M6 nut sits 0.6 mm below the face. The nuts can turn, so hold them by the flats during assembly.
 
-The 9.2 mm black spacer has straight M6 holes and three hexagonal M3 nut seats. Each nut seat has two 0.2 mm overhang steps at the screw hole. The yellow clamp stands 8 mm above the housing when locked and 9.1 mm when released. The 32.8 mm black grip extends 1.8 mm past the bearing rim and rises 9.6 mm above the black cover. Two perpendicular rows of three M6 holes share the centre. Four M3 holes sit at the row midpoints and three at the free corners. Use adjacent holes as alternatives where heads would overlap.
+The 9.2 mm black spacer holds one M3 nut opposite the clip. That nut seat has two 0.2 mm overhang steps. Two more M3 nuts seat against the black guide posts inside the yellow lock. The yellow clamp stands 8 mm above the housing when locked and 9.1 mm when released. The 32.8 mm black grip extends 1.8 mm past the bearing rim and rises 9.6 mm above the black cover. Two perpendicular rows of three M6 holes share the centre. Four M3 holes sit at the row midpoints and three at the free corners. Use adjacent holes as alternatives where heads would overlap.
 
 [Combined assembly](stacked.scad) · [Rendered assembly](stacked.png)
 
@@ -141,16 +146,26 @@ The 9.2 mm black spacer has straight M6 holes and three hexagonal M3 nut seats. 
 
 [![Black wheel and yellow clamp faces](both_faces.png)](both_faces.scad)
 
+## Check the sliding lock
+
+The 7 mm thick yellow lock runs to the rim. The black spacer keeps 2.1 mm of material around each M6 hole. The two corner M3 holes pass through the yellow wings. Keep screw heads and washers off the sliding faces. Tighten the two M3 × 20 screws against the black posts. Check that each nut sits flat on its post and the yellow piece slides freely. The opposite hub screw is M3 × 16.
+
+The lock has no return spring. Before mounting a load, make sure it lifts and seats at several stops.
+
+The spacer leaves 0.22 mm per side around the lock and 0.18 mm at the guide flats. The sliding M6 nut has about 0.148 mm clearance at each flat. Remove any strings or first-layer flare before testing.
+
+[Released position in OpenSCAD](released.scad) · [Seated position](assembly.scad)
+
 ## Adjust the angle
 
 Support the load. Turn the black wheel anticlockwise about 1.1 turns, viewed from the wheel. If the clamp stays seated, gently press the recessed bolt tip towards the yellow face. Align the next 10° stop and tighten clockwise by hand.
 
-The M6 × 25 bolt head sits flush in a 4 mm deep hex recess. The remaining 3 mm of yellow material has a round M6 clearance hole. The black spacer has an 8.4 mm deep recess matching the entire clip outline. At its floor the first M6 nut enters a sliding hex guide that continues into the insert. This nut still engages 3.7 mm of the guide when released.
+The M6 × 25 bolt head sits flush in a 4 mm deep hex recess. The remaining 3 mm of yellow material has a round M6 clearance hole. The matching pocket in the spacer is 8.4 mm deep across both wings. At its floor the first M6 nut enters a sliding hex guide that continues into the insert. This nut still engages 3.7 mm of the guide when released.
 
 The 9.6 mm wheel turns a second nut in its 5.6 mm deep hex recess. The wheel rests on the flat black cover with 0.8 mm clearance beneath the rim. The bolt tip stays 0.6 mm inside the wheel when locked, with 3.9 mm thread engagement after release.
 
 The larger 4.2 mm bumps stand 1.05 mm high. The matching 5 mm sockets are 1.25 mm deep. Their parent sphere radii are 2.625 and 3.125 mm. Allow for light contact on release. The nominal clearances are 0.05 mm over the housing and 0.1 mm under a flat payload.
 
-The 50 mm insert fits the 6810 bearing. The 7 mm deep bearing seat measures 65.4 mm across on the smooth half and 65.2 mm across on the dotted half. The M3 holes closest to the bearing on the smooth half stop at the dotted half to keep the indexing sockets intact. Check the fit of one set before printing multiples.
+The 50 mm insert fits the 6810 bearing. The 7 mm deep bearing seat measures 65.4 mm across on the smooth half and 65.2 mm across on the dotted half. Where the smooth half has extra M3 holes near the bearing, the dotted half stays solid behind the sockets. Check the fit of one set before printing multiples.
 
 The [mesh checks](checks.json) test aligned and halfway positions. Verify bearing play, tool access and tooth engagement on a print before applying a load. Hardware in the CAD is simplified. Payload and external mounting hardware are application-specific.

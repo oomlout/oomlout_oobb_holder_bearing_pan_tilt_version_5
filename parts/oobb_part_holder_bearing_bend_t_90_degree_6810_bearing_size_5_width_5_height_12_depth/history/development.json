@@ -1,0 +1,16 @@
+{
+  "3dpr_1.scad": {
+    "note": "Join two complete 5 × 5 locks on centred T saddles with independent bearings.",
+    "origin": "Generated",
+    "sha256": "27c1d08576e1241a1f4a34413813cc2525f5a6bcb71bde9a5d00922375333951",
+    "captured_utc": "2026-12-25T23:49:59+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "14426a11cebca9ff7cc78ed33173e8cac7cff89bd10f07313c2151ff4f724265"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "c9c0ed02c67542338bd6e6c52f2c588151f5f21689896aaf9df51c1fe3b890b8"
+    }
+  }
+}

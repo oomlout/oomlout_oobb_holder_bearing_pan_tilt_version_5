@@ -7,9 +7,12 @@ index_degrees = 10;
 pad_top = 21.2;
 clip_web = 3.0;
 key_nut_height = 5;
-guide_clearance = 0.14;
+guide_clearance = 0.03;
 floor_gap = 0.2;
-shoe_clearance = 0.8;
+shoe_span = 23.2;
+hole_land = 2.1;
+shoe_clearance = 0.22;
+post_clearance = 0.18;
 plate_width = 7;
 plate_height = 5;
 wheel_radius = 6.0;
@@ -49,6 +52,10 @@ socket_h = 1.25;
 ball_curve = 2.625;
 socket_curve = 3.125;
 follower_lip = 0;
+bend = false;
+bend_rise = 0;
+squeeze = 0.2;
+rail_row = 0;
 single = true;
 tilt = true;
 m6 = 3.25;
@@ -83,6 +90,7 @@ plate_min=-axis_z;
 plate_max=plate_min+plate_span;
 wheel_face=12;
 recess_floor=wheel_face-recess_depth;
+assert(squeeze>=0 && squeeze<=0.4);
 assert(recess_depth>=5 && recess_floor>0 && clearance_radius>head_radius);
 assert(mount_length-mount_seat-pad_top<=0 && mount_length-mount_seat-pad_top+recess_depth>=5);
 nut_z=wheel_face+wheel_depth-nut_seat;
@@ -101,6 +109,14 @@ count=360/index_degrees;
 frame_joins=[[plate_max-4,22.5,1],[plate_min+4,22.5,-1],
              [plate_min+4,-22.5,1],[plate_max-4,-22.5,-1]];
 hub_screws=[[10.4,10.4],[-10.4,-10.4],[10.4,-10.4]];
+frame_turn=plate_width==6 ? 90 : 0;
+post_x=norm(hub_screws[0]);
+post_seat=kick_back+2.6;
+post_r=nut3-post_clearance/cos(30);
+diagonal_pitch=pitch/sqrt(2);
+assert(drive_angle==45 && post_seat+floor_gap<guide_start);
+assert(post_r*cos(30)>m3+0.8 && post_seat-kick_back>=2.4);
+assert(11.65-20>mount_z && 11.65-20<post_seat-2.4);
 assert(count==round(count) && socket_r>ball_r && ball_r>0);
 assert(wheel_depth>=nut_seat+1.2 && nut_seat>=5);
 assert(socket_h>ball_h && ball_h>0 && socket_h<=socket_r && ball_h<=ball_r);
@@ -115,6 +131,7 @@ assert(key_nut_height-travel-floor_gap>3 && guide_radius*cos(30)<10/sqrt(3));
 assert(grip_z>12.5 && grip_radius+station>32.5);
 assert(travel>=ball_h && mount_z<kick_back-travel && shoulder<wheel_depth);
 assert(ring_outer<min(plate_span/2,plate_half));
+assert(!rail_row || (rail_row-10>detent_radius+ball_r+0.35 && axis_z-rail_row>=m6+1));
 
 module pin(x,y,z,h,r,n=64) {
     translate([x,y,z]) cylinder(h=h,r=r,$fn=n);
@@ -150,10 +167,12 @@ module m3_nut_cut(x,y,low,seat,overhang) {
 module frame_grid(indexed) {
     keepout=indexed ? ring_outer : 32.7;
     for (i=[round(2*plate_min/pitch)+1:round(2*plate_max/pitch)-1],j=[-4:4]) {
-        p=[i,j]*pitch/2;
+        p=[rail_row>0 && i==-6 ? -rail_row : i*pitch/2,j*pitch/2];
         r=(i%2==0 && j%2==0) ? m6 : m3;
         near_join=min([for(q=frame_joins) norm([q.x,q.y]-p)]) < r+3.8;
-        if (norm(p)>keepout+r+0.8 && !near_join) pin(p.x,p.y,-1,14,r,50);
+        compact_row=plate_width==6 && p.x<=-2.5*pitch;
+        available=plate_width>6 || compact_row || (r==m6 && abs(p.x)==2*pitch && abs(p.y)==2*pitch);
+        if (available && norm(p)>keepout+r+0.8 && !near_join) pin(p.x,p.y,-1,14,r,50);
     }
 }
 // Revolve the exact cap arc, including its rim at z=0. The short skirt
@@ -168,9 +187,9 @@ module spherical_cap(r,h,R) {
 // Only the dotted half has a tighter bearing seat and indexing sockets.
 module frame(front,indexed=false) {
     assert(!indexed || !front);
-    difference() {
+    rotate(frame_turn) difference() {
         hull() for(x=[plate_min+5,plate_max-5],y=[-32.5,32.5])
-            pin(x,y,front?6:0,6,5,50);
+            pin(x,y,front?6:0,front?6:6-squeeze,5,50);
         pin(0,0,-1,14,29.35,50);
         if(indexed) pin(0,0,seat_low,seat_high-seat_low,seat_r,160);
         else pin(0,0,2.5,7,32.7,50);
@@ -187,18 +206,49 @@ module drive_cuts() {
     bore(0,station,guide_end,12-guide_end,m6);
     if(overhang) bridge(0,station,guide_end,guide_radius*cos(30),m6);
 }
+// Both full-depth wings follow the hub rim past the M3 posts. The two
+// corner mounting holes pass through the wings and the pocket floor.
 module shoe(z,h,extra=0) {
-    hull() {
-        pin(0,station,z,h,8.10+extra);
-        for (i=[-2.5:1:2.5]) rotate(i*index_degrees)
-            pin(0,detent_radius,z,h,ball_r+0.35+extra);
+    d=diagonal_pitch;
+    difference() {
+        union() {
+            hull() {
+                pin(0,station,z,h,8.10+extra);
+                pin(0,11,z,h,5.8+extra);
+                for(s=[-1,1]) pin(s*shoe_span/2,21.6,z,h,4.5+extra);
+                for(i=[-2.5:1:2.5]) rotate(i*index_degrees)
+                    pin(0,detent_radius,z,h,ball_r+0.35+extra);
+            }
+            // Cut across the rim so neither colour ends in a thin sliver.
+            for(s=[-1,1]) scale([s,1,1]) intersection() {
+                pin(0,0,z,h,hub_radius+extra,144);
+                hull() {
+                    for(x=[13.4,hub_radius]) pin(x,-1.5,z,h,6.6+extra);
+                    pin(hub_radius,19,z,h,6.6+extra);
+                    pin(shoe_span/2,21.6,z,h,4.5+extra);
+                    pin(6,14,z,h,4.5+extra);
+                }
+            }
+        }
+        for(s=[-1,1]) scale([s,1,1]) {
+            // Leave the full M6 cross in the black spacer.
+            land=hole_land+shoe_clearance-extra;
+            for(t=[-1,1]) hull() {
+                pin(d,t*d,z-eps,h+2*eps,m6+land);
+                pin(0,0,z-eps,h+2*eps,m6+land);
+            }
+            if(extra==0) {
+                hex(post_x,0,z-eps,h+2*eps,nut3);
+                pin(2*d,0,z-eps,h+2*eps,m3+shoe_clearance);
+            }
+        }
     }
 }
 module hub_cuts() {
     for(p=hub_screws) {
         // M3 nuts load through the exposed face. The flats hold them while tightening.
         bore(p.x,p.y,mount_z,pad_top,m3);
-        m3_nut_cut(p.x,p.y,mount_z,3.15-retainer_depth,overhang=overhang);
+        if(p.x*p.y<0) m3_nut_cut(p.x,p.y,mount_z,3.15-retainer_depth,overhang=overhang);
         translate([p.x,p.y,10.1]) cylinder(r1=1.5,r2=3.42,h=1.92);
     }
     for(p=auxiliary) bore(p.x,p.y,mount_z,pad_top,m3);
@@ -214,7 +264,7 @@ module insert() {
     difference() {
         union() {
             pin(0,0,0,seat_low,27.25,128);
-            pin(0,0,seat_low-eps,seat_high-seat_low+eps,25-fit,160);
+            pin(0,0,seat_low-eps,seat_high-seat_low+eps-squeeze,25-fit,160);
         }
         hub_cuts();
     }
@@ -225,11 +275,19 @@ module dial() {
         hub_cuts();
     }
 }
+// The M3 screws clamp their nuts against fixed hex posts. The yellow
+// shoe slides over both posts and nuts without bending or pinching.
 module retainer() {
     difference() {
-        pin(0,0,mount_z,-mount_z,hub_radius,144);
-        // One full shoe-shaped recess. Only the nut guide continues past its floor.
-        rotate(drive_angle) shoe(mount_z-eps,guide_start-mount_z+eps,shoe_clearance);
+        union() {
+            difference() {
+                pin(0,0,mount_z,-mount_z,hub_radius,144);
+                rotate(drive_angle) shoe(mount_z-eps,guide_start-mount_z+eps,shoe_clearance);
+            }
+            rotate(drive_angle) for(s=[-1,1]) scale([s,1,1]) {
+                hex(post_x,0,post_seat,guide_start-post_seat+eps,post_r);
+            }
+        }
         hub_cuts();
     }
 }
@@ -263,7 +321,10 @@ module base(side=0) {
     }
 }
 // The outer shoe reaches past the retainer to the dimpled housing.
-module latch() {
+module latch(lift=0) {
+    translate([0,0,-lift]) lock_shoe();
+}
+module lock_shoe() {
     difference() {
         union() {
             shoe(kick_back,kick_depth);
@@ -275,7 +336,7 @@ module latch() {
             for (i=[-2.5:1:2.5]) rotate(i*index_degrees)
                 translate([0,detent_radius,0]) spherical_cap(ball_r,ball_h,ball_curve);
         }
-        // Only the hex seat and its through bore interrupt the solid clip.
+        // Seat the M6 bolt flush and retain the web under its head.
         bore(0,station,kick_back,kick_depth,m6);
         hex(0,station,kick_back-eps,head_height+eps,nut6);
         translate([0,station,kick_back-eps]) rotate(30)
@@ -328,7 +389,7 @@ module plain_hub(front) {
     difference() {
         union() {
             pin(0,0,front?9.5:-follower_lip,2.5+follower_lip,28.35,50);
-            pin(0,0,front?6:2.5-eps,3.5+eps,25,50);
+            pin(0,0,front?6:2.5-eps,front?3.5+eps:3.5+eps-squeeze,25,50);
         }
         for(j=plain_hub_joins) plain_join(j,follower_lip);
         for(x=[-15:15:15],y=[-15:15:15]) pin(x,y,-1-follower_lip,14+2*follower_lip,m6,50);
@@ -343,8 +404,27 @@ module plain_hub(front) {
         }
     }
 }
-module print_piece(role) {
-    if (role=="latch") translate([0,-22.75,-kick_back]) latch();
+// The two cheeks straddle a standard 12 mm housing. Reliefs follow the
+// entire lock sweep on both axes, including the raised yellow wings.
+module saddle() {
+    difference() {
+        translate([22.5,-37.5,0]) cube([15,75,15]);
+        pin(0,0,-eps,10+eps,37.6,144);
+        for(y=[-30,30]) {
+            bore(30,y,0,15,m6);
+            pin(30,y,13,3,6.4);
+        }
+    }
+    difference() {
+        for(s=[-1,1]) translate([22.5,s>0?6:-17.5,15-eps]) cube([15,11.5,15+eps]);
+        translate([0,18,bend_rise]) rotate([90,0,0]) pin(0,0,0,36,37.6,144);
+        translate([30,18,bend_rise-30]) rotate([90,0,0]) pin(0,0,0,36,m6);
+    }
+}
+module print_piece(name) {
+    role=bend ? lookup_role(name) : name;
+    if(role=="saddle") translate([15,0,37.5]) rotate([0,90,0]) translate([0,0,-30]) saddle();
+    if (role=="latch") translate([0,-16.5,-kick_back]) latch();
     if (role=="wheel") translate([0,0,wheel_depth]) rotate([180,0,0]) wheel();
     if (role=="retainer") rotate([180,0,0]) retainer();
     if (role=="back") frame(false,true);
@@ -359,12 +439,18 @@ module print_piece(role) {
     if (role=="plain_outer") translate([0,0,12+follower_lip]) rotate([180,0,0]) plain_hub(true);
 }
 
+
+function lookup_role(name) = name=="upper_saddle" ? "saddle" :
+    name=="upper_front" ? "front" : name=="upper_back" ? "back" :
+    name=="upper_insert" ? "insert" : name=="upper_dial" ? "dial" :
+    name=="upper_retainer" ? "retainer" : name=="upper_wheel" ? "wheel" :
+    name=="upper_latch" ? "latch" : name;
 color(teal) translate([-56,45,0]) rotate(0) print_piece("back");
 color(teal) translate([56,45,0]) rotate(0) print_piece("front");
 color(teal) translate([-52,-42,0]) rotate(0) print_piece("nut_foot");
 color(teal) translate([-52,-42,0]) rotate(0) print_piece("bolt_foot");
 color(black) translate([19,-34,0]) rotate(0) print_piece("insert");
 color(black) translate([80,-34,0]) rotate(0) print_piece("dial");
-color(black) translate([16,-98,0]) rotate(0) print_piece("retainer");
-color(yellow) translate([59,-83,0]) rotate(0) print_piece("latch");
-color(black) translate([96,-78,0]) rotate(0) print_piece("wheel");
+color(black) translate([6,-98,0]) rotate(0) print_piece("retainer");
+color(yellow) translate([65,-86,0]) rotate(0) print_piece("latch");
+color(black) translate([106,-78,0]) rotate(0) print_piece("wheel");

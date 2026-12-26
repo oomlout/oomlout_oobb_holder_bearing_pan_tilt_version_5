@@ -30,9 +30,11 @@ def publish(**kwargs):
                 numbers = list(range(first, last + 1))
                 label = f'Steps {first}-{last}'
             elif kind == 'summary':
-                label = 'Completed assembly'
+                label = book.get('summary_title_text','Completed assembly')
             else:
                 label = {'cover':'Cover', 'details':'Project details', 'parts':'Parts', 'back':'Back cover', 'spacer':spec.get('title', '')}[kind]
+            if kind == 'details' and book.get('step_notes'):
+                label = 'Build notes'
             image = output/'pages'/f'page_{index:02d}.png'
             images[key] = 'data:image/png;base64,' + base64.b64encode(image.read_bytes()).decode('ascii')
             links = []
@@ -40,7 +42,10 @@ def publish(**kwargs):
                 if link.get('uri', '').startswith('https://'):
                     rect = link['from']
                     links.append(dict(url=link['uri'], rect=[rect.x0/page.rect.width, rect.y0/page.rect.height, rect.width/page.rect.width, rect.height/page.rect.height]))
-            slides.append(dict(id=key, label=label, image=key, number=index, kind=kind, steps=numbers, links=links))
+            notes = [f"{n}. {data['steps'][n-1]['action']}" for n in numbers]
+            if kind=="summary":
+                notes=book.get("summary_notes",[])
+            slides.append(dict(id=key, label=label, notes=notes, image=key, number=index, kind=kind, steps=numbers, links=links))
     assert len(slides) == len(data['book_pages'])
     payload = dict(slides=slides, images=images, start=book['viewer_start'], layout=book['viewer_layout'], paper_mm=[297,210], step_count=len(data['steps']))
     template = Path(__file__).with_name('assembly_viewer.html').read_text(encoding='utf-8')

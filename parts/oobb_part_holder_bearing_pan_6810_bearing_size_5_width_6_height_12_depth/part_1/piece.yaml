@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth
+index: 1
+role: back
+name: Indexed rear housing
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/1e9q6u_1
+  bip: https://oom.lt/bip/cat_evil_melody_shield_1
+  md5: https://oom.lt/md5/23c9be_1
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_1

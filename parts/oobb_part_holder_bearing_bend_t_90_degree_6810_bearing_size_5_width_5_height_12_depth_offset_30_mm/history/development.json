@@ -1,0 +1,58 @@
+{
+  "3dpr_1.scad": {
+    "note": "Move the upright to the front edge. Key the two bolt heads clear of the rotating lock.",
+    "origin": "Generated",
+    "sha256": "3f20c6373c9c750aaaf1565c506beae72fe8a14c66d5fba289d0585fe8e2c4e8",
+    "captured_utc": "2026-12-26T09:20:18+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "bd025f910146a4f410e53b2dd6d233708bd37572633fc182c4a267993d9f28d9"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "69db5c91ed6b4e8400b3fffdfb1c56060a06791153bef03ea063b63b338b24cf"
+    }
+  },
+  "3dpr_2.scad": {
+    "note": "Print a handed saddle on each bed with both front hex pockets facing the payload.",
+    "origin": "Generated",
+    "sha256": "4cd8a3f6db0a906fcdd628e270b2799ab241fabbb1c0c089d164da393a490109",
+    "captured_utc": "2026-12-26T09:26:24+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "bd025f910146a4f410e53b2dd6d233708bd37572633fc182c4a267993d9f28d9"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "69db5c91ed6b4e8400b3fffdfb1c56060a06791153bef03ea063b63b338b24cf"
+    }
+  },
+  "3dpr_3.scad": {
+    "note": "Show both hubs before joining them and separate saddle placement, base bolts, upright and rear nuts.",
+    "origin": "Generated",
+    "sha256": "4cd8a3f6db0a906fcdd628e270b2799ab241fabbb1c0c089d164da393a490109",
+    "captured_utc": "2026-12-26T09:58:58+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "1f4bce50ffc816e612d7fc442d74f8d67c9ee0f65c3909ecf66e85db64a515e6"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "3dcd37abae2201a0600dd90b942044348fa80a68be53e29d3c11354373e68bbe"
+    }
+  },
+  "3dpr_4.scad": {
+    "note": "Seat the bearing inserts before fitting the spacers. Show the four stages of the offset joint.",
+    "origin": "Generated",
+    "sha256": "4cd8a3f6db0a906fcdd628e270b2799ab241fabbb1c0c089d164da393a490109",
+    "captured_utc": "2026-12-26T10:01:56+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "54923032142ebda95036bbc885c94e25f70868aaf9cd8d531b8925854b5c03a3"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "f981b05632b37729652b462f25143791aa2e07f7708937b9370a8a7b8d9adeb3"
+    }
+  }
+}

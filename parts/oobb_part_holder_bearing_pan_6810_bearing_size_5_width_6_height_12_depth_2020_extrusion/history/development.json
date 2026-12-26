@@ -1,0 +1,16 @@
+{
+  "3dpr_1.scad": {
+    "note": "Move the end row clear of a 20 mm extrusion across the full lock sweep.",
+    "origin": "Generated",
+    "sha256": "0f792f86dbeee0b197d4c57905aaea207c7629ca9c9537edc0bf816e762b292e",
+    "captured_utc": "2026-12-25T23:49:51+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "d2018daf552f2d3415fcf36c36cec8e070062a4d1fb4b0609388523b7ff714ca"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "f14c885a0e1b2ff84272a308a4a8d976e74c0957817e38a27e2132d976c68fac"
+    }
+  }
+}

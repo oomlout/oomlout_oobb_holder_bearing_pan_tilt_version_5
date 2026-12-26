@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 1
 files:
 - file: working.3mf
-  sha256: 4b2cc8331875ca6693d4f9e744a7d0dfeb50e104848c6045a85ef879791a3ebe
+  sha256: 2b8c21b8717ed60812f9c2ac6cebebbcff4e3919d3ce1188431bf88cbb101b6b
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -13,7 +13,7 @@ files:
     source_stls:
     - parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth/3dpr.stl
     source_sha256:
-    - 799d65a4e00beb1e76cb0221d25eb826bb9ef29a1af54548a6d9f6a17905b6c6
+    - 0b89572e8eefb7dcd98c09abc0570a4421e6ed56b3191e98e014112a5550026b
     objects:
     - name: Back
       filament: 2
@@ -62,10 +62,10 @@ print_setup:
 format: oobb-print-projects-v1
 scope: part
 template: source_file/print_profiles/pan_tilt.3mf
-template_sha256: 548514ba2337773e8fef390b4fa905e09d07caa7a2cd117b4395ba007720ca0f
+template_sha256: 2467e8e2754f30d1fe8d30723262e0d7e6072b481c693e1eb4ada9b63147e41b
 slice_validation:
 - file: working.3mf
-  sha256: 4b2cc8331875ca6693d4f9e744a7d0dfeb50e104848c6045a85ef879791a3ebe
+  sha256: 2b8c21b8717ed60812f9c2ac6cebebbcff4e3919d3ce1188431bf88cbb101b6b
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -75,6 +75,6 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 29752856
+    gcode_bytes: 29967847
     warnings: ''
     pause_after_mm: []

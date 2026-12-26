@@ -37,5 +37,10 @@ Run [make_animation.py](make_animation.py) to regenerate the STL and PNG views a
 | [3dpr_27.scad](3dpr/3dpr_27.scad) | [Generated](assembled/assembled_27.scad) | [Generated](exploded/exploded_27.scad) | Generated | External M6 hex heads. Longer pan ends grow equally, taller tilt frames grow below the bearing. |
 | [3dpr_28.scad](3dpr/3dpr_28.scad) | [Generated](assembled/assembled_28.scad) | [Generated](exploded/exploded_28.scad) | Generated | External M6 hex heads. Longer pan ends grow equally, taller tilt frames grow below the bearing. |
 | [3dpr_29.scad](3dpr/3dpr_29.scad) | [Generated](assembled/assembled_29.scad) | [Generated](exploded/exploded_29.scad) | Generated | Use the standard 6810 smooth half and alternating diagonal M3 fixings. Keep the tighter seat on the dotted half. |
+| [3dpr_30.scad](3dpr/3dpr_30.scad) | [Generated](assembled/assembled_30.scad) | [Generated](exploded/exploded_30.scad) | Generated | Raise the black outer cap above the 4.8 mm thumbwheel. Move the drive outward and open five straight M6 bores. |
+| [3dpr_31.scad](3dpr/3dpr_31.scad) | [Generated](assembled/assembled_31.scad) | [Generated](exploded/exploded_31.scad) | Generated | Restore the recessed M6 seats and full thumbwheel. Hold the close-fitting yellow lock with two curved flexures on the M3 hub screws. |
+| [3dpr_32.scad](3dpr/3dpr_32.scad) | [Generated](assembled/assembled_32.scad) | [Generated](exploded/exploded_32.scad) | Generated | Carry the full 7 mm yellow lock around the OOBB holes to both M3 nut guides. Cut a matching pocket in the black spacer. |
+| [3dpr_33.scad](3dpr/3dpr_33.scad) | [Generated](assembled/assembled_33.scad) | [Generated](exploded/exploded_33.scad) | Generated | Extend the solid yellow lock to the hub rim, carry the corner M3 bores through it and widen the black M6 lands to 2.1 mm. |
+| [3dpr_34.scad](3dpr/3dpr_34.scad) | [Generated](assembled/assembled_34.scad) | [Generated](exploded/exploded_34.scad) | Generated | Relieve the rear housing and inner hub joints by one print layer so the fasteners clamp both bearing rings. |
 
 See [development.json](development.json) for UTC capture times and SHA-256 hashes.

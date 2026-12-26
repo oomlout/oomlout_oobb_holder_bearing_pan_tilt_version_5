@@ -1,0 +1,381 @@
+anchor_length: 25
+anchor_z: 7.5
+axial_play: 0.0
+axis_z: 37.5
+ball_curve: 2.625
+ball_h: 1.05
+ball_r: 2.1
+base_depth: 12
+bearing_size: '6810'
+bend: true
+bend_rise: 52.5
+clearance_radius: 6.4
+clip_web: 3.0
+depth: 12
+detent_radius: 34.4
+development_note: Join two complete 5 × 5 locks on centred T saddles with independent
+  bearings.
+document_oobb_development: true
+drive_angle: 45
+drive_length: 25
+fit: 0.0
+floor_gap: 0.2
+foot: 30
+grip_radius: 16.4
+guide_clearance: 0.03
+head_height: 4.0
+head_radius: 5.85
+height: 5
+hole_land: 2.1
+hub_radius: 27.25
+index_degrees: 10
+key_nut_height: 5
+kick_depth: 7.0
+mount_length: 25
+mount_seat: 4
+nut_seat: 5.6
+oobb_details:
+  anchor_length: 25
+  anchor_z: 7.5
+  axial_play: 0.0
+  axis_z: 37.5
+  ball_curve: 2.625
+  ball_h: 1.05
+  ball_r: 2.1
+  base_depth: 12
+  bearing_size: '6810'
+  bend: true
+  bend_rise: 52.5
+  clearance_radius: 6.4
+  clip_web: 3.0
+  depth: 12
+  detent_radius: 34.4
+  development_note: Join two complete 5 × 5 locks on centred T saddles with independent
+    bearings.
+  document_oobb_development: true
+  drive_angle: 45
+  drive_length: 25
+  fit: 0.0
+  floor_gap: 0.2
+  foot: 30
+  grip_radius: 16.4
+  guide_clearance: 0.03
+  head_height: 4.0
+  head_radius: 5.85
+  height: 5
+  hole_land: 2.1
+  hub_radius: 27.25
+  index_degrees: 10
+  key_nut_height: 5
+  kick_depth: 7.0
+  mount_length: 25
+  mount_seat: 4
+  nut_seat: 5.6
+  oobb_type: bend
+  outer_play: 0.1
+  overhang: true
+  pad_top: 21.2
+  pieces: &id001
+  - plate: 1
+    role: back
+    rotation: 0
+    side: ''
+    slot: 2
+    x: -56
+    y: 36
+  - plate: 1
+    role: front
+    rotation: 0
+    side: ''
+    slot: 2
+    x: 56
+    y: 36
+  - plate: 1
+    role: insert
+    rotation: 0
+    side: ''
+    slot: 1
+    x: -79
+    y: -40
+  - plate: 1
+    role: dial
+    rotation: 0
+    side: ''
+    slot: 1
+    x: -14
+    y: -40
+  - plate: 1
+    role: latch
+    rotation: 0
+    side: ''
+    slot: 3
+    x: 43
+    y: -40
+  - plate: 1
+    role: wheel
+    rotation: 0
+    side: ''
+    slot: 1
+    x: 91
+    y: -40
+  - plate: 1
+    role: retainer
+    rotation: 0
+    side: ''
+    slot: 1
+    x: 0
+    y: -106
+  - plate: 1
+    role: saddle
+    rotation: 90
+    side: ''
+    slot: 2
+    x: 69
+    y: -92
+  - plate: 2
+    role: upper_back
+    rotation: 0
+    side: ''
+    slot: 2
+    x: -56
+    y: 36
+  - plate: 2
+    role: upper_front
+    rotation: 0
+    side: ''
+    slot: 2
+    x: 56
+    y: 36
+  - plate: 2
+    role: upper_insert
+    rotation: 0
+    side: ''
+    slot: 1
+    x: -79
+    y: -40
+  - plate: 2
+    role: upper_dial
+    rotation: 0
+    side: ''
+    slot: 1
+    x: -14
+    y: -40
+  - plate: 2
+    role: upper_latch
+    rotation: 0
+    side: ''
+    slot: 3
+    x: 43
+    y: -40
+  - plate: 2
+    role: upper_wheel
+    rotation: 0
+    side: ''
+    slot: 1
+    x: 91
+    y: -40
+  - plate: 2
+    role: upper_retainer
+    rotation: 0
+    side: ''
+    slot: 1
+    x: 0
+    y: -106
+  - plate: 2
+    role: upper_saddle
+    rotation: 90
+    side: ''
+    slot: 2
+    x: 69
+    y: -92
+  pitch: 15
+  plate_height: 5
+  plate_width: 5
+  pocket_floor: 1.0
+  post_clearance: 0.18
+  printed_pieces:
+  - index: 1
+    name: Indexed rear housing
+    plate: 1
+    role: back
+    slot: 2
+    step: 1
+  - index: 2
+    name: Smooth outer half
+    plate: 1
+    role: front
+    slot: 2
+    step: 3
+  - index: 3
+    name: Bearing insert
+    plate: 1
+    role: insert
+    slot: 1
+    step: 5
+  - index: 4
+    name: Front cover
+    plate: 1
+    role: dial
+    slot: 1
+    step: 6
+  - index: 5
+    name: Yellow kick
+    plate: 1
+    role: latch
+    slot: 3
+    step: 7
+  - index: 6
+    name: Black thumbwheel
+    plate: 1
+    role: wheel
+    slot: 1
+    step: 8
+  - index: 7
+    name: Black spacer
+    plate: 1
+    role: retainer
+    slot: 1
+    step: 4
+  - index: 8
+    name: Side saddle
+    plate: 1
+    role: saddle
+    slot: 2
+    step: 9
+  - index: 9
+    name: Second indexed rear housing
+    plate: 2
+    role: upper_back
+    slot: 2
+    step: 1
+  - index: 10
+    name: Second smooth outer half
+    plate: 2
+    role: upper_front
+    slot: 2
+    step: 3
+  - index: 11
+    name: Second bearing insert
+    plate: 2
+    role: upper_insert
+    slot: 1
+    step: 5
+  - index: 12
+    name: Second front cover
+    plate: 2
+    role: upper_dial
+    slot: 1
+    step: 6
+  - index: 13
+    name: Second yellow kick
+    plate: 2
+    role: upper_latch
+    slot: 3
+    step: 7
+  - index: 14
+    name: Second black thumbwheel
+    plate: 2
+    role: upper_wheel
+    slot: 1
+    step: 8
+  - index: 15
+    name: Second black spacer
+    plate: 2
+    role: upper_retainer
+    slot: 1
+    step: 4
+  - index: 16
+    name: Second side saddle
+    plate: 2
+    role: upper_saddle
+    slot: 2
+    step: 9
+  recess_depth: 5.6
+  retainer_depth: 4.4
+  run_scad: true
+  run_solidcraft: false
+  shoe_clearance: 0.22
+  shoe_span: 23.2
+  shoulder: 0.8
+  socket_curve: 3.125
+  socket_h: 1.25
+  socket_r: 2.5
+  squeeze: 0.2
+  station: 17.9
+  steps: &id002
+  - Place both standard 5 × 5 indexed plates with the bearing seats facing out. The
+    final upright sits on the centreline of the lower plate.
+  - Fit one 6810 bearing into each seat. The small split gaps let the screws clamp
+    the bearing rings.
+  - Fit two identical smooth 5 × 5 covers. Join each housing with four M3 × 12 screws
+    and nuts on alternating diagonals. Snug evenly.
+  - Install one M3 nut opposite each lock. Leave both pairs of black guide posts free.
+  - Seat one insert through each bearing from the indexed side. Fit any payload fasteners
+    before adding the wheels.
+  - Secure each hub cover with an M3 × 16 screw opposite the lock. Check that each
+    bearing turns freely.
+  - On each yellow lock, fit a flush M6 × 25 bolt and one M6 nut against the web.
+    Align the flats and slide onto the two posts. Leave both guide posts clear.
+  - Fit M3 nuts on the posts and snug two M3 × 20 screws per lock from the cover side.
+    Fit one M6 nut in each wheel. Screw each wheel onto its own lock bolt. Test both
+    releases separately.
+  - With the lower wheel underneath, bolt both saddles to the lower corners using
+    four M6 × 30 bolts from above. Centre the upright between the cheeks and fit two
+    M6 × 40 bolts through its bottom corners. Fit six M6 nuts.
+  tab_seat: 7.5
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: holder
+  taxonomy_4: bearing
+  taxonomy_5: bend_t_90_degree
+  taxonomy_6: 6810_bearing_size
+  taxonomy_7: 5_width
+  taxonomy_8: 5_height
+  taxonomy_9: 12_depth
+  travel: 1.1
+  wheel_depth: 9.6
+  wheel_radius: 6.0
+  width: 5
+oobb_type: bend
+outer_play: 0.1
+overhang: true
+pad_top: 21.2
+pieces: *id001
+pitch: 15
+plate_height: 5
+plate_width: 5
+pocket_floor: 1.0
+post_clearance: 0.18
+recess_depth: 5.6
+retainer_depth: 4.4
+run_scad: true
+run_solidcraft: false
+shoe_clearance: 0.22
+shoe_span: 23.2
+shoulder: 0.8
+socket_curve: 3.125
+socket_h: 1.25
+socket_r: 2.5
+squeeze: 0.2
+station: 17.9
+steps: *id002
+tab_seat: 7.5
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: holder
+taxonomy_4: bearing
+taxonomy_5: bend_t_90_degree
+taxonomy_6: 6810_bearing_size
+taxonomy_7: 5_width
+taxonomy_8: 5_height
+taxonomy_9: 12_depth
+travel: 1.1
+wheel_depth: 9.6
+wheel_radius: 6.0
+width: 5

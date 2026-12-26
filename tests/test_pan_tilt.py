@@ -13,18 +13,18 @@ from working_validate import history
 
 def test_current_modules_and_archives():
     designs = list(records())
-    assert [d["oobb_type"] for _,d in designs] == ["pan","tilt","tilt","tilt","tilt"]*2
-    assert [d["plate_width"] for _,d in designs]==[7]*5+[9]*5
+    assert [d["oobb_type"] for _,d in designs] == ["pan","tilt","tilt","tilt","tilt"]*2+["pan","pan","pan","bend","bend"]
+    assert [d["plate_width"] for _,d in designs]==[7]*5+[9]*5+[5,6,6,5,5]
     for folder, data in designs:
         assert data["document_oobb_development"]
         assert 360/data["index_degrees"] == 36
         tilt = data["oobb_type"] == "tilt"
         single = data.get("single",False)
-        assert len(data["pieces"]) == (9 if single else 12 if tilt else 7)
+        assert len(data["pieces"]) == (16 if data.get("bend") else 9 if single else 12 if tilt else 7)
         if tilt:
             assert (folder/"stacked.scad").is_file()
             assert (folder/"step_10.scad").read_bytes()==(folder/"stacked.scad").read_bytes()
-        assert len(list(folder.glob("step_*.scad"))) == (10 if tilt else 8)
+        assert len(list(folder.glob("step_*.scad"))) == (12 if data.get("bend_offset") else 9 if data.get("bend") else 10 if tilt else 8)
         assert (folder/"3dpr.scad").read_text() == library(data)+layout(data["pieces"])+"\n"
         for piece in data["pieces"]:
             if piece["role"] in ("wheel","latch","retainer"):
@@ -51,7 +51,38 @@ def test_all_scad_sources_evaluate():
 
 def test_complete_project_counts():
     data = yaml.safe_load((ROOT/"output/main/plates.yaml").read_bytes())
-    assert [p["printed_pieces"] for v in data["files"] for p in v["plates"]] == [7,5,7,5,7,5,7,9,7,4,8,4,8,4,8,9]
+    assert [p["printed_pieces"] for v in data["files"] for p in v["plates"]] == [7,5,7,5,7,5,7,9,7,4,8,4,8,4,8,9,7,7,7,8,8,8,8]
+
+
+def test_tall_twin_tower_location():
+    from zipfile import ZipFile
+    for root in [ROOT/"output/main", *ROOT.glob("parts/*tilt_6810*135_depth")]:
+        index=yaml.safe_load((root/"plates.yaml").read_bytes())
+        checked=0
+        for volume in index["files"]:
+            with ZipFile(root/volume["file"]) as archive:
+                setup=json.loads(archive.read("Metadata/project_settings.config"))
+                for i,plate in enumerate(volume["plates"]):
+                    if "9x5 - 2" in plate["name"]:
+                        assert float(setup["wipe_tower_y"][i])==plate["wipe_tower_y"]==8
+                        checked+=1
+        assert checked==(3 if root==ROOT/"output/main" else 1)
+
+
+def test_short_single_tower_location():
+    from zipfile import ZipFile
+    folder, _ = next((f,d) for f,d in records() if d.get("single") and d["plate_width"]==7)
+    for root in (folder, ROOT/"output/main"):
+        index=yaml.safe_load((root/"plates.yaml").read_bytes())
+        locations=[]
+        for volume in index["files"]:
+            with ZipFile(root/volume["file"]) as archive:
+                setup=json.loads(archive.read("Metadata/project_settings.config"))
+            for i,plate in enumerate(volume["plates"]):
+                if plate["part_id"]==folder.name:
+                    locations.append(float(setup["wipe_tower_x"][i]))
+                    assert plate["wipe_tower_x"]==44
+        assert locations==[44]
 
 
 def test_low_profile_lock_and_feet():
@@ -80,7 +111,32 @@ def test_low_profile_lock_and_feet():
         assert fit["kick_travel_checked_mm"] == 1.1
         assert data["drive_length"] == 25
         assert fit["drive_nuts"] == 2
-        assert fit["locks"] == 1
+        assert fit["locks"] == (2 if data.get("bend") else 1)
+        assert fit["split_gap_mm"] == .2
+        if data.get("rail_row"):
+            assert fit["rail_sweep_degrees"]==360 and fit["rail_sweep_clearance_mm"]>=1
+        if data.get("bend"):
+            assert fit["independent_positions"]==36**2 and fit["axis_angle_degrees"]==90
+            assert fit["saddles"]==2
+            if data.get("bend_offset"):
+                assert fit["handed_saddles"]
+                assert (folder/"3dpr_saddle.stl").read_bytes()!=(folder/"3dpr_upper_saddle.stl").read_bytes()
+                assert fit["upper_offset_mm"]==30
+                assert fit["payload_sweep_degrees"]==360
+                assert fit["payload_to_joint_mm"]>=5.2
+                assert fit["payload_to_base_edge_mm"]>=7.7
+                assert fit["released_lock_to_payload_mm"]>=.1
+                assert (folder/"payload.png").stat().st_size>50000
+                from PIL import Image
+                with Image.open(folder/"rotation.webp") as motion:
+                    assert motion.is_animated and motion.n_frames>=36
+                assert "$t" in (folder/"payload.scad").read_text(encoding="utf8")
+                supplies=json.loads((folder/"assembly/assembly_manifest.json").read_bytes())["parts"]
+                steps=json.loads((folder/"assembly/assembly_manifest.json").read_bytes())["steps"]
+                assert "insert" in steps[3]["loose_parts"] and "retainer" in steps[4]["loose_parts"]
+                assert [s["loose_parts"].get("bolt30",0) for s in steps[8:]]==[0,4,2,0]
+                assert [s["loose_parts"].get("nut6",0) for s in steps[8:]]==[0,4,0,2]
+                assert supplies["bolt30"]["quantity"]==6 and "bolt40" not in supplies
         assert fit["free_holders"] == int(data["oobb_type"]=="tilt" and not data.get("single"))
         assert fit["yellow_web_mm"] == 3 and fit["head_depth_mm"] == 4
         assert fit["recess_depth_mm"] == 8.4
@@ -88,10 +144,16 @@ def test_low_profile_lock_and_feet():
         assert fit["drive_angle"] == 45
         assert (fit["hub_m6"],fit["hub_m3"]) == (5,7)
         assert fit["midpoint_m3"] == 4
-        assert fit["spacer_m3_hex_seats"] == 3
+        assert fit["spacer_m3_hex_seats"] == 1
+        assert fit["guide_posts"] == 2 and fit["post_clearance_mm"] == .18
+        assert fit["lock_quadrant_fraction"] > .60 and fit["m6_land_mm"] >= 2.1
+        assert fit["guide_screw_mm"] == 20 and fit["spacer_screw_mm"] == 16
+        assert fit["guide_screw_tip_clearance_mm"] >= .8
+        assert fit["guide_flat_clearance_mm"] < .16 and fit["shoe_clearance_mm"] == .22
+        assert (folder/"released.scad").exists()
         assert fit["spacer_m3_bridge_steps_mm"] == [.2,.2]
         long_frame = data["plate_width"]==9
-        assert fit["exterior_m6"] == (24 if long_frame else 14)
+        assert fit["exterior_m6"] == {5:4,6:9,7:14,9:24}[data["plate_width"]]
         assert (fit["extension_m6"],fit["extension_m3"]) == ((10,26) if long_frame else (0,0))
         assert fit["assembly_head"]=="M6 hex"
         assert fit["flat_m6_seats"] == 5 and fit["cross_recess_mm"] == 5.6
@@ -126,7 +188,7 @@ def test_low_profile_lock_and_feet():
             if data.get("single"):
                 assert fit["minimum_mounted_head_gap_mm"] >= 0.5
         else:
-            assert data["axis_z"]==data["width"]*7.5
+            assert data["axis_z"]==(52.5 if data["height"]==6 else data["width"]*7.5)
             assert (folder/"lock_section.scad").is_file()
 
 
@@ -138,6 +200,12 @@ def test_one_pan_lock_per_tilt_and_standard_free_side():
     for folder,data in tilts:
         if data["oobb_type"]=="pan":
             pan=folder
+            continue
+        if data.get("bend"):
+            standard=next(f for f,d in records() if d["oobb_type"]=="pan" and d["plate_width"]==5)
+            for part in components:
+                for prefix in ("","upper_"):
+                    assert (folder/f"3dpr_{prefix}{part}.stl").read_bytes()==(standard/f"3dpr_{part}.stl").read_bytes()
             continue
         stack=(folder/"stacked.scad").read_text()
         assert stack.count(f'plate_width = {data["plate_width"]};')==2
@@ -156,6 +224,43 @@ def test_one_pan_lock_per_tilt_and_standard_free_side():
             assert trimesh.load_mesh(pan/name).identifier_hash == trimesh.load_mesh(folder/name).identifier_hash
 
 
+def test_hub_fastener_limit():
+    import pytest
+    from working_validate import hub_fasteners
+    folder, _ = next(records())
+    assembly = (folder/"assembly.scad").read_text(encoding="utf8")
+    hub_fasteners(assembly)
+    with pytest.raises(ValueError, match="25 mm or shorter"):
+        hub_fasteners(assembly.replace("countersunk(20)", "countersunk(30)"))
+
+
+def test_compact_pan_outlines_and_holes():
+    import trimesh
+    import numpy as np
+    from working_validate import solid, rod, clear
+    compact = [(f,d) for f,d in records() if d["plate_width"] < 7 and not d.get("bend")]
+    assert len(compact)==3
+    for folder,data in compact:
+        height = data["height"]
+        assert data["oobb_type"]=="pan" and data["width"]==5
+        assert f"_5_width_{height}_height_" in folder.name
+        back = solid(trimesh.load_mesh(folder/"3dpr_back.stl"))
+        front = solid(trimesh.load_mesh(folder/"3dpr_front.stl")).rotate((180,0,0)).translate((0,0,12))
+        frame=back+front
+        # A 50-sided 5 mm corner has vertices on one axis and flats on the other.
+        short_edge=32.5+5*np.cos(np.pi/50)
+        half_x,half_y=(37.5,short_edge) if height==5 else (short_edge,37.5)
+        assert np.allclose(frame.bounding_box(),[-half_x,-half_y-(height-5)*15,0,half_x,half_y,12])
+        for x in (-30,30):
+            for y in (-30,30):
+                clear("pan corner",frame,rod(x,y,0,12,3.2))
+        if height==6:
+            for x in (-30,-15,0,15,30):
+                clear("one-sided M6 row",frame,rod(x,-data.get("rail_row",45),0,12,3.2))
+            for x in (-7.5,7.5):
+                clear("extra M3 row",frame,rod(x,-data.get("rail_row",45),0,12,1.7))
+
+
 def test_stock_smooth_halves_and_diagonal_fasteners():
     import trimesh
     from working_validate import solid, rod, clear
@@ -163,6 +268,8 @@ def test_stock_smooth_halves_and_diagonal_fasteners():
     # The centred long pan and bottom-extended tilt have distinct outlines.
     shapes = {}
     for folder,data in records():
+        if data["plate_width"] < 7:
+            continue
         front = (folder/"3dpr_front.stl").read_bytes()
         if data.get("clear_width_mm"):
             assert front == (folder/"3dpr_plain_front.stl").read_bytes()
@@ -202,11 +309,11 @@ def test_black_spacer_in_print_projects():
                 if info.get("name","").endswith("Retainer"):
                     spacers.append(colours[int(info["extruder"])-1])
             assert spacers == ["#000000"]*count
-    for folder,_ in records():
-        check(folder/"working.3mf",1)
+    for folder,data in records():
+        check(folder/"working.3mf",2 if data.get("bend") else 1)
     main=ROOT/"output/main"
     for volume in yaml.safe_load((main/"plates.yaml").read_bytes())["files"]:
-        check(main/volume["file"],len({p["part_id"] for p in volume["plates"]}))
+        check(main/volume["file"],sum(o["name"].endswith("Retainer") for p in volume["plates"] for o in p["objects"]))
 
 def test_clear_widths_and_phone_assembly():
     from working_phone import example_source

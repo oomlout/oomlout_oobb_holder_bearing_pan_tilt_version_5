@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter
 import csv
-import hashlib
+from oomp_labels import digest_for, printed_codes
 import json
 import shutil
 
@@ -66,15 +66,29 @@ def compose(folder, data, rows):
         shutil.copyfile(folder/row["folder"]/"3dpr.png", raw/f"part_{role}.png")
     printed = list(parts)
     for role, quantity in counts.items():
-        label, repo, identity, alpha = HARDWARE[role]
+        label, repo, identity = HARDWARE[role]
+        md5 = digest_for(identity)
+        alpha, phrase = printed_codes(dict(md5=md5))
         parts[role] = dict(key=role, id=identity, name=label, quantity=quantity,
-                           md5=hashlib.md5(identity.encode(), usedforsecurity=False).hexdigest(),
+                           md5=md5, links=dict(a=f"https://oom.lt/a/{alpha}", bip=f"https://oom.lt/bip/{phrase}"),
                            md5_6_alpha=alpha, short_url=f"https://oom.lt/a/{alpha}",
                            short_label=f"oom.lt/a/{alpha}",
                            identity_source=f"https://github.com/oomlout/oomp_{repo}_version_5/tree/main/parts/{identity}")
     length = data["plate_width"]
-    if data["oobb_type"] == "pan":
-        title = f"6810 pan / {length} x 5"
+    if data.get("bend_offset"):
+        title="6810 offset joint / 5 x 5 / 90 degrees"
+        note="Print both plates. Bed 1 has the right saddle. Bed 2 has the left. Point the curved reliefs inward."
+        mount="Keep the load flat against the spacer. Release the lock and check a full turn with the load clear of the bench."
+    elif data.get("bend"):
+        title="6810 T joint / 5 x 5 / 90 degrees"
+        note="Build two identical 5 x 5 locks. Print both plates for the T, including one saddle on each."
+        mount="Bolt the saddles to the lower corners. Centre the upright and bolt its lower corners through the cheeks."
+    elif data.get("rail_row"):
+        title="6810 pan / 5 x 6 / 2020 extrusion"
+        note=f'Centre the 20 mm extrusion slot {data["rail_row"]:g} mm from the bearing axis on the indexed face.'
+        mount="Use fasteners matched to the extrusion slot. Check one full turn with the lock released."
+    elif data["oobb_type"] == "pan":
+        title = f"6810 pan / {data['width']} x {data['height']}"
         note = "The five M6 channel nuts shown fit a twin tilt. Use just the horizontal pair for a single tilt."
         mount = "Attach the tilt through the spacer before fitting the pan wheel. Use one M6 x 25 hex bolt per channel nut."
     else:
@@ -88,7 +102,7 @@ def compose(folder, data, rows):
                 logo_svg="source_file/assembly/oomlout-logo.svg", logo_symbol_subpaths=3,
                 project_url=REPO, project_name=folder.name, details_title="Print and assembly",
                 details=[f"Print all {len(rows)} pieces once. Select a picture or name in the parts list to open its files.",
-                         "Use the supplied print orientations. Clear the sockets and nut pockets before assembly.",
+                         "Use M3 x 20 screws on the two guide posts. The yellow lock must slide freely. The opposite hub screw is M3 x 16.",
                          "CSK means countersunk. Use fully threaded M6 hex bolts with 10 mm flats and 4 mm heads.",
                          note, mount, "AI-generated drawings and instructions. Check fit and travel before applying a load."],
                 summary_title="Printed pieces", hardware_title="Bearings and hardware",
@@ -97,7 +111,21 @@ def compose(folder, data, rows):
     dependencies = [folder/"3dpr.stl", folder/"pieces.json", ROOT/book["logo_svg"],
                     ROOT/"working_assembly.py", ROOT/"working_book_render.py",
                     ROOT/"working_oomp_populate.py", ROOT/"working_printed_pieces.py",
+                    ROOT/"oomp_labels.py", ROOT/"bip_39_wordlist.txt",
                     ROOT/"components/render_printed_pieces.py"]
+    if data.get("bend_offset"):
+        fit=json.loads((folder/"checks.json").read_bytes())
+        book.update(step_notes=True, details_title="Build the two hubs, then join them",
+                    cover_subtitle=f'OOBB / Two 6810 bearings / {data["bend_offset"]:g} mm offset / 10 degree indexing',
+                    summary_title_text="Check both axes",
+                    summary_example="payload",
+                    summary_notes=[
+                        "Hold one wheel still while testing the other axis. Loosen the wheel just enough to lift the yellow clip. Rotate, let the bumps seat in the next pair of dimples and tighten by hand.",
+                        f'The upper face sits {fit["payload_to_base_edge_mm"]:g} mm past the base edge. A flat plate clears the two front bolt heads by {fit["payload_to_joint_mm"]:g} mm. Check that both heads sit fully in their pockets.',
+                        f'The released clip has only {fit["released_lock_to_payload_mm"]:g} mm of nominal space behind the plate. Remove burrs, check for rubbing and leave room under the base for the plate to swing.',
+                        "Optional 3 × 11 plate, 6 mm thick. Recess two M6 × 25 heads by 2 mm. Use the two holes 15 mm either side of centre. Fit the extra nuts in the rear channel before installing the upper wheel."])
+        # The example is a reference load, outside the joint inventory.
+        dependencies.extend([folder/"payload.png",folder/"checks.json"])
     dependencies.extend(folder/(step["key"]+".scad") for step in steps)
     dependencies.extend(folder/r["folder"]/"3dpr.stl" for r in rows)
     dependencies.extend(sorted(p for p in TOOLS.iterdir() if p.is_file()))
@@ -117,7 +145,7 @@ def compose(folder, data, rows):
         for part in parts.values():
             writer.writerow([part.get(k, "") for k in keys] +
                             [part.get("links", {}).get(k, "") for k in ("bip", "md5", "oomp")])
-    with Image.open(folder/"assembled.png") as image:
+    with Image.open(folder/"assembled.png" if (folder/"assembled.png").exists() else raw/"book_cover.png") as image:
         image.thumbnail((280, 210), Image.Resampling.LANCZOS)
         image.save(output/"thumbnail.png")
     thumbs = output/"thumbnails"

@@ -34,10 +34,14 @@ def template(**kwargs):
 
 def main(**kwargs):
     slice_profiles = kwargs.get("slice_profiles", True)
+    # The solid lock wings use the front right of the compact single bed.
+    single_tower_x = kwargs.get("single_tower_x", 44)
+    # The rim of the lock extends over the old tower position on the tall twin bed.
+    twin_tower_y = kwargs.get("twin_tower_y", 8)
     plates = []
     for folder,data in records(**kwargs):
         single = data.get("single", False)
-        name = ("Single tilt" if single else "Pan" if data["oobb_type"]=="pan"
+        name = ("90 degree offset" if data.get("bend_offset") else "90 degree T" if data.get("bend") else "2020 pan" if data.get("rail_row") else "Single tilt" if single else "Pan" if data["oobb_type"]=="pan"
                 else f'Twin tilt {data["width"]} units')
         for number in sorted({p["plate"] for p in data["pieces"]}):
             bodies = []
@@ -52,12 +56,17 @@ def main(**kwargs):
                 label = " ".join([p["side"],p["role"]]).strip().title()
                 bodies.append((label,mesh))
                 slots.append(p["slot"])
-            source = folder/("3dpr.stl" if name=="Pan" or single else f"3dpr_plate_{number}.stl")
+            source = folder/("3dpr.stl" if data["oobb_type"]=="pan" or single else f"3dpr_plate_{number}.stl")
+            size = f"{data['width']}x{data['height']}" if data["oobb_type"]=="pan" else f"{data['plate_width']}x5"
             plates.append(SummaryPlate(
-                part_id=folder.name, name=f"OOBB 6810 {name} - {data['plate_width']}x5 - {number}",
+                part_id=folder.name, name=f"OOBB 6810 {name} - {size} - {number}",
                 pieces=bodies, filaments=slots, keep_layout=True,
+                wipe_tower_x=single_tower_x if single and data["plate_width"]==7 else None,
+                wipe_tower_y=twin_tower_y if number==2 and data["plate_width"]==9 else None,
                 source_stls=[source.relative_to(ROOT).as_posix()],
-                notes=("Single upright option. Use instead of the two twin plates." if single else
+                notes=("Print both plates. Each contains a 5 x 5 lock and a saddle." if data.get("bend") else
+                       "Use the offset end row for 20 x 20 extrusion." if data.get("rail_row") else
+                       "Single upright option. Use instead of the two twin plates." if single else
                        f'{data["clear_width_mm"]} mm opening. Print both plates of this width.' if name.startswith("Twin") else
                        "Choose a matching tilt or use the pan alone.")))
     indexes = publish_print_projects(repo_root=ROOT, title="OOBB 6810 pan and tilt", plates=plates,

@@ -1,0 +1,100 @@
+[
+  {
+    "parent": "oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion",
+    "index": 1,
+    "role": "back",
+    "name": "Indexed rear housing",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/2iuvvg_1",
+      "bip": "https://oom.lt/bip/doll_item_warm_faith_1",
+      "md5": "https://oom.lt/md5/40aedb_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion_1"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion",
+    "index": 2,
+    "role": "front",
+    "name": "Smooth outer half",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/2iuvvg_2",
+      "bip": "https://oom.lt/bip/doll_item_warm_faith_2",
+      "md5": "https://oom.lt/md5/40aedb_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion_2"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion",
+    "index": 3,
+    "role": "insert",
+    "name": "Bearing insert",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/2iuvvg_3",
+      "bip": "https://oom.lt/bip/doll_item_warm_faith_3",
+      "md5": "https://oom.lt/md5/40aedb_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion_3"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion",
+    "index": 4,
+    "role": "dial",
+    "name": "Front cover",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/2iuvvg_4",
+      "bip": "https://oom.lt/bip/doll_item_warm_faith_4",
+      "md5": "https://oom.lt/md5/40aedb_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion_4"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion",
+    "index": 5,
+    "role": "latch",
+    "name": "Yellow kick",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/2iuvvg_5",
+      "bip": "https://oom.lt/bip/doll_item_warm_faith_5",
+      "md5": "https://oom.lt/md5/40aedb_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion_5"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion",
+    "index": 6,
+    "role": "wheel",
+    "name": "Black thumbwheel",
+    "folder": "part_6",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/2iuvvg_6",
+      "bip": "https://oom.lt/bip/doll_item_warm_faith_6",
+      "md5": "https://oom.lt/md5/40aedb_6",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion_6"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion",
+    "index": 7,
+    "role": "retainer",
+    "name": "Black spacer",
+    "folder": "part_7",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/2iuvvg_7",
+      "bip": "https://oom.lt/bip/doll_item_warm_faith_7",
+      "md5": "https://oom.lt/md5/40aedb_7",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion_7"
+    }
+  }
+]

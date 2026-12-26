@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion
+index: 5
+role: latch
+name: Yellow kick
+folder: part_5
+plate: 1
+links:
+  a: https://oom.lt/a/2iuvvg_5
+  bip: https://oom.lt/bip/doll_item_warm_faith_5
+  md5: https://oom.lt/md5/40aedb_5
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion_5

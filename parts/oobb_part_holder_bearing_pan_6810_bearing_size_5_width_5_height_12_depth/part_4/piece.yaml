@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_pan_6810_bearing_size_5_width_5_height_12_depth
+index: 4
+role: dial
+name: Front cover
+folder: part_4
+plate: 1
+links:
+  a: https://oom.lt/a/4gddye_4
+  bip: https://oom.lt/bip/impulse_funny_notable_health_4
+  md5: https://oom.lt/md5/722bc6_4
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_5_height_12_depth_4

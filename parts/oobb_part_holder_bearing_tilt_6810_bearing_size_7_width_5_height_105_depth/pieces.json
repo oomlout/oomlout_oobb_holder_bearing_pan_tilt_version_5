@@ -7,8 +7,8 @@
     "folder": "part_1",
     "plate": 1,
     "links": {
-      "a": "https://oom.lt/a/4t0l3_1",
-      "bip": "https://oom.lt/bip/kite_giant_tray_1",
+      "a": "https://oom.lt/a/4t0l3y_1",
+      "bip": "https://oom.lt/bip/kite_giant_tray_tower_1",
       "md5": "https://oom.lt/md5/7b2c37_1",
       "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_1"
     }
@@ -21,8 +21,8 @@
     "folder": "part_2",
     "plate": 1,
     "links": {
-      "a": "https://oom.lt/a/4t0l3_2",
-      "bip": "https://oom.lt/bip/kite_giant_tray_2",
+      "a": "https://oom.lt/a/4t0l3y_2",
+      "bip": "https://oom.lt/bip/kite_giant_tray_tower_2",
       "md5": "https://oom.lt/md5/7b2c37_2",
       "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_2"
     }
@@ -35,8 +35,8 @@
     "folder": "part_3",
     "plate": 1,
     "links": {
-      "a": "https://oom.lt/a/4t0l3_3",
-      "bip": "https://oom.lt/bip/kite_giant_tray_3",
+      "a": "https://oom.lt/a/4t0l3y_3",
+      "bip": "https://oom.lt/bip/kite_giant_tray_tower_3",
       "md5": "https://oom.lt/md5/7b2c37_3",
       "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_3"
     }
@@ -49,8 +49,8 @@
     "folder": "part_4",
     "plate": 1,
     "links": {
-      "a": "https://oom.lt/a/4t0l3_4",
-      "bip": "https://oom.lt/bip/kite_giant_tray_4",
+      "a": "https://oom.lt/a/4t0l3y_4",
+      "bip": "https://oom.lt/bip/kite_giant_tray_tower_4",
       "md5": "https://oom.lt/md5/7b2c37_4",
       "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_4"
     }
@@ -63,8 +63,8 @@
     "folder": "part_5",
     "plate": 1,
     "links": {
-      "a": "https://oom.lt/a/4t0l3_5",
-      "bip": "https://oom.lt/bip/kite_giant_tray_5",
+      "a": "https://oom.lt/a/4t0l3y_5",
+      "bip": "https://oom.lt/bip/kite_giant_tray_tower_5",
       "md5": "https://oom.lt/md5/7b2c37_5",
       "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_5"
     }
@@ -77,8 +77,8 @@
     "folder": "part_6",
     "plate": 2,
     "links": {
-      "a": "https://oom.lt/a/4t0l3_6",
-      "bip": "https://oom.lt/bip/kite_giant_tray_6",
+      "a": "https://oom.lt/a/4t0l3y_6",
+      "bip": "https://oom.lt/bip/kite_giant_tray_tower_6",
       "md5": "https://oom.lt/md5/7b2c37_6",
       "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_6"
     }
@@ -91,8 +91,8 @@
     "folder": "part_7",
     "plate": 2,
     "links": {
-      "a": "https://oom.lt/a/4t0l3_7",
-      "bip": "https://oom.lt/bip/kite_giant_tray_7",
+      "a": "https://oom.lt/a/4t0l3y_7",
+      "bip": "https://oom.lt/bip/kite_giant_tray_tower_7",
       "md5": "https://oom.lt/md5/7b2c37_7",
       "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_7"
     }
@@ -105,8 +105,8 @@
     "folder": "part_8",
     "plate": 2,
     "links": {
-      "a": "https://oom.lt/a/4t0l3_8",
-      "bip": "https://oom.lt/bip/kite_giant_tray_8",
+      "a": "https://oom.lt/a/4t0l3y_8",
+      "bip": "https://oom.lt/bip/kite_giant_tray_tower_8",
       "md5": "https://oom.lt/md5/7b2c37_8",
       "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_8"
     }
@@ -119,8 +119,8 @@
     "folder": "part_9",
     "plate": 2,
     "links": {
-      "a": "https://oom.lt/a/4t0l3_9",
-      "bip": "https://oom.lt/bip/kite_giant_tray_9",
+      "a": "https://oom.lt/a/4t0l3y_9",
+      "bip": "https://oom.lt/bip/kite_giant_tray_tower_9",
       "md5": "https://oom.lt/md5/7b2c37_9",
       "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_9"
     }
@@ -133,8 +133,8 @@
     "folder": "part_10",
     "plate": 2,
     "links": {
-      "a": "https://oom.lt/a/4t0l3_10",
-      "bip": "https://oom.lt/bip/kite_giant_tray_10",
+      "a": "https://oom.lt/a/4t0l3y_10",
+      "bip": "https://oom.lt/bip/kite_giant_tray_tower_10",
       "md5": "https://oom.lt/md5/7b2c37_10",
       "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_10"
     }
@@ -147,8 +147,8 @@
     "folder": "part_11",
     "plate": 2,
     "links": {
-      "a": "https://oom.lt/a/4t0l3_11",
-      "bip": "https://oom.lt/bip/kite_giant_tray_11",
+      "a": "https://oom.lt/a/4t0l3y_11",
+      "bip": "https://oom.lt/bip/kite_giant_tray_tower_11",
       "md5": "https://oom.lt/md5/7b2c37_11",
       "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_11"
     }
@@ -161,8 +161,8 @@
     "folder": "part_12",
     "plate": 2,
     "links": {
-      "a": "https://oom.lt/a/4t0l3_12",
-      "bip": "https://oom.lt/bip/kite_giant_tray_12",
+      "a": "https://oom.lt/a/4t0l3y_12",
+      "bip": "https://oom.lt/bip/kite_giant_tray_tower_12",
       "md5": "https://oom.lt/md5/7b2c37_12",
       "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_12"
     }

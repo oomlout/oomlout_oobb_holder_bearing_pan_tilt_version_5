@@ -10,7 +10,7 @@
 
 | Code | Short link |
 | --- | --- |
-| Alpha | [oom.lt/a/71or8_8](https://oom.lt/a/71or8_8) |
-| BIP39 | [oom.lt/bip/region_start_define_8](https://oom.lt/bip/region_start_define_8) |
+| Alpha (6 characters) | [oom.lt/a/71or8d_8](https://oom.lt/a/71or8d_8) |
+| BIP39 (4 words) | [oom.lt/bip/region_start_define_decorate_8](https://oom.lt/bip/region_start_define_decorate_8) |
 | MD5 | [oom.lt/md5/b49a94_8](https://oom.lt/md5/b49a94_8) |
 | OOMP | [oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth_8](https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth_8) |

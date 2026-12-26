@@ -65,7 +65,7 @@ def get_parts(kwargs, oomp_mode):
 
         if not working_cad.enabled(oobb_details, "scad"):
             continue
-        if oobb_details.get("oobb_type") in ("pan", "tilt"):
+        if oobb_details.get("oobb_type") in ("pan", "tilt", "bend"):
             continue
         part = loaded_part
 

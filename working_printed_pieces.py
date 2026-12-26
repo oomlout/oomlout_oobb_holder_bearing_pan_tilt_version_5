@@ -9,13 +9,14 @@ import subprocess
 import tempfile
 
 import yaml
+from oomp_labels import printed_codes
 
 ROOT = Path(__file__).resolve().parent
 
 
 def digest(path):
     contents = path.read_bytes()
-    if path.suffix in {".py", ".json", ".html", ".scad", ".svg"}:
+    if path.suffix in {".py", ".json", ".html", ".scad", ".svg", ".txt"}:
         # Git may check out the same source with CRLF or LF.
         contents = contents.replace(b"\r\n", b"\n")
     return hashlib.sha256(contents).hexdigest()
@@ -25,8 +26,8 @@ def links(parent, index):
     """Suffix the existing identifiers. A piece has no independent OOMP hash."""
     if type(index) is not int or index < 1:
         raise ValueError("A piece needs a positive integer index")
-    codes = dict(a=parent["md5_6_alpha"], bip=parent.get("bip_39_3_word_underscore")
-                 or parent.get("bip_39_word_underscore_3"), md5=parent["md5_6"],
+    alpha, phrase = printed_codes(parent)
+    codes = dict(a=alpha, bip=phrase, md5=parent["md5_6"],
                  oomp=parent.get("short_code") or parent.get("oomp_id") or parent["id"])
     result = {}
     for key, value in codes.items():
@@ -164,7 +165,7 @@ def write_exports(folder, rows, sources):
 | Code | Short link |
 | --- | --- |
 """
-        for key, title in (("a", "Alpha"), ("bip", "BIP39"), ("md5", "MD5"), ("oomp", "OOMP")):
+        for key, title in (("a", "Alpha (6 characters)"), ("bip", "BIP39 (4 words)"), ("md5", "MD5"), ("oomp", "OOMP")):
             text += f"| {title} | [{urls[key].removeprefix('https://')}]({urls[key]}) |\n"
         (leaf/"README.md").write_text(text, encoding="utf-8")
     (folder/"pieces.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")

@@ -1,0 +1,1085 @@
+{
+  "style": {
+    "page_mm": [
+      297,
+      210
+    ],
+    "columns": 2,
+    "rows": 2,
+    "margin_mm": 6,
+    "gutter_mm": 4,
+    "border_radius_mm": 3,
+    "border_width_pt": 3.0,
+    "component_border_width_pt": 1.1,
+    "thumbnail_height_mm": 8.5,
+    "quantity_shift_mm": 1.0,
+    "paper": "FFFFFF",
+    "ink": "000000",
+    "accent": "000000",
+    "border": "000000",
+    "image_size": [
+      1500,
+      1100
+    ],
+    "samples": 24,
+    "eye": [
+      1.2,
+      -1.6,
+      1.35
+    ],
+    "underside_eye": [
+      1.2,
+      -1.6,
+      -1.5
+    ],
+    "font_body_pt": 7,
+    "font_code_pt": 6.4,
+    "font_url_prefix_pt": 4.8,
+    "quantity_pt": 5.8,
+    "explosion_scale": 1.35,
+    "draw_arrows": false,
+    "revision": "4"
+  },
+  "parts": {
+    "back": {
+      "key": "back",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_1",
+      "name": "Indexed rear housing",
+      "quantity": 1,
+      "index": 1,
+      "md5_6_alpha": "32k4ef_1",
+      "short_url": "https://oom.lt/a/32k4ef_1",
+      "short_label": "oom.lt/a/32k4ef_1",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_1",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_1",
+        "md5": "https://oom.lt/md5/4eb55e_1",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_1"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_1"
+    },
+    "front": {
+      "key": "front",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_2",
+      "name": "Smooth outer half",
+      "quantity": 1,
+      "index": 2,
+      "md5_6_alpha": "32k4ef_2",
+      "short_url": "https://oom.lt/a/32k4ef_2",
+      "short_label": "oom.lt/a/32k4ef_2",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_2",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_2",
+        "md5": "https://oom.lt/md5/4eb55e_2",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_2"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_2"
+    },
+    "insert": {
+      "key": "insert",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_3",
+      "name": "Bearing insert",
+      "quantity": 1,
+      "index": 3,
+      "md5_6_alpha": "32k4ef_3",
+      "short_url": "https://oom.lt/a/32k4ef_3",
+      "short_label": "oom.lt/a/32k4ef_3",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_3",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_3",
+        "md5": "https://oom.lt/md5/4eb55e_3",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_3"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_3"
+    },
+    "dial": {
+      "key": "dial",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_4",
+      "name": "Front cover",
+      "quantity": 1,
+      "index": 4,
+      "md5_6_alpha": "32k4ef_4",
+      "short_url": "https://oom.lt/a/32k4ef_4",
+      "short_label": "oom.lt/a/32k4ef_4",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_4",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_4",
+        "md5": "https://oom.lt/md5/4eb55e_4",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_4"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_4"
+    },
+    "latch": {
+      "key": "latch",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_5",
+      "name": "Yellow kick",
+      "quantity": 1,
+      "index": 5,
+      "md5_6_alpha": "32k4ef_5",
+      "short_url": "https://oom.lt/a/32k4ef_5",
+      "short_label": "oom.lt/a/32k4ef_5",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_5",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_5",
+        "md5": "https://oom.lt/md5/4eb55e_5",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_5"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_5"
+    },
+    "wheel": {
+      "key": "wheel",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_6",
+      "name": "Black thumbwheel",
+      "quantity": 1,
+      "index": 6,
+      "md5_6_alpha": "32k4ef_6",
+      "short_url": "https://oom.lt/a/32k4ef_6",
+      "short_label": "oom.lt/a/32k4ef_6",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_6",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_6",
+        "md5": "https://oom.lt/md5/4eb55e_6",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_6"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_6"
+    },
+    "retainer": {
+      "key": "retainer",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_7",
+      "name": "Black spacer",
+      "quantity": 1,
+      "index": 7,
+      "md5_6_alpha": "32k4ef_7",
+      "short_url": "https://oom.lt/a/32k4ef_7",
+      "short_label": "oom.lt/a/32k4ef_7",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_7",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_7",
+        "md5": "https://oom.lt/md5/4eb55e_7",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_7"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_7"
+    },
+    "saddle": {
+      "key": "saddle",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_8",
+      "name": "Right offset saddle",
+      "quantity": 1,
+      "index": 8,
+      "md5_6_alpha": "32k4ef_8",
+      "short_url": "https://oom.lt/a/32k4ef_8",
+      "short_label": "oom.lt/a/32k4ef_8",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_8",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_8",
+        "md5": "https://oom.lt/md5/4eb55e_8",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_8"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_8"
+    },
+    "upper_back": {
+      "key": "upper_back",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_9",
+      "name": "Second indexed rear housing",
+      "quantity": 1,
+      "index": 9,
+      "md5_6_alpha": "32k4ef_9",
+      "short_url": "https://oom.lt/a/32k4ef_9",
+      "short_label": "oom.lt/a/32k4ef_9",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_9",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_9",
+        "md5": "https://oom.lt/md5/4eb55e_9",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_9"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_9"
+    },
+    "upper_front": {
+      "key": "upper_front",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_10",
+      "name": "Second smooth outer half",
+      "quantity": 1,
+      "index": 10,
+      "md5_6_alpha": "32k4ef_10",
+      "short_url": "https://oom.lt/a/32k4ef_10",
+      "short_label": "oom.lt/a/32k4ef_10",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_10",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_10",
+        "md5": "https://oom.lt/md5/4eb55e_10",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_10"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_10"
+    },
+    "upper_insert": {
+      "key": "upper_insert",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_11",
+      "name": "Second bearing insert",
+      "quantity": 1,
+      "index": 11,
+      "md5_6_alpha": "32k4ef_11",
+      "short_url": "https://oom.lt/a/32k4ef_11",
+      "short_label": "oom.lt/a/32k4ef_11",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_11",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_11",
+        "md5": "https://oom.lt/md5/4eb55e_11",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_11"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_11"
+    },
+    "upper_dial": {
+      "key": "upper_dial",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_12",
+      "name": "Second front cover",
+      "quantity": 1,
+      "index": 12,
+      "md5_6_alpha": "32k4ef_12",
+      "short_url": "https://oom.lt/a/32k4ef_12",
+      "short_label": "oom.lt/a/32k4ef_12",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_12",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_12",
+        "md5": "https://oom.lt/md5/4eb55e_12",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_12"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_12"
+    },
+    "upper_latch": {
+      "key": "upper_latch",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_13",
+      "name": "Second yellow kick",
+      "quantity": 1,
+      "index": 13,
+      "md5_6_alpha": "32k4ef_13",
+      "short_url": "https://oom.lt/a/32k4ef_13",
+      "short_label": "oom.lt/a/32k4ef_13",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_13",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_13",
+        "md5": "https://oom.lt/md5/4eb55e_13",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_13"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_13"
+    },
+    "upper_wheel": {
+      "key": "upper_wheel",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_14",
+      "name": "Second black thumbwheel",
+      "quantity": 1,
+      "index": 14,
+      "md5_6_alpha": "32k4ef_14",
+      "short_url": "https://oom.lt/a/32k4ef_14",
+      "short_label": "oom.lt/a/32k4ef_14",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_14",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_14",
+        "md5": "https://oom.lt/md5/4eb55e_14",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_14"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_14"
+    },
+    "upper_retainer": {
+      "key": "upper_retainer",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_15",
+      "name": "Second black spacer",
+      "quantity": 1,
+      "index": 15,
+      "md5_6_alpha": "32k4ef_15",
+      "short_url": "https://oom.lt/a/32k4ef_15",
+      "short_label": "oom.lt/a/32k4ef_15",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_15",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_15",
+        "md5": "https://oom.lt/md5/4eb55e_15",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_15"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_15"
+    },
+    "upper_saddle": {
+      "key": "upper_saddle",
+      "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_16",
+      "name": "Left offset saddle",
+      "quantity": 1,
+      "index": 16,
+      "md5_6_alpha": "32k4ef_16",
+      "short_url": "https://oom.lt/a/32k4ef_16",
+      "short_label": "oom.lt/a/32k4ef_16",
+      "links": {
+        "a": "https://oom.lt/a/32k4ef_16",
+        "bip": "https://oom.lt/bip/exchange_priority_only_young_16",
+        "md5": "https://oom.lt/md5/4eb55e_16",
+        "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_16"
+      },
+      "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_16"
+    },
+    "bearing": {
+      "key": "bearing",
+      "id": "hardware_bearing_6800_series_6810_size_50_mm_id_65_mm_od_7_mm_depth",
+      "name": "6810 bearing",
+      "quantity": 2,
+      "md5": "cb4eb99a384ce4439e763e05c6830f0a",
+      "links": {
+        "a": "https://oom.lt/a/7xku1q",
+        "bip": "https://oom.lt/bip/slender_into_grief_identify"
+      },
+      "md5_6_alpha": "7xku1q",
+      "short_url": "https://oom.lt/a/7xku1q",
+      "short_label": "oom.lt/a/7xku1q",
+      "identity_source": "https://github.com/oomlout/oomp_bearing_version_5/tree/main/parts/hardware_bearing_6800_series_6810_size_50_mm_id_65_mm_od_7_mm_depth"
+    },
+    "screw12": {
+      "key": "screw12",
+      "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length",
+      "name": "M3 x 12 CSK hex",
+      "quantity": 8,
+      "md5": "2c6fb230ab08b4e2319686abe673d7e1",
+      "links": {
+        "a": "https://oom.lt/a/1qf1ul",
+        "bip": "https://oom.lt/bip/cluster_laugh_method_figure"
+      },
+      "md5_6_alpha": "1qf1ul",
+      "short_url": "https://oom.lt/a/1qf1ul",
+      "short_label": "oom.lt/a/1qf1ul",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length"
+    },
+    "nut3": {
+      "key": "nut3",
+      "id": "hardware_nut_m3",
+      "name": "M3 nut",
+      "quantity": 14,
+      "md5": "632d2f1cf592d38bafebf6dcced02499",
+      "links": {
+        "a": "https://oom.lt/a/3vb5bz",
+        "bip": "https://oom.lt/bip/glimpse_harvest_shrimp_twenty"
+      },
+      "md5_6_alpha": "3vb5bz",
+      "short_url": "https://oom.lt/a/3vb5bz",
+      "short_label": "oom.lt/a/3vb5bz",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3"
+    },
+    "screw16": {
+      "key": "screw16",
+      "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length",
+      "name": "M3 x 16 CSK hex",
+      "quantity": 2,
+      "md5": "8dc04ae0424362764ab344c4d6c2d0ef",
+      "links": {
+        "a": "https://oom.lt/a/5j422v",
+        "bip": "https://oom.lt/bip/miss_across_retreat_loyal"
+      },
+      "md5_6_alpha": "5j422v",
+      "short_url": "https://oom.lt/a/5j422v",
+      "short_label": "oom.lt/a/5j422v",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length"
+    },
+    "bolt25": {
+      "key": "bolt25",
+      "id": "hardware_set_screw_m6_25_mm_length",
+      "name": "M6 x 25 hex bolt",
+      "quantity": 2,
+      "md5": "f03c4a00282afdd14f63ea8ef6539a94",
+      "links": {
+        "a": "https://oom.lt/a/9dg7ew",
+        "bip": "https://oom.lt/bip/usual_time_length_expect"
+      },
+      "md5_6_alpha": "9dg7ew",
+      "short_url": "https://oom.lt/a/9dg7ew",
+      "short_label": "oom.lt/a/9dg7ew",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_25_mm_length"
+    },
+    "nut6": {
+      "key": "nut6",
+      "id": "hardware_nut_m6",
+      "name": "M6 nut",
+      "quantity": 10,
+      "md5": "0c5aa07f0758332d210758db9c5a2270",
+      "links": {
+        "a": "https://oom.lt/a/hcpsye",
+        "bip": "https://oom.lt/bip/arrange_steak_cabin_attitude"
+      },
+      "md5_6_alpha": "hcpsye",
+      "short_url": "https://oom.lt/a/hcpsye",
+      "short_label": "oom.lt/a/hcpsye",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6"
+    },
+    "screw20": {
+      "key": "screw20",
+      "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
+      "name": "M3 x 20 CSK hex",
+      "quantity": 4,
+      "md5": "c5188373a5b20a13a3b281d530b25c6a",
+      "links": {
+        "a": "https://oom.lt/a/7oupvw",
+        "bip": "https://oom.lt/bip/shallow_series_table_enter"
+      },
+      "md5_6_alpha": "7oupvw",
+      "short_url": "https://oom.lt/a/7oupvw",
+      "short_label": "oom.lt/a/7oupvw",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length"
+    },
+    "bolt30": {
+      "key": "bolt30",
+      "id": "hardware_set_screw_m6_30_mm_length",
+      "name": "M6 x 30 hex bolt",
+      "quantity": 6,
+      "md5": "8638cf6b5ab50f006501abaec6468032",
+      "links": {
+        "a": "https://oom.lt/a/58jbjq",
+        "bip": "https://oom.lt/bip/mail_shoe_suspect_rely"
+      },
+      "md5_6_alpha": "58jbjq",
+      "short_url": "https://oom.lt/a/58jbjq",
+      "short_label": "oom.lt/a/58jbjq",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_30_mm_length"
+    }
+  },
+  "printed_keys": [
+    "back",
+    "front",
+    "insert",
+    "dial",
+    "latch",
+    "wheel",
+    "retainer",
+    "saddle",
+    "upper_back",
+    "upper_front",
+    "upper_insert",
+    "upper_dial",
+    "upper_latch",
+    "upper_wheel",
+    "upper_retainer",
+    "upper_saddle"
+  ],
+  "steps": [
+    {
+      "key": "step_01",
+      "title": "Indexed halves",
+      "action": "Build two identical hubs. Lay the indexed halves with their bearing recesses up. Each housing has 36 dimples on its outer face.",
+      "loose_parts": {
+        "back": 1,
+        "upper_back": 1
+      }
+    },
+    {
+      "key": "step_02",
+      "title": "Bearings",
+      "action": "Seat a 6810 bearing squarely in each recess. Press against the outer ring. Check that both bearings sit level.",
+      "loose_parts": {
+        "bearing": 2
+      }
+    },
+    {
+      "key": "step_03",
+      "title": "Housing screws",
+      "action": "Add the smooth halves. Fit four M3 \u00d7 12 countersunk screws and nuts per housing, alternating head sides by diagonal. Tighten evenly and leave the 0.2 mm split open.",
+      "loose_parts": {
+        "front": 1,
+        "upper_front": 1,
+        "screw12": 8,
+        "nut3": 8
+      }
+    },
+    {
+      "key": "step_04",
+      "title": "Inserts",
+      "action": "Turn both housings over. Push each insert through the inner ring from the dimpled side until its wide shoulder seats against the bearing.",
+      "loose_parts": {
+        "insert": 1,
+        "upper_insert": 1
+      }
+    },
+    {
+      "key": "step_05",
+      "title": "Spacer nuts",
+      "action": "Fit one M3 nut into each spacer opposite the clip opening. Align the M6 holes, then place the spacers over the inserts with the guide posts facing out.",
+      "loose_parts": {
+        "retainer": 1,
+        "upper_retainer": 1,
+        "nut3": 2
+      }
+    },
+    {
+      "key": "step_06",
+      "title": "Hub covers",
+      "action": "Fit the two black covers from the smooth side. Tighten one M3 \u00d7 16 screw per hub into the spacer nut. Check both hubs spin freely.",
+      "loose_parts": {
+        "dial": 1,
+        "upper_dial": 1,
+        "screw16": 2
+      }
+    },
+    {
+      "key": "step_07",
+      "title": "Yellow clips",
+      "action": "Seat an M6 \u00d7 25 head flush in each yellow clip. Tighten a nut against the underside. Align its flats with the black socket and slide the clip over the posts.",
+      "loose_parts": {
+        "latch": 1,
+        "upper_latch": 1,
+        "bolt25": 2,
+        "nut6": 2
+      }
+    },
+    {
+      "key": "step_08",
+      "title": "Thumbwheels",
+      "action": "Fit two M3 nuts on the posts per hub. Secure from behind with two M3 \u00d7 20 screws. Seat one M6 nut in each wheel and thread the wheel onto the lock bolt. Test both releases.",
+      "loose_parts": {
+        "wheel": 1,
+        "upper_wheel": 1,
+        "nut6": 2,
+        "nut3": 4,
+        "screw20": 4
+      }
+    },
+    {
+      "key": "step_09",
+      "title": "Saddle pair",
+      "action": "Set one module wheel down. Fit the right saddle from bed 1 and left saddle from bed 2. Face the short lips forward and curved reliefs inward.",
+      "loose_parts": {
+        "saddle": 1,
+        "upper_saddle": 1
+      }
+    },
+    {
+      "key": "step_10",
+      "title": "Base bolts",
+      "action": "Bolt both saddles to the base with four M6 \u00d7 30 bolts from above. Tighten the nuts underneath before the upright covers the front bolts.",
+      "loose_parts": {
+        "bolt30": 4,
+        "nut6": 4
+      }
+    },
+    {
+      "key": "step_11",
+      "title": "Upright",
+      "action": "Lower the second module into both slots with its yellow clip facing forward. Push two M6 \u00d7 30 bolts through from the front. Seat the heads in the hex pockets.",
+      "loose_parts": {
+        "bolt30": 2
+      }
+    },
+    {
+      "key": "step_12",
+      "title": "Rear nuts",
+      "action": "Fit two M6 nuts behind the upright. Tighten evenly. Release each wheel in turn and rotate the hub through all 36 positions before attaching a load.",
+      "loose_parts": {
+        "nut6": 2
+      }
+    }
+  ],
+  "configuration_title": "6810 offset joint / 5 x 5 / 90 degrees",
+  "book": {
+    "cover_title": "6810 offset joint / 5 x 5 / 90 degrees",
+    "cover_subtitle": "OOBB / Two 6810 bearings / 30 mm offset / 10 degree indexing",
+    "logo_svg": "source_file/assembly/oomlout-logo.svg",
+    "logo_symbol_subpaths": 3,
+    "project_url": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5",
+    "project_name": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "details_title": "Build the two hubs, then join them",
+    "details": [
+      "Print all 16 pieces once. Select a picture or name in the parts list to open its files.",
+      "Use M3 x 20 screws on the two guide posts. The yellow lock must slide freely. The opposite hub screw is M3 x 16.",
+      "CSK means countersunk. Use fully threaded M6 hex bolts with 10 mm flats and 4 mm heads.",
+      "Print both plates. Bed 1 has the right saddle. Bed 2 has the left. Point the curved reliefs inward.",
+      "Keep the load flat against the spacer. Release the lock and check a full turn with the load clear of the bench.",
+      "AI-generated drawings and instructions. Check fit and travel before applying a load."
+    ],
+    "summary_title": "Printed pieces",
+    "hardware_title": "Bearings and hardware",
+    "summary_step": true,
+    "summary_view": "book_cover",
+    "signature_pages": 4,
+    "viewer_layout": "a4-landscape-four-step",
+    "viewer_start": "page-01",
+    "step_notes": true,
+    "summary_title_text": "Check both axes",
+    "summary_example": "payload",
+    "summary_notes": [
+      "Hold one wheel still while testing the other axis. Loosen the wheel just enough to lift the yellow clip. Rotate, let the bumps seat in the next pair of dimples and tighten by hand.",
+      "The upper face sits 7.7 mm past the base edge. A flat plate clears the two front bolt heads by 5.2 mm. Check that both heads sit fully in their pockets.",
+      "The released clip has only 0.1 mm of nominal space behind the plate. Remove burrs, check for rubbing and leave room under the base for the plate to swing.",
+      "Optional 3 \u00d7 11 plate, 6 mm thick. Recess two M6 \u00d7 25 heads by 2 mm. Use the two holes 15 mm either side of centre. Fit the extra nuts in the rear channel before installing the upper wheel."
+    ]
+  },
+  "physical_item_count": 64,
+  "source_hashes": {
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/3dpr.stl": "970dc0c686c6eb70834ce1048105279b19fcc38d7359432fc60329f6d5736442",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/pieces.json": "52ba017c04ac3cf2ae460d3a7ac86d628605c63c6c231909bc646f29c1ec3c86",
+    "source_file/assembly/oomlout-logo.svg": "f4e85602791944376889a7337718986695f4ee0fd99dfd3bf0ae73445ebdc3ef",
+    "working_assembly.py": "bc881ec77ddef12e7adfbd561e7bf9cf69394e139647d00408cf3e1caf15cbb9",
+    "working_book_render.py": "b68cbdc5290234468c42f39e0260586a368fda68d8a805e02e33409f9909ae5b",
+    "working_oomp_populate.py": "6304e09ea75120eda693b01361ce4c2363c8cfdc3f102363bf561575ba33d9cc",
+    "working_printed_pieces.py": "d97d87b11a77a965c2d79edd79a24ad8468775ab3c13c7c3927cbdab22dd5512",
+    "oomp_labels.py": "5a30fbd4ab9be3597fb61661082be3aac1d9c2a879194afee2331295f8b3e5f1",
+    "bip_39_wordlist.txt": "2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda",
+    "components/render_printed_pieces.py": "d64c2bc7fb9b107ce074a744ac09d1197364c4dfa4b76851b10fad3c698dfad3",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/payload.png": "a32fe1f18e753e967ec0ff2308471dea075429bade6374e861776c0efa8dddc9",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/checks.json": "5f4633fe099f0c72da24ca1b7e2d2134a194ae191617fd2d78b62f97c2a39e41",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/step_01.scad": "65d97eb27f96503e09208ef8ae487ba27b162cfd519c3d1de7607864674c2e48",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/step_02.scad": "801970165ec28b5760f38e2d1876b54d934d0c8f1b2e324228b1a63b1e5f0fbe",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/step_03.scad": "fbea69a71253abce9c0ac0f686fb76002aae05daa318be186f68dab833be645f",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/step_04.scad": "8f111ca68d846b2d8455347b44262a96efacf7de72b6de7ea53f2c14a3e2ae13",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/step_05.scad": "92cd0840e8f73f34c881deba93fc6655921b00e4f9d6073e67cfdfd980f5b7bc",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/step_06.scad": "b69f3ae97f8d4e21ec1472ba21bab1be4cebeefcd887028d823d2cd94751a690",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/step_07.scad": "869df84801ebcf1b5654b10cba53fc77198cea8a802b8b187cb1e5c7606e3aa7",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/step_08.scad": "2e4e1abb4d0f2c6eeef64bfc2f493ea96946326f814a9d468e296b59f7588d85",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/step_09.scad": "afdb26211410fd4288682533a1b132a9478cab7dec668d3595f576522f6d7871",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/step_10.scad": "d0b3098a5250c68a5e60e15e7396331751afc6ce1f44248934d64d716d540f0c",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/step_11.scad": "dac39e2a13435c47036185a425459fd8d041906a01a527172d6e97cadff6f82b",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/step_12.scad": "40a0ccc206d71ce37da68c647fd8b899079ec3764b9cdb32574c4faf57d0b1c0",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_1/3dpr.stl": "e54562e0d37a79486c9712adeb69ee8f3bf231abe0d29a777200daa789717a1f",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_2/3dpr.stl": "4d3f8771fbc693e1322a1494e1813babbe5a7fe67385ebf3100e8b50b33e4f5b",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_3/3dpr.stl": "16776f4807f1f75171aaddf2321e4e41833973ff367eae52a2171b1d036cd9ec",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_4/3dpr.stl": "202c8a2b64e6459d9b0a6dc5e5fc5fdaf669960daa16627b8667dde61c01fdcf",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_5/3dpr.stl": "69a3cfd4a1a79e2e6c057b4498bbcc2baba77b0ef6e693ec240d3892bb22ddd2",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_6/3dpr.stl": "f3c4e115bbe7cdcbc4877566aaf0814d2a9cd3f3d7f306cfc6e85b95b8468a39",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_7/3dpr.stl": "aa45e38e805737c02c4c527c2f780121b125344967bbf57360fe5ca8b6c8269a",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_8/3dpr.stl": "2c4dcf64679d897f47a815c30bed7392e9c77eb2b39867304d54f508914920b7",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_9/3dpr.stl": "e54562e0d37a79486c9712adeb69ee8f3bf231abe0d29a777200daa789717a1f",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_10/3dpr.stl": "4d3f8771fbc693e1322a1494e1813babbe5a7fe67385ebf3100e8b50b33e4f5b",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_11/3dpr.stl": "16776f4807f1f75171aaddf2321e4e41833973ff367eae52a2171b1d036cd9ec",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_12/3dpr.stl": "202c8a2b64e6459d9b0a6dc5e5fc5fdaf669960daa16627b8667dde61c01fdcf",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_13/3dpr.stl": "69a3cfd4a1a79e2e6c057b4498bbcc2baba77b0ef6e693ec240d3892bb22ddd2",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_14/3dpr.stl": "f3c4e115bbe7cdcbc4877566aaf0814d2a9cd3f3d7f306cfc6e85b95b8468a39",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_15/3dpr.stl": "aa45e38e805737c02c4c527c2f780121b125344967bbf57360fe5ca8b6c8269a",
+    "parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_16/3dpr.stl": "63e59cfcf455c9164e6911f74b470457ccb995c33d3febdac65713c7bff32f6c",
+    "components/pan_tilt_book/assembly_book_pages.py": "27b88518d3952c0c49505f22e83b645fd7ea8444160a0385e039877f92ab9369",
+    "components/pan_tilt_book/assembly_book_sheets.py": "261fbf8babb9d453cbf6583f1874bf4870b348afaa81c0cc0d86a310791f8e7d",
+    "components/pan_tilt_book/assembly_booklet.py": "a5b3b494d5df8660c1462fc9cb52397e0e1f86a990b3e1d540dca8adfcd3b07a",
+    "components/pan_tilt_book/assembly_viewer.html": "de5c1a7fbc4e926ec496077c43c2822323e771cebcf79af46662572301450f08",
+    "components/pan_tilt_book/assembly_viewer.py": "5f5e3687f890c6753291331fb1970620b569214dfe043600999a9a6424418d59",
+    "components/pan_tilt_book/layout.py": "fba1f1904874007b2435447f7d434dc416585682cf74d45b771d0fb624ec6f09",
+    "components/pan_tilt_book/style.json": "cd319c6f9b0cef58936d255caa623db9f54cd5e069ac314b11b5090884a5a02b"
+  },
+  "source_sha256": "970dc0c686c6eb70834ce1048105279b19fcc38d7359432fc60329f6d5736442",
+  "summary_inventory": {
+    "printed": [
+      {
+        "key": "back",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_1",
+        "name": "Indexed rear housing",
+        "quantity": 1,
+        "index": 1,
+        "md5_6_alpha": "32k4ef_1",
+        "short_url": "https://oom.lt/a/32k4ef_1",
+        "short_label": "oom.lt/a/32k4ef_1",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_1",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_1",
+          "md5": "https://oom.lt/md5/4eb55e_1",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_1"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_1"
+      },
+      {
+        "key": "front",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_2",
+        "name": "Smooth outer half",
+        "quantity": 1,
+        "index": 2,
+        "md5_6_alpha": "32k4ef_2",
+        "short_url": "https://oom.lt/a/32k4ef_2",
+        "short_label": "oom.lt/a/32k4ef_2",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_2",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_2",
+          "md5": "https://oom.lt/md5/4eb55e_2",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_2"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_2"
+      },
+      {
+        "key": "insert",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_3",
+        "name": "Bearing insert",
+        "quantity": 1,
+        "index": 3,
+        "md5_6_alpha": "32k4ef_3",
+        "short_url": "https://oom.lt/a/32k4ef_3",
+        "short_label": "oom.lt/a/32k4ef_3",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_3",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_3",
+          "md5": "https://oom.lt/md5/4eb55e_3",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_3"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_3"
+      },
+      {
+        "key": "dial",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_4",
+        "name": "Front cover",
+        "quantity": 1,
+        "index": 4,
+        "md5_6_alpha": "32k4ef_4",
+        "short_url": "https://oom.lt/a/32k4ef_4",
+        "short_label": "oom.lt/a/32k4ef_4",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_4",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_4",
+          "md5": "https://oom.lt/md5/4eb55e_4",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_4"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_4"
+      },
+      {
+        "key": "latch",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_5",
+        "name": "Yellow kick",
+        "quantity": 1,
+        "index": 5,
+        "md5_6_alpha": "32k4ef_5",
+        "short_url": "https://oom.lt/a/32k4ef_5",
+        "short_label": "oom.lt/a/32k4ef_5",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_5",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_5",
+          "md5": "https://oom.lt/md5/4eb55e_5",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_5"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_5"
+      },
+      {
+        "key": "wheel",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_6",
+        "name": "Black thumbwheel",
+        "quantity": 1,
+        "index": 6,
+        "md5_6_alpha": "32k4ef_6",
+        "short_url": "https://oom.lt/a/32k4ef_6",
+        "short_label": "oom.lt/a/32k4ef_6",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_6",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_6",
+          "md5": "https://oom.lt/md5/4eb55e_6",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_6"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_6"
+      },
+      {
+        "key": "retainer",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_7",
+        "name": "Black spacer",
+        "quantity": 1,
+        "index": 7,
+        "md5_6_alpha": "32k4ef_7",
+        "short_url": "https://oom.lt/a/32k4ef_7",
+        "short_label": "oom.lt/a/32k4ef_7",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_7",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_7",
+          "md5": "https://oom.lt/md5/4eb55e_7",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_7"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_7"
+      },
+      {
+        "key": "saddle",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_8",
+        "name": "Right offset saddle",
+        "quantity": 1,
+        "index": 8,
+        "md5_6_alpha": "32k4ef_8",
+        "short_url": "https://oom.lt/a/32k4ef_8",
+        "short_label": "oom.lt/a/32k4ef_8",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_8",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_8",
+          "md5": "https://oom.lt/md5/4eb55e_8",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_8"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_8"
+      },
+      {
+        "key": "upper_back",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_9",
+        "name": "Second indexed rear housing",
+        "quantity": 1,
+        "index": 9,
+        "md5_6_alpha": "32k4ef_9",
+        "short_url": "https://oom.lt/a/32k4ef_9",
+        "short_label": "oom.lt/a/32k4ef_9",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_9",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_9",
+          "md5": "https://oom.lt/md5/4eb55e_9",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_9"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_9"
+      },
+      {
+        "key": "upper_front",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_10",
+        "name": "Second smooth outer half",
+        "quantity": 1,
+        "index": 10,
+        "md5_6_alpha": "32k4ef_10",
+        "short_url": "https://oom.lt/a/32k4ef_10",
+        "short_label": "oom.lt/a/32k4ef_10",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_10",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_10",
+          "md5": "https://oom.lt/md5/4eb55e_10",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_10"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_10"
+      },
+      {
+        "key": "upper_insert",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_11",
+        "name": "Second bearing insert",
+        "quantity": 1,
+        "index": 11,
+        "md5_6_alpha": "32k4ef_11",
+        "short_url": "https://oom.lt/a/32k4ef_11",
+        "short_label": "oom.lt/a/32k4ef_11",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_11",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_11",
+          "md5": "https://oom.lt/md5/4eb55e_11",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_11"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_11"
+      },
+      {
+        "key": "upper_dial",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_12",
+        "name": "Second front cover",
+        "quantity": 1,
+        "index": 12,
+        "md5_6_alpha": "32k4ef_12",
+        "short_url": "https://oom.lt/a/32k4ef_12",
+        "short_label": "oom.lt/a/32k4ef_12",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_12",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_12",
+          "md5": "https://oom.lt/md5/4eb55e_12",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_12"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_12"
+      },
+      {
+        "key": "upper_latch",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_13",
+        "name": "Second yellow kick",
+        "quantity": 1,
+        "index": 13,
+        "md5_6_alpha": "32k4ef_13",
+        "short_url": "https://oom.lt/a/32k4ef_13",
+        "short_label": "oom.lt/a/32k4ef_13",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_13",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_13",
+          "md5": "https://oom.lt/md5/4eb55e_13",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_13"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_13"
+      },
+      {
+        "key": "upper_wheel",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_14",
+        "name": "Second black thumbwheel",
+        "quantity": 1,
+        "index": 14,
+        "md5_6_alpha": "32k4ef_14",
+        "short_url": "https://oom.lt/a/32k4ef_14",
+        "short_label": "oom.lt/a/32k4ef_14",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_14",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_14",
+          "md5": "https://oom.lt/md5/4eb55e_14",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_14"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_14"
+      },
+      {
+        "key": "upper_retainer",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_15",
+        "name": "Second black spacer",
+        "quantity": 1,
+        "index": 15,
+        "md5_6_alpha": "32k4ef_15",
+        "short_url": "https://oom.lt/a/32k4ef_15",
+        "short_label": "oom.lt/a/32k4ef_15",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_15",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_15",
+          "md5": "https://oom.lt/md5/4eb55e_15",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_15"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_15"
+      },
+      {
+        "key": "upper_saddle",
+        "id": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_16",
+        "name": "Left offset saddle",
+        "quantity": 1,
+        "index": 16,
+        "md5_6_alpha": "32k4ef_16",
+        "short_url": "https://oom.lt/a/32k4ef_16",
+        "short_label": "oom.lt/a/32k4ef_16",
+        "links": {
+          "a": "https://oom.lt/a/32k4ef_16",
+          "bip": "https://oom.lt/bip/exchange_priority_only_young_16",
+          "md5": "https://oom.lt/md5/4eb55e_16",
+          "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_16"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/tree/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/part_16"
+      }
+    ],
+    "hardware": [
+      {
+        "key": "bearing",
+        "id": "hardware_bearing_6800_series_6810_size_50_mm_id_65_mm_od_7_mm_depth",
+        "name": "6810 bearing",
+        "quantity": 2,
+        "md5": "cb4eb99a384ce4439e763e05c6830f0a",
+        "links": {
+          "a": "https://oom.lt/a/7xku1q",
+          "bip": "https://oom.lt/bip/slender_into_grief_identify"
+        },
+        "md5_6_alpha": "7xku1q",
+        "short_url": "https://oom.lt/a/7xku1q",
+        "short_label": "oom.lt/a/7xku1q",
+        "identity_source": "https://github.com/oomlout/oomp_bearing_version_5/tree/main/parts/hardware_bearing_6800_series_6810_size_50_mm_id_65_mm_od_7_mm_depth"
+      },
+      {
+        "key": "screw12",
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length",
+        "name": "M3 x 12 CSK hex",
+        "quantity": 8,
+        "md5": "2c6fb230ab08b4e2319686abe673d7e1",
+        "links": {
+          "a": "https://oom.lt/a/1qf1ul",
+          "bip": "https://oom.lt/bip/cluster_laugh_method_figure"
+        },
+        "md5_6_alpha": "1qf1ul",
+        "short_url": "https://oom.lt/a/1qf1ul",
+        "short_label": "oom.lt/a/1qf1ul",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length"
+      },
+      {
+        "key": "nut3",
+        "id": "hardware_nut_m3",
+        "name": "M3 nut",
+        "quantity": 14,
+        "md5": "632d2f1cf592d38bafebf6dcced02499",
+        "links": {
+          "a": "https://oom.lt/a/3vb5bz",
+          "bip": "https://oom.lt/bip/glimpse_harvest_shrimp_twenty"
+        },
+        "md5_6_alpha": "3vb5bz",
+        "short_url": "https://oom.lt/a/3vb5bz",
+        "short_label": "oom.lt/a/3vb5bz",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3"
+      },
+      {
+        "key": "screw16",
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length",
+        "name": "M3 x 16 CSK hex",
+        "quantity": 2,
+        "md5": "8dc04ae0424362764ab344c4d6c2d0ef",
+        "links": {
+          "a": "https://oom.lt/a/5j422v",
+          "bip": "https://oom.lt/bip/miss_across_retreat_loyal"
+        },
+        "md5_6_alpha": "5j422v",
+        "short_url": "https://oom.lt/a/5j422v",
+        "short_label": "oom.lt/a/5j422v",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_16_mm_length"
+      },
+      {
+        "key": "bolt25",
+        "id": "hardware_set_screw_m6_25_mm_length",
+        "name": "M6 x 25 hex bolt",
+        "quantity": 2,
+        "md5": "f03c4a00282afdd14f63ea8ef6539a94",
+        "links": {
+          "a": "https://oom.lt/a/9dg7ew",
+          "bip": "https://oom.lt/bip/usual_time_length_expect"
+        },
+        "md5_6_alpha": "9dg7ew",
+        "short_url": "https://oom.lt/a/9dg7ew",
+        "short_label": "oom.lt/a/9dg7ew",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_25_mm_length"
+      },
+      {
+        "key": "nut6",
+        "id": "hardware_nut_m6",
+        "name": "M6 nut",
+        "quantity": 10,
+        "md5": "0c5aa07f0758332d210758db9c5a2270",
+        "links": {
+          "a": "https://oom.lt/a/hcpsye",
+          "bip": "https://oom.lt/bip/arrange_steak_cabin_attitude"
+        },
+        "md5_6_alpha": "hcpsye",
+        "short_url": "https://oom.lt/a/hcpsye",
+        "short_label": "oom.lt/a/hcpsye",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6"
+      },
+      {
+        "key": "screw20",
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length",
+        "name": "M3 x 20 CSK hex",
+        "quantity": 4,
+        "md5": "c5188373a5b20a13a3b281d530b25c6a",
+        "links": {
+          "a": "https://oom.lt/a/7oupvw",
+          "bip": "https://oom.lt/bip/shallow_series_table_enter"
+        },
+        "md5_6_alpha": "7oupvw",
+        "short_url": "https://oom.lt/a/7oupvw",
+        "short_label": "oom.lt/a/7oupvw",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_20_mm_length"
+      },
+      {
+        "key": "bolt30",
+        "id": "hardware_set_screw_m6_30_mm_length",
+        "name": "M6 x 30 hex bolt",
+        "quantity": 6,
+        "md5": "8638cf6b5ab50f006501abaec6468032",
+        "links": {
+          "a": "https://oom.lt/a/58jbjq",
+          "bip": "https://oom.lt/bip/mail_shoe_suspect_rely"
+        },
+        "md5_6_alpha": "58jbjq",
+        "short_url": "https://oom.lt/a/58jbjq",
+        "short_label": "oom.lt/a/58jbjq",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_30_mm_length"
+      }
+    ]
+  },
+  "book_pages": [
+    {
+      "kind": "cover"
+    },
+    {
+      "kind": "details"
+    },
+    {
+      "kind": "parts"
+    },
+    {
+      "kind": "instructions",
+      "group": 0
+    },
+    {
+      "kind": "instructions",
+      "group": 1
+    },
+    {
+      "kind": "instructions",
+      "group": 2
+    },
+    {
+      "kind": "summary",
+      "number": 13
+    },
+    {
+      "kind": "back"
+    }
+  ],
+  "printed_piece_count": 16
+}

@@ -10,7 +10,7 @@
 
 | Code | Short link |
 | --- | --- |
-| Alpha | [oom.lt/a/xyge_4](https://oom.lt/a/xyge_4) |
-| BIP39 | [oom.lt/bip/blouse_grace_obtain_4](https://oom.lt/bip/blouse_grace_obtain_4) |
+| Alpha (6 characters) | [oom.lt/a/xygewp_4](https://oom.lt/a/xygewp_4) |
+| BIP39 (4 words) | [oom.lt/bip/blouse_grace_obtain_exit_4](https://oom.lt/bip/blouse_grace_obtain_exit_4) |
 | MD5 | [oom.lt/md5/182cae_4](https://oom.lt/md5/182cae_4) |
 | OOMP | [oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth_4](https://oom.lt/oomp/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth_4) |

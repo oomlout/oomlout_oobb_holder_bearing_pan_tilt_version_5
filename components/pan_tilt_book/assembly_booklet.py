@@ -120,7 +120,8 @@ def publish(**kwargs):
         return used
 
     def picture(name, x, y, width, height):
-        image = Image.open(output/"render/raw"/(name+".png"))
+        path = output.parent if name == book.get("summary_example") else output/"render/raw"
+        image = Image.open(path/(name+".png"))
         scale = min(width/image.width, height/image.height)
         w, h = image.width*scale, image.height*scale
         left, bottom = x+(width-w)/2, y+(height-h)/2
@@ -197,6 +198,21 @@ def publish(**kwargs):
             text(book["project_name"], 19*mm, 26*mm, page_w-38*mm, 7*mm, 8, mono)
             text(book["project_url"], 19*mm, 19*mm, page_w-38*mm, 6*mm, 7, mono)
             pdf.linkURL(book["project_url"], (19*mm, 14*mm, page_w-19*mm, 20*mm), thickness=0)
+        elif kind == "details" and book.get("step_notes"):
+            text(book["details_title"], 14*mm, page_h-12*mm, 266*mm, 12*mm, 22, medium)
+            text("Print both beds once. Use a hex driver for M3 countersunk screws and a 10 mm spanner for the M6 nuts. "
+                 "Use fully threaded M6 bolts with 10 mm flats and 4 mm heads.",
+                 14*mm, page_h-26*mm, 268*mm, 10*mm, 10)
+            for i, step in enumerate(data["steps"]):
+                left=(14+139*(i//6))*mm
+                top=page_h-(43+25*(i%6))*mm
+                pdf.setLineWidth(.6)
+                pdf.line(left,top,left+129*mm,top)
+                text(f"{i+1:02d}",left,top-2*mm,11*mm,9*mm,14,mono_bold)
+                text(step["title"],left+12*mm,top-2*mm,116*mm,7*mm,12,medium)
+                text(step["action"],left+12*mm,top-8*mm,116*mm,16*mm,9.4)
+            text("Parts and quantities are on page 3. Follow the matching pictures on pages 4 to 6. Test both releases on page 7.",
+                 14*mm,16*mm,267*mm,8*mm,9,medium)
         elif kind == "details":
             text(book["details_title"], 23*mm, page_h-25*mm, 180*mm, 15*mm, 22, medium)
             top = page_h-48*mm
@@ -210,6 +226,20 @@ def publish(**kwargs):
                 index = page["group"]*per_page+slot
                 if index < len(data["steps"]):
                     panel(index, slot)
+        elif kind == "summary" and book.get("summary_example"):
+            text(book["summary_title_text"],14*mm,page_h-10*mm,245*mm,12*mm,22,medium)
+            for i,view in enumerate((book["summary_view"],book["summary_example"])):
+                left=(14+139*i)*mm
+                picture(view,left,93*mm,129*mm,92*mm)
+                text(("Independent locks","Full turn with an optional plate")[i],left,89*mm,129*mm,9*mm,14,medium)
+                pdf.setLineWidth(.8)
+                pdf.line(left,80*mm,left+129*mm,80*mm)
+                top=76*mm
+                for note in book["summary_notes"][2*i:2*i+2]:
+                    top-=text(note,left,top,129*mm,27*mm,11)+4*mm
+                if top<19*mm:
+                    raise ValueError("Check page exceeds available space")
+            text("Clearances are from CAD. Check the printed assembly before applying a load.",14*mm,15*mm,260*mm,8*mm,9,medium)
         elif kind == "summary":
             border(margin, margin, page_w-2*margin, page_h-2*margin)
             pdf.setFont(mono, 27)
@@ -277,7 +307,10 @@ def review_outputs(**kwargs):
             name = f"step_{spec['number']:02d}.png"
             pil.save(cards_dir/name)
             valid_cards.add(name)
-            assert content.strip() == str(spec["number"])
+            if data["book"].get("summary_example"):
+                assert data["book"]["summary_title_text"] in content
+            else:
+                assert content.strip() == str(spec["number"])
         thumbnails.append(ImageOps.contain(pil, (600, 425)))
     normalised = "".join(all_instruction_text.split())
     for part in data["parts"].values():

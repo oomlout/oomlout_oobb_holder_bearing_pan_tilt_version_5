@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm
+index: 1
+role: back
+name: Indexed rear housing
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/32k4ef_1
+  bip: https://oom.lt/bip/exchange_priority_only_young_1
+  md5: https://oom.lt/md5/4eb55e_1
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_1

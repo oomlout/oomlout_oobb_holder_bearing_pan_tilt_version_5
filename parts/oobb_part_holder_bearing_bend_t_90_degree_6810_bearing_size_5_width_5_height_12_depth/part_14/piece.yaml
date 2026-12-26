@@ -1,0 +1,11 @@
+parent: oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth
+index: 14
+role: upper_wheel
+name: Second black thumbwheel
+folder: part_14
+plate: 2
+links:
+  a: https://oom.lt/a/4xh4sw_14
+  bip: https://oom.lt/bip/layer_side_defy_success_14
+  md5: https://oom.lt/md5/7e58fc_14
+  oomp: https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_14

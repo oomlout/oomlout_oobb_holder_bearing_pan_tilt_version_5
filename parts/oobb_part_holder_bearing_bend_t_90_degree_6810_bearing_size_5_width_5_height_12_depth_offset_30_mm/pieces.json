@@ -1,0 +1,226 @@
+[
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 1,
+    "role": "back",
+    "name": "Indexed rear housing",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_1",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_1",
+      "md5": "https://oom.lt/md5/4eb55e_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_1"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 2,
+    "role": "front",
+    "name": "Smooth outer half",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_2",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_2",
+      "md5": "https://oom.lt/md5/4eb55e_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_2"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 3,
+    "role": "insert",
+    "name": "Bearing insert",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_3",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_3",
+      "md5": "https://oom.lt/md5/4eb55e_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_3"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 4,
+    "role": "dial",
+    "name": "Front cover",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_4",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_4",
+      "md5": "https://oom.lt/md5/4eb55e_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_4"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 5,
+    "role": "latch",
+    "name": "Yellow kick",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_5",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_5",
+      "md5": "https://oom.lt/md5/4eb55e_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_5"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 6,
+    "role": "wheel",
+    "name": "Black thumbwheel",
+    "folder": "part_6",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_6",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_6",
+      "md5": "https://oom.lt/md5/4eb55e_6",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_6"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 7,
+    "role": "retainer",
+    "name": "Black spacer",
+    "folder": "part_7",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_7",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_7",
+      "md5": "https://oom.lt/md5/4eb55e_7",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_7"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 8,
+    "role": "saddle",
+    "name": "Right offset saddle",
+    "folder": "part_8",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_8",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_8",
+      "md5": "https://oom.lt/md5/4eb55e_8",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_8"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 9,
+    "role": "upper_back",
+    "name": "Second indexed rear housing",
+    "folder": "part_9",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_9",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_9",
+      "md5": "https://oom.lt/md5/4eb55e_9",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_9"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 10,
+    "role": "upper_front",
+    "name": "Second smooth outer half",
+    "folder": "part_10",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_10",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_10",
+      "md5": "https://oom.lt/md5/4eb55e_10",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_10"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 11,
+    "role": "upper_insert",
+    "name": "Second bearing insert",
+    "folder": "part_11",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_11",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_11",
+      "md5": "https://oom.lt/md5/4eb55e_11",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_11"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 12,
+    "role": "upper_dial",
+    "name": "Second front cover",
+    "folder": "part_12",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_12",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_12",
+      "md5": "https://oom.lt/md5/4eb55e_12",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_12"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 13,
+    "role": "upper_latch",
+    "name": "Second yellow kick",
+    "folder": "part_13",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_13",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_13",
+      "md5": "https://oom.lt/md5/4eb55e_13",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_13"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 14,
+    "role": "upper_wheel",
+    "name": "Second black thumbwheel",
+    "folder": "part_14",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_14",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_14",
+      "md5": "https://oom.lt/md5/4eb55e_14",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_14"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 15,
+    "role": "upper_retainer",
+    "name": "Second black spacer",
+    "folder": "part_15",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_15",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_15",
+      "md5": "https://oom.lt/md5/4eb55e_15",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_15"
+    }
+  },
+  {
+    "parent": "oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm",
+    "index": 16,
+    "role": "upper_saddle",
+    "name": "Left offset saddle",
+    "folder": "part_16",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/32k4ef_16",
+      "bip": "https://oom.lt/bip/exchange_priority_only_young_16",
+      "md5": "https://oom.lt/md5/4eb55e_16",
+      "oomp": "https://oom.lt/oomp/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm_16"
+    }
+  }
+]

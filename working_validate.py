@@ -1,13 +1,16 @@
 """Fit checks on the actual triangulated print parts, in station coordinates."""
 from hashlib import sha256
 import json
+import re
+import tempfile
+from pathlib import Path
 from itertools import combinations
 
 import numpy as np
 import trimesh
-from manifold3d import Manifold, Mesh
+from manifold3d import Manifold, Mesh, CrossSection
 
-from working_mechanism import base_grid, records
+from working_mechanism import base_grid, records, library, write, export_stl
 
 
 def solid(mesh):
@@ -42,7 +45,16 @@ def history(folder):
     return len(index)
 
 
+def hub_fasteners(assembly):
+    lengths = [float(n) for n in re.findall(r"\bcountersunk\(([\d.]+)\)", assembly)]
+    if not lengths or max(lengths)>25:
+        raise ValueError("M3 countersunk screws must be 25 mm or shorter")
+    if set(lengths) != {12,16,20}:
+        raise ValueError("Check the housing, spacer and guide screw sizes")
+
+
 def verify(folder, data):
+    hub_fasteners((folder/"assembly.scad").read_text(encoding="utf8"))
     tilt = data["oobb_type"] == "tilt"
     single = data.get("single",False)
     pitch = data["pitch"]
@@ -79,10 +91,21 @@ def verify(folder, data):
                  wheel=meshes["wheel"].rotate((180,0,0)).translate((0,station,face+thickness)),
                  retainer=meshes["retainer"].rotate((180,0,0)),
                  bearing=rod(0,0,2.5,9.5,32.5,160)-rod(0,0,2,10,25,160))
-    latch=meshes["latch"].translate((0,22.75,kick_back))
+    latch=meshes["latch"].translate((0,16.5,kick_back))
     latch=diagonal(latch)
     parts["latch"]=latch
     parts["wheel"]=diagonal(parts["wheel"])
+    # Compact 5 x 6 prints have the long axis along Y. Check the frame in
+    # the same local coordinates as the other housing outlines.
+    if data["plate_width"]==6:
+        for key in ("front","back"):
+            parts[key]=parts[key].rotate((0,0,-90))
+    def check_split(first, second):
+        gap=second.bounding_box()[2]-first.bounding_box()[5]
+        if not np.isclose(gap,data["squeeze"],atol=.001):
+            raise ValueError(f"Bearing split measures {gap} mm")
+    check_split(parts["back"],parts["front"])
+    check_split(parts["insert"],parts["dial"])
     for a,b in combinations(parts,2):
         clear(a+" / "+b,parts[a],parts[b])
 
@@ -136,7 +159,7 @@ def verify(folder, data):
         for x,side in ((low+4,-1),(high-4,1)):
             for y in (-22.5,22.5):
                 front=side*y>0
-                nut=hexagon(x,y,.6 if front else 9,2.4,5.5,30 if front else 0)
+                nut=hexagon(x,y,.6 if front else 9,2.4,5.5,30 if front and abs(x)>40 else 0)
                 sink=Manifold.cylinder(1.5,1.5,3,circular_segments=40)
                 sink=sink.rotate((0,0 if front else 180,0)).translate((x,y,10.5 if front else 1.5))
                 clear("diagonal frame fastener",body,nut+sink+rod(x,y,0,12,1.5))
@@ -175,12 +198,12 @@ def verify(folder, data):
     periphery=0
     for i in range(int(np.ceil(low/pitch)),int(np.floor(high/pitch))+1):
         for j in range(-2,3):
-            x,y=i*pitch,j*pitch
+            x,y=(-data["rail_row"] if data.get("rail_row") and i==-3 else i*pitch),j*pitch
             if np.hypot(x,y)<39: continue
             wall=rod(x,y,3.3,4,4.2)-rod(x,y,3.2,4.1,3.4)
             if (wall-parts["back"]).volume()<.001 and (frame^rod(x,y,0,12,3.05)).volume()<.001:
                 periphery+=1
-    if not tilt:
+    if not tilt and data["plate_width"]>=7:
         # All full-pitch exterior bores take M6. The rows 2.5 pitches off
         # centre must accept an M3 and still have material at 2 mm radius.
         frame=parts["back"]+parts["front"]
@@ -189,9 +212,11 @@ def verify(folder, data):
                 y=row*pitch
                 clear("pan half-pitch M3",frame,rod(x,y,0,12,1.7))
                 sleeve=rod(x,y,.01,11.99,2.15)-rod(x,y,0,12,1.9)
+                if data["squeeze"]:
+                    sleeve-=rod(x,y,6-data["squeeze"],6,2.2)
                 if (sleeve-frame).volume()>.001:
                     raise ValueError(f"Oversized pan half-pitch bore at {x}, {y}")
-    if periphery!=(24 if extended else 14):
+    if periphery!={5:4,6:9,7:14,9:24}[data["plate_width"]]:
         raise ValueError("Missing exterior M6 holes")
     head=data["head_height"]
     under=kick_back+head
@@ -220,7 +245,7 @@ def verify(folder, data):
             if (web-body).volume()>.00001:
                 raise ValueError("Missing bridge on "+name)
 
-    check_bridge("latch",meshes["latch"],0,station-22.75,head,3.25)
+    check_bridge("latch",meshes["latch"],0,station-16.5,head,3.25)
     check_bridge("wheel",meshes["wheel"],0,0,data["nut_seat"],3.25)
     projection=parts["wheel"].bounding_box()[5]-12
     if not 6<projection<=10 or not np.isclose(latch.bounding_box()[2],kick_back):
@@ -237,21 +262,48 @@ def verify(folder, data):
     if top_clearance<.09 or travel<data["ball_h"] or not np.isclose(parts["retainer"].bounding_box()[2],mount):
         raise ValueError("Insufficient setback from the black mounting plane")
     flat=rod(0,0,mount-3,mount,50)
-    clear("full plate with released lock",flat,latch.translate((0,0,-travel)))
+    # The entire yellow quadrant must release as a rigid part.
+    with tempfile.TemporaryDirectory() as work:
+        path=write(Path(work),"released",library(data)+"translate([0,-16.5,-kick_back+travel]) latch(travel);")
+        released=diagonal(solid(trimesh.load_mesh(export_stl(path))).translate((0,16.5,kick_back-travel)))
+    clear("full plate with released lock",flat,released)
+    for key in ("back","retainer","insert"):
+        clear("released lock / "+key,released,parts[key])
     clear("spacer face",flat,rotor)
     wall=diagonal(rod(0,station,5,12,5.9)-rod(0,station,4.9,12.1,3.4))
+    # The clamping split interrupts the hub below the continuous wheel face.
+    if data["squeeze"]:
+        wall-=rod(0,0,seat-data["squeeze"],seat,30)
     if (wall-rotor).volume()>.001:
         raise ValueError("Missing wheel thrust surface")
     for x,y in ((10.4,10.4),(-10.4,-10.4),(10.4,-10.4)):
-        nut_low=.75-data["retainer_depth"]
-        clear("M3 hex insertion",parts["retainer"],hexagon(x,y,mount-1,nut_low+3.4-mount,5.5))
-        check_bridge("M3 spacer",parts["retainer"],x,y,nut_low+2.4,1.8)
-        turned=hexagon(x,y,nut_low,2.4,5.5,0)
-        if (turned ^ parts["retainer"]).volume()<.01:
-            raise ValueError("Retainer pocket does not prevent M3 nut rotation")
-        screw = rod(x,y,-4.35,11.65,1.5)
+        on_post = x*y>0
+        owner = latch if on_post else parts["retainer"]
+        nut_low=kick_back+.2 if on_post else .75-data["retainer_depth"]
+        phase=30+angle if on_post else 30
+        length=20 if on_post else 16
+        tip=11.65-length
+        if not mount<tip<=nut_low:
+            raise ValueError("Hub screw must clear both faces and engage the full M3 nut")
+        clear("M3 hex insertion",owner,hexagon(x,y,mount-1,nut_low+3.4-mount,5.5,phase))
+        if on_post:
+            nut=hexagon(x,y,nut_low,2.4,5.5,phase)
+            for body in (flat,parts["retainer"],released):
+                clear("fixed M3 guide nut",body,nut)
+            post_face=nut_low+2.4
+            post=rod(x,y,post_face,-.02,2.7)-rod(x,y,post_face-.01,0,1.85)
+            if (post-parts["retainer"]).volume()>.001:
+                raise ValueError("Missing M3 post under nut")
+        else:
+            check_bridge("M3 spacer",parts["retainer"],x,y,nut_low+2.4,1.8)
+        turned=hexagon(x,y,nut_low,2.4,5.5,phase-30)
+        if (turned ^ owner).volume()<.01:
+            raise ValueError("M3 nut can turn in its seat")
+        cone=Manifold.cylinder(1.5,1.5,3,circular_segments=64).translate((x,y,10.15))
+        screw=rod(x,y,tip,11.65,1.5)+cone
         for name in ("retainer","insert","dial","latch","wheel"):
             clear("hub screw "+name,parts[name],screw)
+        clear("sliding guide around screw",released,screw)
     # The underside is a continuous 3 mm web, without a printed key.
     key_start = under + data["clip_web"]
     guide_start = key_start + data["floor_gap"]
@@ -261,9 +313,34 @@ def verify(folder, data):
     if (web-latch).volume()>.001 or not np.isclose(key_start,-data["pocket_floor"]):
         raise ValueError("Interrupted yellow web below bolt head")
     clear("no printed key",latch,diagonal(rod(0,station,key_start,depth,8)))
-    # The spacer pocket follows the same silhouette as the entire shoe.
-    outline = latch.slice(kick_back+1).hull().offset(.7).extrude(guide_start-mount).translate((0,0,mount))
+    # Measure the full-depth wings on the exported part. Keep the concave
+    # outline intact when testing pocket clearance around the mounting holes.
+    if (released-latch.translate((0,0,-travel))).volume()>.01:
+        raise ValueError("The lock must lift as a single rigid body")
+    section=latch.slice(kick_back+4.5)
+    quadrant=CrossSection.circle(data["hub_radius"],256) ^ CrossSection.square([32,32]).rotate(90)
+    coverage=(section ^ quadrant).area()/quadrant.area()
+    if coverage<.60:
+        raise ValueError("Too little of the mounting quadrant is supported by the lock")
+    outline=section.offset(min(data["shoe_clearance"],data["post_clearance"])-.03).extrude(guide_start-mount).translate((0,0,mount))
     clear("full clip recess",outline,parts["retainer"])
+    for side in (-1,1):
+        wing=diagonal(rod(side*19.5,10,kick_back,key_start,3))
+        if (wing-latch).volume()>.001:
+            raise ValueError("Lock wing is not full depth around the M6 hole")
+    for x,y in cross+accessory:
+        if x==y and abs(x)==pitch:
+            # Only the two outer M3 holes pass through the moving wings.
+            clear("M3 corner through lock",latch,rod(x,y,mount,0,1.98))
+            land=rod(x,y,kick_back,key_start,3.3)-rod(x,y,mount,0,2.04)
+            if (land-latch).volume()>.001:
+                raise ValueError("Missing yellow rim at M3 corner")
+            continue
+        bore_r=3.25 if (x,y) in cross else 1.8
+        rim=data["hole_land"]-.03 if (x,y) in cross else 1.4
+        land=rod(x,y,mount,0,bore_r+rim)-rod(x,y,mount-.1,.1,bore_r+.02)
+        if (land-parts["retainer"]).volume()>.001:
+            raise ValueError(f"Missing OOBB mounting land at {x}, {y}")
     skirt=diagonal(rod(0,station,guide_start,0,7.6)-rod(0,station,guide_start-.1,.1,6.2))
     if (skirt-parts["retainer"]).volume()>.001:
         raise ValueError("Missing shoulder around the nut guide")
@@ -326,7 +403,7 @@ def verify(folder, data):
         between = latch.rotate((0,0,(i+.5)*step))
         if (between ^ fixed).volume()<.25:
             raise ValueError(f"Missed land at {i}")
-        clear("unlocked",between.translate((0,0,-travel)),fixed)
+        clear("unlocked",released.rotate((0,0,(i+.5)*step)),fixed)
     radius=max(np.linalg.norm(latch.to_mesh().vert_properties[:,:2],axis=1))
     if tilt:
         if single:
@@ -379,7 +456,9 @@ def verify(folder, data):
             clear("standard bearing OD",frame,parts["bearing"])
             # The catalogue hub has 50 facets. Test the true circular bore,
             # since a 160-sided inscribed bore clips some of its vertices.
-            for z in (2.51,5.99,6.01,9.49):
+            check_split(plain["plain_inner"],plain["plain_outer"])
+            check_split(plain["plain_back"],plain["plain_front"])
+            for z in (2.51,5.99-data["squeeze"],6.01,9.49):
                 radius_at_seat = max(np.linalg.norm(poly,axis=1).max()
                                      for poly in hub.slice(z).to_polygons())
                 if not np.isclose(radius_at_seat,25,atol=.0001):
@@ -419,6 +498,9 @@ def verify(folder, data):
             strip=Manifold.cube((12,75,12)).translate((axis-6,-37.5,0))
             clear("flush base end",meshes["base"],strip)
             edge=Manifold.cube((12,16,3)).translate((axis-6,-8,0))
+            if data["squeeze"]:
+                split_low=axis-data["squeeze"] if s>0 else axis
+                edge-=Manifold.cube((data["squeeze"],16,3)).translate((split_low,-8,0))
             if (edge-to_base(upright_frame)).volume()>.001:
                 raise ValueError("Notch remains in the upright")
             for lateral in (-30,-15,0,15,30):
@@ -482,8 +564,11 @@ def verify(folder, data):
                   smooth_bearing_pocket_diameter_mm=65.4,
                   bearing_pocket_diameter_mm=round(65+2*data["outer_play"],3),
                   insert_diameter_mm=round(50-2*data["fit"],3),
-                  bearing_axial_mm=round(7+data["axial_play"],3),
-                  spacer_m3_hex_seats=3,spacer_m3_bridge_steps_mm=[.2,.2],drive_bolt_mm=data["drive_length"], drive_nut="M6", nut_in_wheel=True, overhang=True,
+                  bearing_axial_mm=round(7+data["axial_play"],3),split_gap_mm=data["squeeze"],
+                  guide_posts=2,guide_screw_mm=20,guide_screw_tip_clearance_mm=round(11.65-20-mount,3),
+                  lock_quadrant_fraction=round(coverage,3),m6_land_mm=data["hole_land"],post_clearance_mm=data["post_clearance"],
+                  guide_flat_clearance_mm=round((5.91425+data["guide_clearance"])*np.cos(np.pi/6)-5,3),
+                  spacer_screw_mm=16,spacer_m3_hex_seats=1,spacer_m3_bridge_steps_mm=[.2,.2],drive_bolt_mm=data["drive_length"], drive_nut="M6", nut_in_wheel=True, overhang=True,
                   locked_clamp_height_mm=round(-kick_back,2), released_engagement_mm=round(engagement,2),
                   wheel_mm=thickness, grip_diameter_mm=2*grip, grip_past_bearing_mm=round(reach-32.5,2),
                   mounting_face_mm=round(-mount,2), released_clamp_setback_mm=round(top_clearance,2), rear_projection_mm=round(travel-kick_back,3), drive_nuts=2,
@@ -505,6 +590,90 @@ def verify(folder, data):
                   mount_screw_mm=data["mount_length"],mount_thread_mm=round(tip_z-floor_z,2),
                   exterior_m6=periphery, hub_m6=len(cross), hub_m3=len(accessory), midpoint_m3=len(midpoints), drive_angle=angle,
                   archive_revisions=history(folder) if data.get("document_oobb_development") else 0)
+    if data.get("bend"):
+        # Check the stationary connection against conservative full-turn solids
+        # on both axes. Neither angle depends on the other.
+        rise=data["bend_rise"]
+        offset=data.get("bend_offset",0)
+        for role in ("back","front","retainer","dial","insert","wheel","latch"):
+            a,b=meshes[role],meshes["upper_"+role]
+            if (a-b).volume()+(b-a).volume()>.001:
+                raise ValueError("Unequal bearing parts "+role)
+        saddle=meshes["saddle"].translate((15,0,-37.5)).rotate((0,-90,0))
+        # Mount both printed meshes using rotations only. The centred profile
+        # can turn end for end. Offset profiles require a handed print pair.
+        left=meshes["upper_saddle"].translate((15,0,-37.5)).rotate((0,-90,0)).rotate((0,0,180))
+        reflected=saddle.mirror((1,0,0))
+        if (reflected-left).volume()+(left-reflected).volume()>.001:
+            raise ValueError("Saddles cannot be assembled with both short lips forward")
+        saddles=saddle+left
+        def vertical(body):
+            return body.rotate((-90,0,0)).translate((0,-6-offset,rise))
+        bottom=frame.rotate((180,0,0))
+        upright=vertical(frame)
+        clear("T horizontal leg",bottom,saddles)
+        clear("T vertical leg",upright,saddles)
+        clear("T bearings",bottom,upright)
+        moving=rod(0,0,mount,0,float(radius)+.01,256)+rod(0,0,12,12+thickness,float(reach)+.01,256)
+        lower=moving.rotate((180,0,0))
+        upper=vertical(moving)
+        clear("independent full turns",upper,lower)
+        clear("T lower sweep",lower,saddles+upright)
+        clear("T upper sweep",upper,saddles+bottom)
+        fixed_joint=bottom+saddles+upright
+        for x in (-30,30):
+            for y in (-30,30):
+                bolt=rod(x,y,-17,13,3)+rod(x,y,13,17,5.8)+rod(x,y,-17,-12,5.8)
+                clear("T vertical M6",bolt,bottom+saddles+lower+upper)
+                fixed_joint+=bolt
+            if offset:
+                # Each keyed head presents a flat to the rotating upper clip.
+                phase=30+45*np.sign(x)
+                bolt=rod(x,30,0,30,3)+hexagon(x,30,-4,4,10,phase)+rod(x,30,25,30,5.8)
+                clear("M6 head insertion",vertical(hexagon(x,30,-9,9,10,phase)),saddles)
+                if (vertical(hexagon(x,30,-4,4,10,phase+30)) ^ saddles).volume()<.1:
+                    raise ValueError("Unkeyed offset bolt head")
+            else:
+                bolt=rod(x,30,-11.5,28.5,3)+rod(x,30,-15.5,-11.5,5.8)+rod(x,30,23.5,28.5,5.8)
+            clear("T horizontal M6",vertical(bolt),upright+saddles+lower+upper)
+            fixed_joint+=vertical(bolt)
+        if offset:
+            # A plane separates any flat attachment from the entire joint at
+            # every angle. Also sweep a solid enclosing the example plate.
+            plane=-offset-6+mount
+            clearance=min(obj.bounding_box()[1] for obj in (fixed_joint,lower))-plane
+            if clearance<2:
+                raise ValueError("Attachment does not clear the lower joint")
+            sweep=rod(0,0,mount-6,mount,86,256)
+            clear("3 x 11 plate full turn",vertical(sweep),fixed_joint+lower)
+            clear("plate against both lock states",sweep,rotor+latch+released)
+            for x in (-pitch,pitch):
+                tip=mount-4+25
+                if not floor_z+5<=tip<=12:
+                    raise ValueError("Payload bolt engagement")
+                fixing=rod(x,0,mount-4,tip,3)+hexagon(x,0,floor_z,5,10,0)
+                clear("attachment with wheel installed",fixing,rotor+parts["wheel"]+latch+released)
+            checks.update(handed_saddles=True,upper_offset_mm=offset,payload_sweep_degrees=360,
+                          payload_to_joint_mm=round(clearance,3),
+                          payload_to_base_edge_mm=round(-plane-37.5,3),
+                          released_lock_to_payload_mm=round(kick_back-travel-mount,3))
+        checks.update(locks=2,axis_angle_degrees=90,upper_axis_height_mm=rise,
+                      independent_positions=count**2,saddles=2,standard_pan_sets=2)
+    if data.get("rail_row"):
+        row=data["rail_row"]
+        # The farthest mesh vertex bounds every intermediate angle, including
+        # rotation between index stops. Use a solid rail, ignoring slot relief.
+        clearance=row-10-max(radius,reach)
+        if clearance<1:
+            raise ValueError("2020 extrusion intrudes on the rotating lock")
+        rail=Manifold.cube((20,140,20)).translate((-row-10,-70,-20))
+        for moving in (latch,released):
+            clear("rail at closest approach",moving.rotate((0,0,45)),rail)
+        for j in range(-4,5):
+            if abs(j)==3: continue  # housing fastener
+            clear("2020 row",frame,rod(-row,j*pitch/2,-1,13,1.7 if j%2 else 3.2))
+        checks.update(rail_row_mm=row,rail_sweep_clearance_mm=round(float(clearance),3),
+                      rail_sweep_degrees=360)
     if tilt:
         checks.update(through_nut_slots=2 if single else 4,flat_joint=True,base_m3=sum(k==3 for _,_,k in grid),base_m6=sum(k==6 for _,_,k in grid),
                       anchor_spacing_mm=2*data["foot"],base_pieces=2 if single else 1, uprights=1 if single else 2, axis_height_mm=data["axis_z"], exposed_thread_mm=round(tip,2), anchor_entry="side", anchor_height_mm=data["anchor_z"],
@@ -523,6 +692,12 @@ def verify(folder, data):
 def main(**kwargs):
     pan = next(records(filter="bearing_pan_"))[0]
     for folder,data in records(**kwargs):
+        if data.get("bend"):
+            standard=next(f for f,d in records() if d["oobb_type"]=="pan" and d["plate_width"]==5)
+            for role in ("front","back","retainer","insert","dial","wheel","latch"):
+                name=f"3dpr_{role}.stl"
+                if (standard/name).read_bytes()!=(folder/name).read_bytes():
+                    raise ValueError(f"Not the standard 5 × 5 {role}")
         if data["oobb_type"]=="tilt":
             for role in ("back","front","insert","dial","retainer","latch","wheel"):
                 if data["plate_width"]>7 and role in ("back","front"):

@@ -10,7 +10,7 @@
 
 | Code | Short link |
 | --- | --- |
-| Alpha | [oom.lt/a/9wk9h_2](https://oom.lt/a/9wk9h_2) |
-| BIP39 | [oom.lt/bip/worry_royal_juice_2](https://oom.lt/bip/worry_royal_juice_2) |
+| Alpha (6 characters) | [oom.lt/a/9wk9hn_2](https://oom.lt/a/9wk9hn_2) |
+| BIP39 (4 words) | [oom.lt/bip/worry_royal_juice_giggle_2](https://oom.lt/bip/worry_royal_juice_giggle_2) |
 | MD5 | [oom.lt/md5/fdd795_2](https://oom.lt/md5/fdd795_2) |
 | OOMP | [oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_2](https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth_2) |

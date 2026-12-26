@@ -10,7 +10,7 @@
 
 | Code | Short link |
 | --- | --- |
-| Alpha | [oom.lt/a/3nz38_2](https://oom.lt/a/3nz38_2) |
-| BIP39 | [oom.lt/bip/fuel_permit_bench_2](https://oom.lt/bip/fuel_permit_bench_2) |
+| Alpha (6 characters) | [oom.lt/a/3nz38r_2](https://oom.lt/a/3nz38r_2) |
+| BIP39 (4 words) | [oom.lt/bip/fuel_permit_bench_lunar_2](https://oom.lt/bip/fuel_permit_bench_lunar_2) |
 | MD5 | [oom.lt/md5/5df464_2](https://oom.lt/md5/5df464_2) |
 | OOMP | [oom.lt/oomp/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth_2](https://oom.lt/oomp/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_105_depth_2) |

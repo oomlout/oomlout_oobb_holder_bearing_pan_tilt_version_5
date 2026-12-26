@@ -10,17 +10,33 @@ The 164 mm case takes a 0.5 mm shim at each attachment point, giving 2 mm betwee
 
 ## Choose a size
 
-The longer pan adds one 15 mm row at each end. The taller tilt adds both rows at the bottom, raising the bearing axis by 30 mm. Each extended plate adds 10 M6 positions on the 15 mm grid and 26 M3 positions including the frame screws.
+The [5 × 5 pan](parts/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_5_height_12_depth/) has four corner mounting holes. The [5 × 6 pan](parts/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth/) keeps those holes and adds one row at one end. Both use the same hub as the larger pans.
+
+| [5 × 5 pan](parts/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_5_height_12_depth/) | [5 × 6 pan](parts/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth/) |
+| --- | --- |
+| [![Corner mounting holes](parts/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_5_height_12_depth/assembled.png)](parts/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_5_height_12_depth/) | [![Single extra row](parts/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth/assembled.png)](parts/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth/) |
+
+The 9 × 5 pan adds one 15 mm row at each end of the 7 × 5. The taller tilt adds both rows at the bottom, raising the bearing axis by 30 mm. Each extended plate adds 10 M6 positions on the 15 mm grid and 26 M3 positions including the frame screws.
 
 Twin width measures the gap between rotating mounting faces. The 15 mm follower hub sits 1.5 mm proud of its 12 mm housing on each face. The inward lip and 9.2 mm locking spacer add 10.7 mm to the base length, giving 85.7 mm for 5 units, 115.7 mm for 7 units and 175.7 mm for 11 units. All three bases work at either height.
 
-The twin tilt locks on the right. On the left, the 105 mm version uses the frame from the 12 mm OOBB 6810 holder. The 135 mm version uses the extended frame on both sides. Both use the same 15 mm free hub. When upgrading from the flush 12 mm hub, change the base and the two free hub halves together. The previous 81 mm base is archived in the [compact tilt history](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth/history/DEVELOPMENT.md).
+The twin tilt locks on the right. On the left, the 105 mm version uses the outline of the 12 mm OOBB 6810 holder. The 135 mm version uses the extended frame on both sides. Both use the same 15 mm free hub. When upgrading from the flush 12 mm hub, change the base and the two free hub halves together. The previous 81 mm base is archived in the [compact tilt history](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_105_depth/history/DEVELOPMENT.md).
 
 | [5-unit tilt](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth/stacked.scad) | [7-unit tilt](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth/stacked.scad) | [11-unit tilt](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/stacked.scad) | [Single upright](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth/stacked.scad) |
 | --- | --- | --- | --- |
 | [![Compact tilt](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth/stacked.png)](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth/stacked.scad) | [![7-unit tilt](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth/stacked.png)](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_135_depth/stacked.scad) | [![Wide tilt](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/stacked.png)](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/stacked.scad) | [![Single upright](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth/stacked.png)](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth/stacked.scad) |
 
+## Extrusion and T mounts
+
+The [2020 pan](parts/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion/) keeps the 75 × 90 mm outline. The last row moves 3 mm outward. Centre a 20 mm wide profile on that row with the fasteners entering from the wheel side. The [reference rail](parts/oobb_part_holder_bearing_pan_6810_bearing_size_5_width_6_height_12_depth_2020_extrusion/extrusion.scad) starts 38 mm from the bearing centre and clears the 36.85 mm lock sweep.
+
+The [90° T](parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth/) joins two 5 × 5 housings on the centreline using two interchangeable [saddles](parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth/3dpr_saddle.stl). Both plates carry the standard smooth cover. Each axis has its own lock, wheel and set of 36 stops.
+
+The [offset dual bearing](parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/) uses the same two modules with a [left saddle](parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/3dpr_upper_saddle.stl) and a [right saddle](parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/3dpr_saddle.stl). Use six M6 × 30 bolts. Bolt the saddles to the lower plate first. Face both short lips forward, seat the upright and tighten the rear nuts with the front hex heads seated in their pockets. The [3 × 11 example](parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth_offset_30_mm/payload.scad) swings below the lower plate, so allow room under the joint.
+
 ## Shared bearing module
+
+The updated rear halves and inserts have 0.2 mm of relief at their mating faces to let the screws grip each ring. The bearing remains 7 mm wide. Tighten evenly and stop when seated. Reuse the smooth cover, lock and wheel. On the free side replace the rear half and inner hub as a pair.
 
 The [smooth half of the 7 × 5 pan](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/3dpr_front.stl) and all 105 mm tilt uprights use the second frame half from the standard 12 mm OOBB 6810 holder. Only the [dotted half](parts/oobb_part_holder_bearing_pan_6810_bearing_size_7_width_5_height_12_depth/3dpr_back.stl) is specific to the lock. The 9 × 5 pan and tall tilt use the same end pattern on their respective outlines. Each twin tilt uses two identical smooth outer halves.
 
@@ -30,9 +46,17 @@ The smooth half has the standard 65.4 mm bearing seat. The dotted half keeps the
 
 The 36 stops are spaced 10° apart. Each 5 mm socket is 1.25 mm deep, cut from a sphere of radius 3.125 mm. Six 4.2 mm wide bumps on the yellow clip rise 1.05 mm from a sphere of radius 2.625 mm. These shallow caps preserve the wider openings with half the depth.
 
-The yellow clip is 7 mm thick. Seat the M6 × 25 hex bolt flush in the 4 mm recess. A round M6 hole passes through the remaining 3 mm. Thread the first nut against the underside, then back it off just enough to align the flats. The full clip outline fits into the black spacer. The nut slides in the hex guide below the recess. A second nut sits inside the black wheel.
+### Sliding lock
 
-The 9.2 mm black spacer leaves 0.1 mm above the fully released clip. Allow 9.6 mm below the pan plus room to turn the wheel. Loosen it about 1.1 turns to change the angle.
+[![Solid yellow lock around the mounting holes](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/hub_rear.png)](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/hub_rear.scad)
+
+The yellow lock reaches the rim. The black spacer keeps 2.1 mm around the five M6 holes. Two of the seven M3 holes pass through the yellow wings. Keep screw heads and washers off the moving faces. Seat both M3 nuts on the black guide posts and fit M3 × 20 countersunk screws from the wheel side. The screw tips stay 0.85 mm inside the mounting plane. Use an M3 × 16 screw opposite the lock. Allow 0.22 mm per side around the lock and 0.18 mm at the guide flats.
+
+To upgrade the previous spring version, print the [yellow lock](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/3dpr_latch.stl) and [black spacer](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/3dpr_retainer.stl) together. Reuse the screws, nuts and other parts. Check the [released position](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/released.scad) before mounting the load. Fit, wear and backlash still need a print test.
+
+The yellow clip is 7 mm thick. Seat the M6 × 25 hex bolt flush in the 4 mm recess. A round M6 hole passes through the remaining 3 mm. Thread the first nut against the underside, then back it off just enough to align the flats. Both wings slide over fixed posts in the black spacer. The nut slides in the hex guide below the recess. A second nut sits inside the black wheel.
+
+The 9.2 mm black spacer leaves 0.1 mm above the fully released clip. Allow 9.6 mm below the pan plus room to turn the wheel. Loosen it about 1.1 turns and press the recessed bolt tip toward the bearing to release the lock. Turn to the desired angle and tighten the wheel to re-engage. There is no return spring.
 
 [![The wheel side and the clamp side of the same upright](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth/both_faces.png)](parts/oobb_part_holder_bearing_tilt_single_6810_bearing_size_5_width_5_height_135_depth/both_faces.scad)
 
@@ -43,6 +67,8 @@ The 9.2 mm black spacer leaves 0.1 mm above the fully released clip. Allow 9.6 m
 [Black spacer and yellow clip](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/hub_rear.png) · [Hub CAD](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/hub_rear.scad) · [Rounded stop detail](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/track_detail.png) · [Track CAD](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/track_detail.scad) · [Lock cutaway](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/lock_section.png) · [Section CAD](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/lock_section.scad)
 
 [![Wheel-side bolt recesses before fitting the wheel](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/hub_front.png)](parts/oobb_part_holder_bearing_pan_6810_bearing_size_9_width_5_height_12_depth/hub_front.scad)
+
+[![Recessed mount and large thumbwheel viewed from below](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth/pan_mount.png)](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth/stacked.scad)
 
 The five M6 positions form two perpendicular rows of three. Each has a Ø12.8 mm counterbore in the 5.6 mm deep cross. The flat floors have Ø6.5 mm through-holes. Hold the loose nuts by their flats and tighten the M6 × 25 pan mounting hex bolts before fitting the pan wheel.
 
@@ -68,7 +94,7 @@ Align the flat bottom faces before tightening the horizontal bolts. The single t
 
 ## Rebuild
 
-Run `python action_make_all.py` from this folder with the OOBB v5, OOMP v5, Roboclick, SVG and project_base dependencies on the Python path. Use OpenSCAD with Manifold, Blender 5 and Bambu Studio. Python packages include PyYAML, numpy, trimesh, scipy, manifold3d, shapely, filelock, Pillow, ReportLab, svglib and PyMuPDF. Run `python working_assembly.py` to refresh the numbered pieces, books and READMEs from existing CAD. Set `BLENDER_EXE` or `BAMBU_STUDIO_EXE` if needed. The template's SolidCraft route is disabled for all ten modules. Run `python working_phone.py` to rebuild the phone example, collision check, Blender scene and main image from the local meshes.
+Run `python action_make_all.py` from this folder with the OOBB v5, OOMP v5, Roboclick, SVG and project_base dependencies on the Python path. Use OpenSCAD with Manifold, Blender 5 and Bambu Studio. Python packages include PyYAML, numpy, trimesh, scipy, manifold3d, shapely, filelock, Pillow, ReportLab, svglib and PyMuPDF. Run `python working_assembly.py` to refresh the numbered pieces, books and READMEs from existing CAD. Set `BLENDER_EXE` or `BAMBU_STUDIO_EXE` if needed. The template's SolidCraft route is disabled for all fifteen modules. Run `python working_phone.py` to rebuild the phone example, collision check, Blender scene and main image from the local meshes.
 
 Edit [populate](working_oomp_populate.py) and the [bearing](source_file/bearing.scad) and [assembly](source_file/assembly.scad) modules. Set a short `development_note` before regenerating. Run `python action_make_scad_no_stl.py` to capture a design step. Each change saves self-contained print, assembly and exploded SCAD files under the same revision number. Identical builds keep the current number. The separate history movie launchers are optional. Use `python -c "import action_make_all as a; a.main(make_movie=True)"` to include them with FFmpeg, resvg-py and Blender.
 

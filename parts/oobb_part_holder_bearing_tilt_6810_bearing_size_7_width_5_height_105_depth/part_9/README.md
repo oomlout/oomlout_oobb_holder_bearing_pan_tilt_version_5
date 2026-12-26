@@ -10,7 +10,7 @@
 
 | Code | Short link |
 | --- | --- |
-| Alpha | [oom.lt/a/4t0l3_9](https://oom.lt/a/4t0l3_9) |
-| BIP39 | [oom.lt/bip/kite_giant_tray_9](https://oom.lt/bip/kite_giant_tray_9) |
+| Alpha (6 characters) | [oom.lt/a/4t0l3y_9](https://oom.lt/a/4t0l3y_9) |
+| BIP39 (4 words) | [oom.lt/bip/kite_giant_tray_tower_9](https://oom.lt/bip/kite_giant_tray_tower_9) |
 | MD5 | [oom.lt/md5/7b2c37_9](https://oom.lt/md5/7b2c37_9) |
 | OOMP | [oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_9](https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth_9) |

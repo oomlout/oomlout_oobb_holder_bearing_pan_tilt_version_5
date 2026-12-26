@@ -1,0 +1,58 @@
+{
+  "3dpr_1.scad": {
+    "note": "Restore the recessed M6 seats and full thumbwheel. Hold the close-fitting yellow lock with two curved flexures on the M3 hub screws.",
+    "origin": "Generated",
+    "sha256": "5d9e505cf35412a56b605152103e37410c18cf9f63d150bfeef75f6df8d776a1",
+    "captured_utc": "2026-12-20T13:38:48+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "d22b07eafcaab35bd571e96d145ad6718413c621a080b2a2159f13636d54b7fb"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "429e24c42a22719febc47e40e5e1276ce16f89d3f2326913ea98804f59cdb4b9"
+    }
+  },
+  "3dpr_2.scad": {
+    "note": "Carry the full 7 mm yellow lock around the OOBB holes to both M3 nut guides. Cut a matching pocket in the black spacer.",
+    "origin": "Generated",
+    "sha256": "28f34a0dfb30c4cbfcc2f697608ae2e53ffca26c72e9efebd4c8070c0fc8a2d4",
+    "captured_utc": "2026-12-20T14:14:24+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "8606eaa2acdad48e6e4951646c445f9cd2cd41be809c87cc14aec8c00f1e925d"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "5e6c3b92c9bc4ddeb59310483a4487d8a95e45e77676b79e224aee90419c7842"
+    }
+  },
+  "3dpr_3.scad": {
+    "note": "Extend the solid yellow lock to the hub rim, carry the corner M3 bores through it and widen the black M6 lands to 2.1 mm.",
+    "origin": "Generated",
+    "sha256": "e48a385e90d900a76302957d0d0d72a5c5024d1f416ee29a2b66e964fc199c0a",
+    "captured_utc": "2026-12-20T14:26:14+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "7f78b3f77b3d2145123e7a32b5fc526764c7f0473da4d709b879f3d35ffac409"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "aef7341e0a330239a1efc059ff81e78f1f3e4c8ed6977bb94e426fdcd4b8a605"
+    }
+  },
+  "3dpr_4.scad": {
+    "note": "Relieve the rear housing and inner hub joints by one print layer so the fasteners clamp both bearing rings.",
+    "origin": "Generated",
+    "sha256": "c3ef0ae4ca8d8d99dc19ff40494a66218fbaaef37c49df926e86fcbabf8b261c",
+    "captured_utc": "2026-12-25T23:49:30+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "b1094c123b30f6febd87ac8faa9665671ea5c7665b45942c79bc5e3a57adec6f"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "cb0f94d5fb25e329c9f1b402329486e24981f375e332624a5b87eb6573c5501a"
+    }
+  }
+}

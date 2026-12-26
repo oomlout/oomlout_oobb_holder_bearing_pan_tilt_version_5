@@ -31,6 +31,8 @@ class SummaryPlate:
     keep_layout: bool = False
     center_layout: bool = True
     pause_after_mm: float | None = None
+    wipe_tower_x: float | None = None
+    wipe_tower_y: float | None = None
 
     def slots(self):
         if self.filaments and len(self.filaments) != len(self.pieces):
@@ -176,6 +178,17 @@ def makerworld_listing(root, setup, title, volumes):
     return listing
 
 
+def place_wipe_towers(profile, positions, y_positions=None):
+    if not positions and not y_positions:
+        return profile
+    config = json.loads(profile)
+    for index,x in positions.items():
+        config["wipe_tower_x"][index] = f"{x:g}"
+    for index,y in (y_positions or {}).items():
+        config["wipe_tower_y"][index] = f"{y:g}"
+    return json.dumps(config, indent=4).encode()
+
+
 def write_summary(*, plates, template, output, title):
     """Each piece is a (name, oriented single-body trimesh in millimetres) pair."""
     plates = [p if isinstance(p, SummaryPlate) else SummaryPlate("", p[0], p[1], [], "") for p in plates]
@@ -184,6 +197,9 @@ def write_summary(*, plates, template, output, title):
         raise ValueError("Expected distinct, nonempty plate inventory")
     with ZipFile(template) as source:
         profile = source.read("Metadata/project_settings.config")
+    profile = place_wipe_towers(
+        profile, {i: p.wipe_tower_x for i,p in enumerate(plates) if p.wipe_tower_x is not None},
+        {i: p.wipe_tower_y for i,p in enumerate(plates) if p.wipe_tower_y is not None})
     printer = json.loads(profile)
     corners = xy(printer["printable_area"])
     bed = corners.max(axis=0)
@@ -319,6 +335,10 @@ def publish_summary(*, plates, template, title, repo_root, folder=None, include_
                                  objects=[dict(name=name, filament=slot) for (name, _), slot
                                           in zip(plate.pieces, plate.slots(), strict=True)],
                                  printed_pieces=len(plate.pieces), notes=plate.notes))
+                if plate.wipe_tower_x is not None:
+                    rows[-1]["wipe_tower_x"] = plate.wipe_tower_x
+                if plate.wipe_tower_y is not None:
+                    rows[-1]["wipe_tower_y"] = plate.wipe_tower_y
                 if plate.pause_after_mm is not None:
                     rows[-1]["pause_after_mm"] = plate.pause_after_mm
             write_summary(plates=batch, template=template,

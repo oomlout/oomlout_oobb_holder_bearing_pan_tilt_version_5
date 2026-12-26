@@ -1,0 +1,115 @@
+project: oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 2
+files:
+- file: working.3mf
+  sha256: 48d6667d8537900926f6c9a19ea060e37266febe85afe0e0f1b5d614495b4c8b
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth
+    name: OOBB 6810 90 degree T - 5x5 - 1
+    source_stls:
+    - parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth/3dpr_plate_1.stl
+    source_sha256:
+    - 683e3e99fe2d0f5b2c0718caa6ad8c3b32c31431375b6ba97825ec8fa6bbda0a
+    objects:
+    - name: Back
+      filament: 2
+    - name: Front
+      filament: 2
+    - name: Insert
+      filament: 1
+    - name: Dial
+      filament: 1
+    - name: Latch
+      filament: 3
+    - name: Wheel
+      filament: 1
+    - name: Retainer
+      filament: 1
+    - name: Saddle
+      filament: 2
+    printed_pieces: 8
+    notes: Print both plates. Each contains a 5 x 5 lock and a saddle.
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth
+    name: OOBB 6810 90 degree T - 5x5 - 2
+    source_stls:
+    - parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth/3dpr_plate_2.stl
+    source_sha256:
+    - 683e3e99fe2d0f5b2c0718caa6ad8c3b32c31431375b6ba97825ec8fa6bbda0a
+    objects:
+    - name: Upper_Back
+      filament: 2
+    - name: Upper_Front
+      filament: 2
+    - name: Upper_Insert
+      filament: 1
+    - name: Upper_Dial
+      filament: 1
+    - name: Upper_Latch
+      filament: 3
+    - name: Upper_Wheel
+      filament: 1
+    - name: Upper_Retainer
+      filament: 1
+    - name: Upper_Saddle
+      filament: 2
+    printed_pieces: 8
+    notes: Print both plates. Each contains a 5 x 5 lock and a saddle.
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  - slot: 3
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#FEC600'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 4
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: false
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/pan_tilt.3mf
+template_sha256: 2467e8e2754f30d1fe8d30723262e0d7e6072b481c693e1eb4ada9b63147e41b
+slice_validation:
+- file: working.3mf
+  sha256: 48d6667d8537900926f6c9a19ea060e37266febe85afe0e0f1b5d614495b4c8b
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 8
+    filament_changes: 94
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 11201570
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 8
+    filament_changes: 94
+    filament_slots:
+    - 1
+    - 2
+    - 3
+    gcode_bytes: 11202802
+    warnings: ''
+    pause_after_mm: []

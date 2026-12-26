@@ -1,4 +1,5 @@
 """Offline publishing checks. Run after python working_assembly.py."""
+import base64
 import csv
 import json
 from collections import Counter
@@ -20,6 +21,8 @@ def test_piece_exports_and_linked_books():
     urls = set()
     for folder, data in records():
         parent = yaml.safe_load((folder/"working.yaml").read_bytes())
+        assert re.fullmatch(r"[0-9a-z]{5}[a-z]", parent["md5_6_alpha"])
+        assert len(parent["bip_39_4_word_array"]) == 4
         specs = printed_pieces(data)
         assert specs == data["printed_pieces"]
         assert specs == printed_pieces(dict(data, pieces=data["pieces"][::-1]))
@@ -28,6 +31,9 @@ def test_piece_exports_and_linked_books():
         book = folder/"assembly"
         manifest = json.loads((book/"assembly_manifest.json").read_bytes())
         verify_book(book, manifest)
+        for part in manifest["parts"].values():
+            assert re.fullmatch(r"https://oom\.lt/a/[0-9a-z]{5}[a-z](?:_[1-9][0-9]*)?", part["short_url"])
+            assert re.fullmatch(r"https://oom\.lt/bip/[a-z]+(?:_[a-z]+){3}(?:_[1-9][0-9]*)?", part["links"]["bip"])
         for path, hash_value in manifest["source_hashes"].items():
             assert digest(ROOT/path) == hash_value, path
         with (book/"parts.csv").open(encoding="utf8") as stream:
@@ -41,6 +47,8 @@ def test_piece_exports_and_linked_books():
             leaf = folder/row["folder"]
             assert row == yaml.safe_load((leaf/"piece.yaml").read_bytes())
             assert row["links"] == links(parent, spec["index"])
+            assert row["links"]["a"].endswith("/" + parent["md5_6_alpha"] + "_" + str(spec["index"]))
+            assert row["links"]["bip"].endswith("/" + parent["bip_39_4_word_underscore"] + "_" + str(spec["index"]))
             assert inventory[leaf.relative_to(ROOT/"parts").as_posix()]["short_url"] == row["links"]["a"]
             assert readme.count("]("+row["links"]["a"]+")") == 2
             for url in row["links"].values():
@@ -52,7 +60,7 @@ def test_piece_exports_and_linked_books():
             with Image.open(leaf/"3dpr.png") as im:
                 assert im.getbbox() and im.width >= 640
         assert manifest["printed_piece_count"] == len(rows)
-    assert total == 104 and len(urls) == 416
+    assert total == 157 and len(urls) == 628
 
 
 def test_readme_links():
@@ -108,3 +116,22 @@ def test_indexed_pieces_match_print_archives():
                            for spec in data["printed_pieces"])
         assert actual == expected
         assert packed == sum(expected.values())
+
+
+def test_offset_book_is_portable():
+    folder, data=next((f,d) for f,d in records() if d.get("bend_offset"))
+    book=folder/"assembly"
+    html=(book/"assembly_instructions.html").read_text(encoding="utf8")
+    assert not re.search(r'<(?:script|img|link)\\b[^>]*(?:src|href)="https?://',html)
+    pages=json.loads(html.split('<script id="viewer-data" type="application/json">',1)[1].split('</script>',1)[0])
+    assert pages["step_count"]==len(data["steps"])==12
+    assert len(pages["slides"])==8
+    assert [n for slide in pages["slides"] for n in slide["steps"]]==list(range(1,13))
+    for slide in pages["slides"]:
+        uri=pages["images"][slide["image"]]
+        assert uri.startswith("data:image/png;base64,")
+        png=book/"pages"/f'page_{slide["number"]:02d}.png'
+        assert base64.b64decode(uri.split(",",1)[1],validate=True)==png.read_bytes()
+        for n,note in zip(slide["steps"],slide["notes"]):
+            assert note==f'{n}. {data["steps"][n-1]}'
+    assert pages["slides"][-2]["label"]=="Check both axes"

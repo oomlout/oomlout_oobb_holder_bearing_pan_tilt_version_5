@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 2
 files:
 - file: working.3mf
-  sha256: b22183b40d45d0099df7961878189393375551b56204528c758b123c27b94d3f
+  sha256: b29dced9c88749c590b0d451bafbaf745b85462f42f116402e4c7c76622668cb
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -13,7 +13,7 @@ files:
     source_stls:
     - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth/3dpr_plate_1.stl
     source_sha256:
-    - 1a1e48a4ba8196480345ebdeca685dd4b402f37dffb583fdb59f8c78c709e34c
+    - 1bdeb3087d7214d84adaa25571ee0de9c35845a8ebccf40a8f040628040b427c
     objects:
     - name: Left Plain_Back
       filament: 2
@@ -32,7 +32,7 @@ files:
     source_stls:
     - parts/oobb_part_holder_bearing_tilt_6810_bearing_size_5_width_5_height_135_depth/3dpr_plate_2.stl
     source_sha256:
-    - 40e4312dbaa776ac22a738e54d5a7b842ab9dad2ed4ccb09008d4738c617dacd
+    - 9637818fa3dbf6163a7f8e347ab648b4c2daefcf0468c068541a4c64140c63f3
     objects:
     - name: Base
       filament: 2
@@ -52,6 +52,7 @@ files:
       filament: 1
     printed_pieces: 8
     notes: 75 mm opening. Print both plates of this width.
+    wipe_tower_y: 8
 print_setup:
   printer: Bambu Lab P1S
   nozzle_diameter_mm: 0.4
@@ -79,10 +80,10 @@ print_setup:
 format: oobb-print-projects-v1
 scope: part
 template: source_file/print_profiles/pan_tilt.3mf
-template_sha256: 548514ba2337773e8fef390b4fa905e09d07caa7a2cd117b4395ba007720ca0f
+template_sha256: 2467e8e2754f30d1fe8d30723262e0d7e6072b481c693e1eb4ada9b63147e41b
 slice_validation:
 - file: working.3mf
-  sha256: b22183b40d45d0099df7961878189393375551b56204528c758b123c27b94d3f
+  sha256: b29dced9c88749c590b0d451bafbaf745b85462f42f116402e4c7c76622668cb
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -90,7 +91,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 2
-    gcode_bytes: 26971390
+    gcode_bytes: 26525891
     warnings: ''
     pause_after_mm: []
   - plate: 2
@@ -100,6 +101,6 @@ slice_validation:
     - 1
     - 2
     - 3
-    gcode_bytes: 26908922
+    gcode_bytes: 27273342
     warnings: ''
     pause_after_mm: []

@@ -54,5 +54,75 @@
       "origin": "Generated",
       "sha256": "e0b30867670ec163b15e961ee83096306d7424cf44695f1e910413bfbf1d58e1"
     }
+  },
+  "3dpr_5.scad": {
+    "note": "Raise the black outer cap above the 4.8 mm thumbwheel. Move the drive outward and open five straight M6 bores.",
+    "origin": "Generated",
+    "sha256": "5db743ae284143236b0944694d11e80463f502f3d5aa69614cd6b5fd3a0daba1",
+    "captured_utc": "2026-12-17T17:04:32+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "1006b43b530d1e6fd7eca1580b45fb378d7c9edaeacb3b219661f256956e255e"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "4db1f288d36aa3dfdb4fe00b0c3993c57ff20ba7e0f151d2dde38f9d77b008d8"
+    }
+  },
+  "3dpr_6.scad": {
+    "note": "Restore the recessed M6 seats and full thumbwheel. Hold the close-fitting yellow lock with two curved flexures on the M3 hub screws.",
+    "origin": "Generated",
+    "sha256": "620c732711e62f69967a352c444f888caaa3e7bdf6898de0a26f6c1922b709cf",
+    "captured_utc": "2026-12-20T13:38:36+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "8a29575e7ee4df59475b51f4cf1e5835b6b2c898bc1555e016e2f170ed253b74"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "34e01166a9be752a4ff07ae74debdaa65c3ce361205c6dc43e78b977f4cf4864"
+    }
+  },
+  "3dpr_7.scad": {
+    "note": "Carry the full 7 mm yellow lock around the OOBB holes to both M3 nut guides. Cut a matching pocket in the black spacer.",
+    "origin": "Generated",
+    "sha256": "3456f844c942a925ebc4920a9dbc3d27a636a3a704005626a515b03082aa656b",
+    "captured_utc": "2026-12-20T14:14:12+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "82f15e30b2cf002121db1b45987a9b259dc405c3e7dac72ccd4448b80d293964"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "6492cf07ebe628cd3adccce2c76d5d467c22240141165f33ff8f4d60332245c1"
+    }
+  },
+  "3dpr_8.scad": {
+    "note": "Extend the solid yellow lock to the hub rim, carry the corner M3 bores through it and widen the black M6 lands to 2.1 mm.",
+    "origin": "Generated",
+    "sha256": "8bd01471daa64c99cfff9e898ea75aa6401691f5348b674e0aff2b95f8f15fe5",
+    "captured_utc": "2026-12-20T14:25:52+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "44a599a6ac51c450779e42bd8f7f490959e4f050dc9d4399e2ff0f2fa4e136a1"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "f2104b6cec45ef66ac7fc5aff3bb9f1860d4f3d8849eed417e13ebc1de9f80e3"
+    }
+  },
+  "3dpr_9.scad": {
+    "note": "Relieve the rear housing and inner hub joints by one print layer so the fasteners clamp both bearing rings.",
+    "origin": "Generated",
+    "sha256": "d9b5baf145969d7b1e7905e63ccdeed229c847f357bf922c32b15f0913d09e11",
+    "captured_utc": "2026-12-25T23:48:09+00:00",
+    "assembly": {
+      "origin": "Generated",
+      "sha256": "72c78a2f0e66780eedb6f7b7a937e4337f1605f7b5132c104b066d107b40deb4"
+    },
+    "exploded": {
+      "origin": "Generated",
+      "sha256": "588bf25fa2718657c5ee8c04c04490ebdc6f68a423d26544c7b0bff9d2276045"
+    }
   }
 }

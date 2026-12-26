@@ -10,7 +10,7 @@
 
 | Code | Short link |
 | --- | --- |
-| Alpha | [oom.lt/a/4a119_6](https://oom.lt/a/4a119_6) |
-| BIP39 | [oom.lt/bip/horror_digital_ginger_6](https://oom.lt/bip/horror_digital_ginger_6) |
+| Alpha (6 characters) | [oom.lt/a/4a119t_6](https://oom.lt/a/4a119t_6) |
+| BIP39 (4 words) | [oom.lt/bip/horror_digital_ginger_live_6](https://oom.lt/bip/horror_digital_ginger_live_6) |
 | MD5 | [oom.lt/md5/6da7bd_6](https://oom.lt/md5/6da7bd_6) |
 | OOMP | [oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_6](https://oom.lt/oomp/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_105_depth_6) |
