@@ -1,7 +1,7 @@
 # Twin tilt · 7 × 5 × 7
 
 <!-- workshop:start -->
-[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Print project](working.3mf) · [Print layout](3dpr.stl)
+[Open assembly guide](https://oomlout.github.io/oomlout_oobb_holder_bearing_pan_tilt_version_5/parts/oobb_part_holder_bearing_tilt_6810_bearing_size_7_width_5_height_105_depth/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Print project](working.3mf) · [Print layout](3dpr.stl)
 
 [Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
 <!-- workshop:end -->

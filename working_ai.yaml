@@ -1,6 +1,7 @@
 # Edit descriptions and links here. Dimensions belong in the design records.
 # Project paths start at the root. Part and AI links start at parts/<full-id>/.
 project:
+  guide_site: https://oomlout.github.io/oomlout_oobb_holder_bearing_pan_tilt_version_5/
   title: OOBB 6810 pan and tilt
   featured: oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth
   purpose: Set a phone between two bearing supports, then rotate and lock the cradle. Choose the mechanism by the

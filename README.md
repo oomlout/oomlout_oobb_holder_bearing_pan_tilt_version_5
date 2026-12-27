@@ -3,7 +3,7 @@
 <!-- workshop:start -->
 Set a phone between two bearing supports, then rotate and lock the cradle. Choose the mechanism by the opening required and where the pivot should sit.
 
-[Example design](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/) · [Print project](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/working.3mf) · [Print layout](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/3dpr.stl) · [Offline guide](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/assembly/assembly_instructions.html) · [Assembly PDF](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/assembly/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
+[Example design](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/) · [Print project](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/working.3mf) · [Print layout](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/3dpr.stl) · [Open assembly guide](https://oomlout.github.io/oomlout_oobb_holder_bearing_pan_tilt_version_5/parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/assembly/assembly_instructions.html) · [Assembly PDF](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/assembly/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
 
 [![a twin tilt stand](showcase/in-use.jpg)](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/iphone11.blend)
 
