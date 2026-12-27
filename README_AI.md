@@ -62,13 +62,17 @@ from action_make_all import main
 main(filter='oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth')
 ~~~
 
-**Check the result** — Check the hub, 6810 seats and stop positions in checks.json where supplied. Dry-fit the lock and verify travel at both limits.
+**Check the result** — Check the hub, 6810 seats and stop positions in checks.json where supplied. Dry-fit the lock and verify travel at both limits. The illustrated frame has a 165 mm opening and an 82.5 mm pivot height. Allow for the full sweep of the mounted object.
 
 [Layout SCAD](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/3dpr.scad) · [Layout STL](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/3dpr.stl) · [Printer project](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/working.3mf) · [Plate assignments](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/plates.yaml) · [Fit checks](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/checks.json) · [Assembly PDF](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/assembly/assembly_instructions.pdf) · [First of 12 indexed pieces](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/part_1/)
 
 ## Rebuild the documentation
 
-Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy. Each design has its own `parts/<full-id>/README_AI.md`. Run `python working_showcase.py` to refresh the workshop sections and `python working_showcase.py --check` to detect drift. Run `python working_showcase.py --render` to rebuild the [Blender scene](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/iphone11.blend).
+Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy.
+
+Edit [working_ai.yaml](working_ai.yaml) for descriptions, links and individual design notes. The [templates](showcase/templates/) control the layout. Install the documentation dependencies with `python -m pip install -r showcase/requirements.txt`.
+
+Each design has its own `parts/<full-id>/README_AI.md`. Run `python working_showcase.py` to refresh the workshop sections and `python working_showcase.py --check` to detect drift. Run `python working_showcase.py --render` to rebuild the [Blender scene](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/iphone11.blend).
 <!-- workshop:end -->
 
 Edit [one definition per design](config/part_details/). The [populate stage](working_populate.py) reads the catalogue order, mechanism parameters and plate positions. [The shared recipe](working_oomp_populate.py) resolves the geometry and checks the permanent print numbers. [Materialization](working_oomp.py) writes one full OOMP identity per assembly.

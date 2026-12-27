@@ -62,7 +62,7 @@ from action_make_all import main
 main(filter='oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth')
 ~~~
 
-**Check the result** — Check the hub, 6810 seats and stop positions in checks.json where supplied. Dry-fit the lock and verify travel at both limits.
+**Check the result** — Check the hub, 6810 seats and stop positions in checks.json where supplied. Dry-fit the lock and verify travel at both limits. The illustrated frame has a 165 mm opening and an 82.5 mm pivot height. Allow for the full sweep of the mounted object.
 
 [Layout SCAD](3dpr.scad) · [Layout STL](3dpr.stl) · [Printer project](working.3mf) · [Plate assignments](plates.yaml) · [Fit checks](checks.json) · [Assembly PDF](assembly/assembly_instructions.pdf) · [First of 12 indexed pieces](part_1/)
 <!-- workshop:end -->
