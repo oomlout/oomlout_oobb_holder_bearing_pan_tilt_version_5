@@ -1,0 +1,58 @@
+{
+  "home": "README.md",
+  "id": "oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth",
+  "example": "a twin tilt stand",
+  "purpose": "Set a phone between two bearing supports, then rotate and lock the cradle. Choose the mechanism by the opening required and where the pivot should sit.",
+  "caption": "An iPhone 11 holder spans the twin tilt supports. The dial at the side shows where the angle is set.",
+  "check": "The illustrated frame has a 165 mm opening and an 82.5 mm pivot height. Allow for the full sweep of the mounted object.",
+  "verify": "Check the hub, 6810 seats and stop positions in checks.json where supplied. Dry-fit the lock and verify travel at both limits.",
+  "edit": "Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy.",
+  "source": "After editing the definition, run this in the project Python environment. A selected build can also refresh shared outputs.\n\n~~~python\nfrom action_make_all import main\nmain(filter='{id}')\n~~~",
+  "photo": "",
+  "photo_path": null,
+  "links": [
+    [
+      "parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/",
+      "Example design"
+    ],
+    [
+      "parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/working.3mf",
+      "Print project"
+    ],
+    [
+      "parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/3dpr.stl",
+      "Print layout"
+    ],
+    [
+      "parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/assembly/assembly_instructions.html",
+      "Offline guide"
+    ],
+    [
+      "parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/assembly/assembly_instructions.pdf",
+      "Assembly PDF"
+    ],
+    [
+      "navigation_oobb/",
+      "Browse sizes"
+    ]
+  ],
+  "mode": "design",
+  "image": "showcase/in-use.jpg",
+  "scene": "parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/iphone11.blend",
+  "render": [
+    "blender",
+    "-b",
+    "--factory-startup",
+    "--disable-autoexec",
+    "parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/iphone11.blend",
+    "--python-exit-code",
+    "1",
+    "-t",
+    "8",
+    "-P",
+    "showcase/render.py"
+  ],
+  "credit": "[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · AI-generated CAD illustration. Check physical fit before use.",
+  "extra": [],
+  "exclude": []
+}

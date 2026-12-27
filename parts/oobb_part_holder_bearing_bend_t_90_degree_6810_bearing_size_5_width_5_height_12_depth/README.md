@@ -1,5 +1,9 @@
 # 90° T · two 5 × 5 locks
 
+<!-- workshop:start -->
+[Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
+<!-- workshop:end -->
+
 Two 6810 bearings · independent 10° stops · centred upright
 
 [All designs](../../) · [Read online](https://oomlout.github.io/oomlout_oobb_holder_bearing_pan_tilt_version_5/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth/assembly/assembly_instructions.html) · [Download PDF](https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/raw/refs/heads/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth/assembly/assembly_instructions.pdf) · [Download offline HTML](https://github.com/oomlout/oomlout_oobb_holder_bearing_pan_tilt_version_5/raw/refs/heads/main/parts/oobb_part_holder_bearing_bend_t_90_degree_6810_bearing_size_5_width_5_height_12_depth/assembly/assembly_instructions.html)

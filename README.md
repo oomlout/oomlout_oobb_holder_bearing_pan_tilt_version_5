@@ -1,5 +1,19 @@
 # OOBB 6810 pan and tilt
 
+<!-- workshop:start -->
+Set a phone between two bearing supports, then rotate and lock the cradle. Choose the mechanism by the opening required and where the pivot should sit.
+
+[Example design](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/) · [Print project](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/working.3mf) · [Print layout](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/3dpr.stl) · [Offline guide](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/assembly/assembly_instructions.html) · [Assembly PDF](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/assembly/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
+
+[![a twin tilt stand](showcase/in-use.jpg)](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/iphone11.blend)
+
+*An iPhone 11 holder spans the twin tilt supports. The dial at the side shows where the angle is set.* [Open the Blender scene](parts/oobb_part_holder_bearing_tilt_6810_bearing_size_11_width_5_height_135_depth/iphone11.blend) · [Rebuild this example](README_AI.md)
+
+**Before you print** — The illustrated frame has a 165 mm opening and an 82.5 mm pivot height. Allow for the full sweep of the mounted object.
+
+[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · AI-generated CAD illustration. Check physical fit before use.
+<!-- workshop:end -->
+
 These 6810 bearing mounts let you pan and tilt an OOBB payload in 10° steps. Choose a single upright or fit a payload between two uprights with 75, 105 or 165 mm of clear space. Each design includes OpenSCAD sources, printable STLs, a Bambu Studio project and illustrated assembly instructions.
 
 The frame and thumbwheel build on [Oom Lout](https://github.com/oomlout)'s [7 × 5 bearing holder](https://github.com/oomlout/oomlout_oobb_part_holder_bearing_version_5/tree/main/parts/oobb_part_holder_bearing_6810_bearing_size_7_width_5_height_12_depth) and [OOBB clamp](https://github.com/oomlout/oomlout_oobb_holder_clamp_version_5).
